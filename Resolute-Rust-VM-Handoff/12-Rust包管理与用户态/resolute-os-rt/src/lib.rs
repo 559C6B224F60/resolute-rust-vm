@@ -343,6 +343,33 @@ pub fn write_i64(fd: usize, n: i64) {
     }
 }
 
+pub fn report_io_error(command: &[u8], path: &[u8], error: isize) {
+    write_str(2, command);
+    write_str(2, b": ");
+    write_str(2, path);
+    write_str(2, b": ");
+    let message: &[u8] = match error {
+        -1 => b"Operation not permitted",
+        -2 => b"No such file or directory",
+        -5 => b"Input/output error",
+        -13 => b"Permission denied",
+        -20 => b"Not a directory",
+        -21 => b"Is a directory",
+        -27 => b"File too large",
+        -28 => b"No space left on device",
+        -30 => b"Read-only file system",
+        -32 => b"Broken pipe",
+        -36 => b"File name too long",
+        _ => {
+            write_str(2, b"errno ");
+            write_u64(2, error.unsigned_abs() as u64);
+            b""
+        }
+    };
+    write_str(2, message);
+    write_str(2, b"\n");
+}
+
 pub fn cstr_buf<'a>(s: &[u8], buf: &'a mut [u8]) -> Option<*const u8> {
     if s.len() + 1 > buf.len() || s.contains(&0) {
         return None;

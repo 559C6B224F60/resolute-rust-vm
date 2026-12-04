@@ -1,0 +1,16 @@
+--- a/tools/direct-kernel.py
++++ b/tools/direct-kernel.py
+@@ -31,3 +31,3 @@
+ start = segments[0][0]
+-end = max(physical + file_size for physical, _, _, file_size, _ in segments)
++end = max(physical + file_size for physical, _, _, file_size, _ in segments if file_size)
+ bss_end = segments[-1][1]
+@@ -41,6 +41,8 @@
+ image = bytearray(end - start)
+ for physical, _, offset, file_size, _ in segments:
++    if file_size == 0:
++        continue
+     destination = physical - start
+     image[destination:destination + file_size] = elf[offset:offset + file_size]
+ magic = 0x1badb002
+ flags = 0x10003

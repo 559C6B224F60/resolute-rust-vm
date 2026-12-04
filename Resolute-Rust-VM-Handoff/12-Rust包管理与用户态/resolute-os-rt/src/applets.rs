@@ -302,9 +302,7 @@ fn cmd_cat(args: &[&[u8]]) -> i32 {
         }
         let fd = sys_open(path, O_RDONLY, 0);
         if fd < 0 {
-            write_str(2, b"cat: ");
-            write_str(2, path);
-            write_str(2, b": open failed\n");
+            report_io_error(b"cat", path, fd);
             rc = 1;
             continue;
         }

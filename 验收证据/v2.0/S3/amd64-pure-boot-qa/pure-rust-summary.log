@@ -1,0 +1,4 @@
+pure-rust disk sha256: 2211b5d528666e489bd26f835472e2252f1f424996760185ad05db393c762093 (3407872 bytes)
+PASS pure-rust q35 12 MiB: boot1=0.70s boot2=0.85s, pipelines + dpkg -i/-P + persistence + e2fsck clean
+PASS pure-rust q35 16 MiB: boot1=0.69s boot2=0.85s, pipelines + dpkg -i/-P + persistence + e2fsck clean
+PASS pure-rust q35 24 MiB: boot1=0.79s boot2=0.71s, pipelines + dpkg -i/-P + persistence + e2fsck clean

@@ -2,7 +2,7 @@
 use alloc::{collections::BTreeSet, vec::Vec};
 use resolute_os_rt::{
     FsStat, Stat, O_CREAT, O_DIRECTORY, O_RDONLY, O_TRUNC, O_WRONLY,
-    S_IFDIR, S_IFLNK, S_IFMT, sys_close, sys_getcwd, sys_getdents64, sys_open, sys_read,
+    S_IFDIR, S_IFLNK, S_IFMT, report_io_error, sys_close, sys_getcwd, sys_getdents64, sys_open, sys_read,
     sys_readlink, sys_stat, sys_statfs, write_all, write_str, write_u64,
 };
 
@@ -10,7 +10,12 @@ struct File(usize);
 
 impl File {
     fn open(path: &[u8], flags: usize, mode: usize) -> Option<Self> {
-        usize::try_from(sys_open(path, flags, mode)).ok().map(Self)
+        Self::try_open(path, flags, mode).ok()
+    }
+
+    fn try_open(path: &[u8], flags: usize, mode: usize) -> Result<Self, isize> {
+        let fd = sys_open(path, flags, mode);
+        usize::try_from(fd).map(Self).map_err(|_| fd)
     }
 }
 
@@ -56,9 +61,12 @@ pub fn dd(args: &[&[u8]]) -> usize {
         }
     }
     let source = match input {
-        Some(path) => match File::open(path, O_RDONLY, 0) {
-            Some(source) => Some(source),
-            None => return fail(b"dd"),
+        Some(path) => match File::try_open(path, O_RDONLY, 0) {
+            Ok(source) => Some(source),
+            Err(error) => {
+                report_io_error(b"dd", path, error);
+                return 1;
+            }
         },
         None => None,
     };
@@ -72,9 +80,12 @@ pub fn dd(args: &[&[u8]]) -> usize {
         }
     }
     let destination = match output {
-        Some(path) => match File::open(path, O_WRONLY | O_CREAT | O_TRUNC, 0o666) {
-            Some(destination) => Some(destination),
-            None => return fail(b"dd"),
+        Some(path) => match File::try_open(path, O_WRONLY | O_CREAT | O_TRUNC, 0o666) {
+            Ok(destination) => Some(destination),
+            Err(error) => {
+                report_io_error(b"dd", path, error);
+                return 1;
+            }
         },
         None => None,
     };
@@ -87,10 +98,17 @@ pub fn dd(args: &[&[u8]]) -> usize {
             0 => break,
             -4 => continue,
             n if n > 0 => {
-                if write_all(dst, &block[..n as usize]) < 0 { return fail(b"dd"); }
+                let error = write_all(dst, &block[..n as usize]);
+                if error < 0 {
+                    report_io_error(b"dd", output.unwrap_or(b"standard output"), error);
+                    return 1;
+                }
                 transferred += 1;
             }
-            _ => return fail(b"dd"),
+            error => {
+                report_io_error(b"dd", input.unwrap_or(b"standard input"), error);
+                return 1;
+            }
         }
     }
     0

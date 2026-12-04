@@ -83,7 +83,7 @@ done
 
 cp "$TMP/bin/resolute-sysbox" "$RF/usr/bin/sysbox"
 chmod 0755 "$RF/usr/bin/sysbox"
-for app in sort uniq cut tr tee dd stat df du basename dirname realpath readlink seq yes expr awk ed grep egrep fgrep sed diff cmp find xargs tar gzip gunzip zcat sha256sum sha512sum md5sum dpkg-divert setpriv mount umount hostname which run-parts ischroot tempfile clear nproc free uptime pgrep pkill vmstat; do
+for app in sort uniq cut tr tee dd stat df du basename dirname realpath readlink seq yes expr awk ed grep egrep fgrep sed diff cmp find xargs tar gzip gunzip zcat sha256sum sha512sum md5sum dpkg-divert setpriv mount umount hostname which run-parts ischroot tempfile clear nproc free uptime pgrep pkill vmstat kill sleep date; do
     ln -sf sysbox "$RF/usr/bin/$app"
 done
 ln -sf ../bin/sysbox "$RF/usr/sbin/nologin"

@@ -138,8 +138,7 @@ if os.environ.get("RESOLUTE_RUST_APT_DEFAULT") == "1":
                 + f'python3 "{root}/14-Rust核心系统重写/stage_rust_apt.py" "$STAGE/rootfs"\n'
                 + new_pack[end:])
     launcher = src / "start-linux.sh"
-    launcher.write_text(launcher.read_text().replace('${VM_NET:-off}', '${VM_NET:-nat}')
-                        .replace('"") default_ram=96 ;;', '"") default_ram=32 ;;'))
+    launcher.write_text(launcher.read_text().replace('${VM_NET:-off}', '${VM_NET:-nat}'))
 rs = rs.replace(old_pack, new_pack)
 (src / "tools/root.sh").write_text(rs)
 

@@ -19,9 +19,18 @@ cp "$legacy/kernel/fallible-user-task.patch" "$src/kernel/"
 rm -- "$src/kernel/execfn.patch" "$src/kernel/small-vm-block-pool.patch" \
     "$src/kernel/component-directory.patch"
 for patch_file in "$here"/patches/*.patch; do
-    case "${patch_file##*/}" in vdso-no-global-asm.patch) continue ;; esac
+    case "${patch_file##*/}" in
+        vdso-no-global-asm.patch) continue ;;
+        terminal-kernel.patch|zz-adaptive-bio-pools.patch)
+            [ "${RESOLUTE_TERMINAL_KERNEL:-0}" = 1 ] || continue ;;
+    esac
     cp "$patch_file" "$src/kernel/z-${patch_file##*/}"
 done
 # The pinned compiler treats this memcpy tuning hint as unstable.
 # Keep the kernel target features on their supported defaults.
 sed -i 's/ -C target-feature=+ermsb//' "$src/kernel/build.sh"
+if [ "${RESOLUTE_TERMINAL_KERNEL:-0}" = 1 ]; then
+    patch --batch -d "$src" -p1 < "$here/direct-boot-stack.patch"
+    sed -i 's/^export CARGO_PROFILE_RELEASE_LTO=false$/export CARGO_PROFILE_RELEASE_LTO=thin\nexport CARGO_PROFILE_RELEASE_OPT_LEVEL=z\nexport CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1/' \
+        "$src/kernel/build.sh"
+fi

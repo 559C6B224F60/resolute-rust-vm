@@ -1,0 +1,26 @@
+
+Elf file type is EXEC (Executable file)
+Entry point 0x1001248
+There are 8 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x001000 0xffffffff81000000 0x0000000001000000 0x000038 0x000038 R   0x1000
+  NOTE           0x001038 0xffffffff81000038 0x0000000001000038 0x000000 0x000000 R   0x1
+  LOAD           0x002000 0x0000000001001000 0x0000000001001000 0x008026 0x008026 RWE 0x1000
+  LOAD           0x00b000 0x0000000000008000 0x000000000100a000 0x001000 0x001000 RWE 0x1000
+  LOAD           0x00c000 0xffffffff8100b000 0x000000000100b000 0x226f27 0x226f27 R E 0x1000
+  LOAD           0x233000 0xffffffff81232000 0x0000000001232000 0x12a1ec 0x12a1ec R   0x1000
+  LOAD           0x35e000 0xffffffff8135d000 0x000000000135d000 0x007878 0x00dfd0 RW  0x1000
+  LOAD           0x366000 0x000000000136b000 0x000000000136b000 0x000000 0x040000 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .multiboot_header .multiboot2_header 
+   01     .note.Xen 
+   02     .bsp_boot 
+   03     .ap_boot 
+   04     .text 
+   05     .ex_table .ktest_array .init_array .sensitive_io_ports .rodata .eh_frame_hdr .eh_frame 
+   06     .data .cpu_local_tss .cpu_local .bss 
+   07     .bsp_boot.stack 

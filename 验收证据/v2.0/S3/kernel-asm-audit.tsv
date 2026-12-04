@@ -1,0 +1,65 @@
+variant	symbol	address	instruction or hash
+pure	resolute_arm64_kernel::hal::rd8	60e4	ldrb w8, [x0]
+pure	resolute_arm64_kernel::hal::wr8	60f4	strb w8, [x0]
+pure	resolute_arm64_kernel::hal::rd16	60fc	ldrh w8, [x0]
+pure	resolute_arm64_kernel::hal::rd32	6108	ldr w8, [x0]
+pure	resolute_arm64_kernel::hal::wr16	6118	strh w8, [x0]
+pure	resolute_arm64_kernel::hal::wr32	6120	str w1, [x0]
+pure	resolute_arm64_kernel::hal::wr64	6128	str x1, [x0]
+pure	system register	1368	msr cpacr_el1, x8
+pure	system register	1c08	mrs x8, cntvct_el0
+pure	system register	1c14	mrs x9, cntvct_el0
+pure	system register	1d1c	mrs x8, cntvct_el0
+pure	system register	3f44	mrs x8, cntvct_el0
+pure	system register	8ecc	mrs x8, cntvct_el0
+pure	system register	9160	mrs x8, cntvct_el0
+pure	system register	91ec	mrs x8, cntvct_el0
+pure	system register	a0fc	mrs x8, cntvct_el0
+pure	system register	a644	mrs x9, cntvct_el0
+pure	system register	a6b0	mrs x8, cntvct_el0
+pure	system register	c80c	mrs x8, cntvct_el0
+pure	system register	c854	mrs x8, cntvct_el0
+pure	system register	d960	mrs x8, cntvct_el0
+pure	system register	d9a0	mrs x8, cntvct_el0
+pure	system register	db8c	mrs x26, cntvct_el0
+pure	system register	dbd4	mrs x8, cntvct_el0
+pure	resolute_arm64_kernel::mmu::sync_user_code	6154	mrs x12, ctr_el0
+pure	resolute_arm64_kernel::mmu::sync_user_code	6178	dc cvau, x14
+pure	resolute_arm64_kernel::mmu::sync_user_code	6188	dsb ish
+pure	resolute_arm64_kernel::mmu::sync_user_code	618c	ic ialluis
+pure	resolute_arm64_kernel::mmu::sync_user_code	6190	dsb ish
+pure	resolute_arm64_kernel::mmu::sync_user_code	6194	isb
+pure	SHA-256	-	9abd0d901812aed752fc7625c1f510047bdecf621178a1e1ce0c720e9ce72b15
+compat	memcpy_load	ffffffff403c78b0	ldrb w3, [x1]
+compat	memcpy_store	ffffffff403c78b4	strb w3, [x0]
+compat	ostd::arch::io::io_mem::write_once::<u8>	ffffffff403cd7d4	strb w8, [x0]
+compat	ostd::arch::io::io_mem::write_once::<u32>	ffffffff403cd7dc	str w1, [x0]
+compat	ostd::arch::io::io_mem::write_once::<u16>	ffffffff403cd7e8	strh w8, [x0]
+compat	ostd::arch::io::io_mem::read_once::<u8>	ffffffff403cd7f0	ldrb w8, [x0]
+compat	ostd::arch::io::io_mem::read_once::<u32>	ffffffff403cd7f8	ldr w8, [x0]
+compat	ostd::arch::io::io_mem::read_once::<u16>	ffffffff403cd800	ldrh w8, [x0]
+compat	system register	ffffffff402a02b4	mrs x10, cntvct_el0
+compat	system register	ffffffff4033fba0	mrs x9, cntvct_el0
+compat	system register	ffffffff4033fc14	mrs x8, cntvct_el0
+compat	system register	ffffffff40390448	mrs x0, cntvct_el0
+compat	system register	ffffffff40390f90	mrs x0, cntvct_el0
+compat	system register	ffffffff40390f98	mrs x0, cntvct_el0
+compat	system register	ffffffff403ce990	msr cpacr_el1, x8
+compat	system register	ffffffff403d067c	mrs x1, cntvct_el0
+compat	system register	ffffffff403d068c	msr cntv_ctl_el0, x8
+compat	system register	ffffffff403d84e4	msr cntv_cval_el0, x20
+compat	ostd::arch::mm::sync_user_icache (.llvm.17030937230986173163)	ffffffff403d82bc	mrs x8, ctr_el0
+compat	ostd::arch::mm::sync_user_icache (.llvm.17030937230986173163)	ffffffff403d82f8	dc cvau, x8
+compat	ostd::arch::mm::sync_user_icache (.llvm.17030937230986173163)	ffffffff403d8308	dsb ish
+compat	ostd::arch::mm::sync_user_icache (.llvm.17030937230986173163)	ffffffff403d830c	ic ialluis
+compat	ostd::arch::mm::sync_user_icache (.llvm.17030937230986173163)	ffffffff403d8310	dsb ish
+compat	ostd::arch::mm::sync_user_icache (.llvm.17030937230986173163)	ffffffff403d8314	isb
+compat	SHA-256	-	40b4719d99eb04ecb5ca7ff9d90d9d1bf052323c906b9e7d46cb298bf87ea38c
+x86_64-compat	boot artifact bytes	-	3557496
+x86_64-compat	boot artifact SHA-256	-	fced98525925269aa1fcc2d98e80b80d94162d6b7d5895f3cc767881bc34ce25
+x86_64-pure	boot artifact bytes	-	3557496
+x86_64-pure	boot artifact SHA-256	-	15000586e6063bf8ecc443f0780b8dfe189705285537ef4b06ce81e962a02e45
+arm64-compat	boot artifact bytes	-	3119352
+arm64-compat	boot artifact SHA-256	-	1c109916e058de688262298c4a1cc4d2c0efb86076b550a234bfd9d44354b092
+arm64-pure	boot artifact bytes	-	74072
+arm64-pure	boot artifact SHA-256	-	6894562139a4bca19bc351d6a508dd1737def1829f6503411df42d7566bcd72c

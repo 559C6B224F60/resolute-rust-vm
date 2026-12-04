@@ -1,0 +1,409 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 034636c..6f411e0 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -151,7 +151,7 @@ license = "MPL-2.0"
+ edition = "2024"
+ 
+ [workspace.dependencies]
+-ostd = { path = "ostd", version = "0.19.0" }
++ostd = { path = "ostd", version = "0.19.0", default-features = false }
+ 
+ # Crates under ostd/libs
+ align_ext = { path = "ostd/libs/align_ext", version = "0.1.0" }
+diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
+index 0b09fed..4961036 100644
+--- a/kernel/Cargo.toml
++++ b/kernel/Cargo.toml
+@@ -10,12 +10,9 @@ ostd.workspace = true
+ # High-level component crates.
+ #
+ # Keep this list in sync with the `extern crate` declarations in `src/lib.rs`.
+-aster-drm.workspace = true
+-aster-simpledrm.workspace = true
+ aster-uart.workspace = true
+ 
+ [target.x86_64-unknown-none.dependencies]
+-aster-i8042.workspace = true
+ 
+ [features]
+ default = ["cvm_guest"]
+diff --git a/kernel/core/Cargo.toml b/kernel/core/Cargo.toml
+index ccda255..951a90f 100644
+--- a/kernel/core/Cargo.toml
++++ b/kernel/core/Cargo.toml
+@@ -12,12 +12,10 @@ aster-block.workspace = true
+ aster-cmdline.workspace = true
+ aster-console.workspace = true
+ aster-device.workspace = true
+-aster-framebuffer.workspace = true
+ aster-fuse.workspace = true
+ aster-input.workspace = true
+ aster-logger.workspace = true
+ aster-network.workspace = true
+-aster-nvme.workspace = true
+ aster-rights.workspace = true
+ aster-rights-proc.workspace = true
+ aster-softirq.workspace = true
+diff --git a/kernel/core/src/device/mod.rs b/kernel/core/src/device/mod.rs
+index e62d157..4410768 100644
+--- a/kernel/core/src/device/mod.rs
++++ b/kernel/core/src/device/mod.rs
+@@ -1,7 +1,6 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+ mod evdev;
+-mod fb;
+ mod mem;
+ pub(crate) mod misc;
+ mod model;
+@@ -58,9 +57,6 @@ pub(crate) fn init_in_first_kthread() {
+     mem::init_in_first_kthread();
+     misc::init_in_first_kthread();
+     evdev::init_in_first_kthread();
+-    // TODO: Transfer ownership of the boot framebuffer to DRM and skip registering the
+-    // legacy framebuffer device once DRM has initialized successfully.
+-    fb::init_in_first_kthread();
+ }
+ 
+ /// Initializes device state after mounting rootfs.
+diff --git a/kernel/core/src/device/registry/block.rs b/kernel/core/src/device/registry/block.rs
+index 88919b0..c3d9064 100644
+--- a/kernel/core/src/device/registry/block.rs
++++ b/kernel/core/src/device/registry/block.rs
+@@ -3,7 +3,6 @@
+ use alloc::borrow::ToOwned;
+ 
+ use aster_block::{BLOCK_SIZE, BlockDevice, SECTOR_SIZE, bio::BioStatus};
+-use aster_nvme::NvmeBlockDevice;
+ use aster_virtio::device::block::device::BlockDevice as VirtIoBlockDevice;
+ use device_id::DeviceId;
+ use ostd::mm::VmIo;
+@@ -42,18 +41,6 @@ pub(super) fn init_in_first_kthread() {
+             };
+             ThreadOptions::new(task_fn).spawn();
+         }
+-        // Spawn threads for NVMe block devices
+-        else if device.downcast_ref::<NvmeBlockDevice>().is_some() {
+-            let device_clone = device.clone();
+-            let task_fn = move || {
+-                info!("spawn the nvme-block thread");
+-                let nvme_block_device = device_clone.downcast_ref::<NvmeBlockDevice>().unwrap();
+-                loop {
+-                    nvme_block_device.handle_requests();
+-                }
+-            };
+-            ThreadOptions::new(task_fn).spawn();
+-        }
+     }
+ 
+     // Partition scanning performs synchronous block I/O, so the request
+diff --git a/kernel/core/src/device/tty/device.rs b/kernel/core/src/device/tty/device.rs
+index fde1ff6..4d24dc4 100644
+--- a/kernel/core/src/device/tty/device.rs
++++ b/kernel/core/src/device/tty/device.rs
+@@ -2,7 +2,7 @@
+ 
+ //! TTY devices.
+ //!
+-//! This module implements TTY devices such as `/dev/tty0`, `/dev/tty`, and `/dev/console`.
++//! This module implements the controlling terminal and the system console.
+ //!
+ //! Reference: <https://www.kernel.org/doc/html/latest/admin-guide/devices.html>
+ 
+@@ -13,7 +13,7 @@ use crate::{
+     device::{
+         Device, DeviceType,
+         registry::char,
+-        tty::{hvc::hvc0_device, serial::serial0_device, vt::active_vt},
++        tty::{hvc::hvc0_device, serial::serial0_device},
+     },
+     fs::{
+         devtmpfs::DevtmpfsNodeMeta,
+@@ -22,28 +22,6 @@ use crate::{
+     prelude::*,
+ };
+ 
+-/// Corresponds to `/dev/tty0` in the file system. This device represents the active virtual
+-/// terminal.
+-pub(crate) struct Tty0Device;
+-
+-impl Device for Tty0Device {
+-    fn type_(&self) -> DeviceType {
+-        DeviceType::Char
+-    }
+-
+-    fn id(&self) -> DeviceId {
+-        DeviceId::new(MajorId::new(4), MinorId::new(0))
+-    }
+-
+-    fn devtmpfs_meta(&self) -> Option<DevtmpfsNodeMeta> {
+-        Some(DevtmpfsNodeMeta::new("tty0").unwrap())
+-    }
+-
+-    fn open(&self) -> Result<Box<dyn PerOpenFileOps>> {
+-        active_vt().open()
+-    }
+-}
+-
+ /// Corresponds to `/dev/tty` in the file system. This device represents the controlling terminal
+ /// of the session of the current process.
+ pub(crate) struct TtyDevice;
+@@ -89,25 +67,20 @@ impl SystemConsole {
+         static INSTANCE: Once<Arc<SystemConsole>> = Once::new();
+ 
+         INSTANCE.call_once(|| {
+-            // TODO: Support specifying multiple TTY devices, e.g., "console=hvc0 console=tty0".
++            let serial = || serial0_device().cloned().map(|device| device as Arc<dyn Device>);
++            let virtio = || hvc0_device().cloned().map(|device| device as Arc<dyn Device>);
+             let console_name = CONSOLES
+                 .get()
+                 .and_then(|consoles| consoles.first().map(|s| s.as_str()))
+-                .unwrap_or("tty0");
++                .unwrap_or("ttyS0");
+ 
+             let device = match console_name {
+-                "tty0" => Some(Arc::new(Tty0Device) as _),
+-                "ttyS0" => serial0_device().cloned().map(|device| device as _),
+-                "hvc0" => hvc0_device().cloned().map(|device| device as _),
++                "ttyS0" => serial(),
++                "hvc0" => virtio(),
+                 _ => None,
+             };
+-            let inner = device.unwrap_or_else(|| {
+-                warn!(
+-                    "'{}' console not found, falling back to 'tty0'",
+-                    console_name
+-                );
+-                Arc::new(Tty0Device) as _
+-            });
++            let inner = device.or_else(serial).or_else(virtio)
++                .expect("Resolute requires a serial console or VirtIO console");
+ 
+             Arc::new(Self { inner })
+         })
+@@ -133,7 +106,6 @@ impl Device for SystemConsole {
+ }
+ 
+ pub(super) fn init_in_first_process() -> Result<()> {
+-    char::register(Arc::new(Tty0Device))?;
+     char::register(Arc::new(TtyDevice))?;
+     char::register(SystemConsole::singleton().clone())?;
+ 
+diff --git a/kernel/core/src/device/tty/mod.rs b/kernel/core/src/device/tty/mod.rs
+index 64674fa..8bb7fab 100644
+--- a/kernel/core/src/device/tty/mod.rs
++++ b/kernel/core/src/device/tty/mod.rs
+@@ -3,7 +3,7 @@
+ use device_id::{DeviceId, MajorId, MinorId};
+ use ostd::sync::LocalIrqDisabled;
+ 
+-use self::{line_discipline::LineDiscipline, termio::CFontOp};
++use self::line_discipline::LineDiscipline;
+ use crate::{
+     device::{Device, DeviceType},
+     dispatch_ioctl,
+@@ -29,7 +29,6 @@ pub(super) mod ioctl_defs;
+ mod line_discipline;
+ mod serial;
+ pub(super) mod termio;
+-mod vt;
+ 
+ pub(crate) use device::CONSOLE_DEVICE_ID;
+ pub(super) use driver::TtyDriver;
+@@ -39,7 +38,6 @@ pub(super) fn init_in_first_process() -> Result<()> {
+     hvc::init_in_first_process()?;
+     serial::init_in_first_process()?;
+     device::init_in_first_process()?;
+-    vt::init_in_first_process()?;
+ 
+     Ok(())
+ }
+diff --git a/kernel/core/src/fs/fs_impls/mod.rs b/kernel/core/src/fs/fs_impls/mod.rs
+index a831272..ea6d57e 100644
+--- a/kernel/core/src/fs/fs_impls/mod.rs
++++ b/kernel/core/src/fs/fs_impls/mod.rs
+@@ -5,10 +5,8 @@
+ //! This module contains all the specific file system implementations supported by the kernel.
+ 
+ pub(crate) mod cgroupfs;
+-pub(crate) mod configfs;
+ pub(crate) mod devpts;
+ pub mod devtmpfs;
+-pub(crate) mod exfat;
+ pub(crate) mod ext2;
+ pub(crate) mod overlayfs;
+ pub(crate) mod procfs;
+@@ -22,7 +20,6 @@ pub(super) fn init() {
+     sysfs::init();
+     procfs::init();
+     cgroupfs::init();
+-    configfs::init();
+     ramfs::init();
+     tmpfs::init();
+     devtmpfs::init();
+@@ -30,7 +27,6 @@ pub(super) fn init() {
+     pseudofs::init();
+ 
+     ext2::init();
+-    exfat::init();
+     overlayfs::init();
+     virtiofs::init();
+ }
+diff --git a/kernel/core/src/fs/mod.rs b/kernel/core/src/fs/mod.rs
+index b52c088..4f8823a 100644
+--- a/kernel/core/src/fs/mod.rs
++++ b/kernel/core/src/fs/mod.rs
+@@ -11,7 +11,7 @@ pub mod vfs;
+ 
+ pub use fs_impls::devtmpfs;
+ pub(crate) use fs_impls::{
+-    cgroupfs, configfs, devpts, exfat, ext2, procfs, pseudofs, ramfs, sysfs, tmpfs,
++    cgroupfs, devpts, ext2, procfs, pseudofs, ramfs, sysfs, tmpfs,
+ };
+ 
+ use crate::{
+diff --git a/kernel/core/src/security/mod.rs b/kernel/core/src/security/mod.rs
+index 63b68cb..2f29de8 100644
+--- a/kernel/core/src/security/mod.rs
++++ b/kernel/core/src/security/mod.rs
+@@ -2,20 +2,6 @@
+ 
+ pub mod lsm;
+ 
+-cfg_select! {
+-    all(target_arch = "x86_64", feature = "cvm_guest") => {
+-        mod tsm;
+-        mod tsm_mr;
+-    }
+-    _ => {}
+-}
+-
+ pub(super) fn init() {
+     lsm::init();
+-
+-    #[cfg(target_arch = "x86_64")]
+-    ostd::if_tdx_enabled!({
+-        tsm::init();
+-        tsm_mr::init();
+-    });
+ }
+diff --git a/kernel/src/lib.rs b/kernel/src/lib.rs
+index 734d049..420cbd0 100644
+--- a/kernel/src/lib.rs
++++ b/kernel/src/lib.rs
+@@ -12,10 +12,6 @@
+ // Each high-level component crate must have an explicit `extern crate` declaration
+ // to ensure that its component registration and initialization code are linked into
+ // the kernel, because the assembler does not otherwise reference symbols from that crate.
+-extern crate aster_drm as _;
+-#[cfg(target_arch = "x86_64")]
+-extern crate aster_i8042 as _;
+-extern crate aster_simpledrm as _;
+ extern crate aster_uart as _;
+ 
+ #[ostd::main]
+diff --git a/osdk/src/base_crate/x86_64.ld.template b/osdk/src/base_crate/x86_64.ld.template
+index f46ccc0..bd04f1b 100644
+--- a/osdk/src/base_crate/x86_64.ld.template
++++ b/osdk/src/base_crate/x86_64.ld.template
+@@ -41,6 +41,9 @@ PHDRS
+     text PT_LOAD FLAGS(5);        # R_E
+     rodata PT_LOAD FLAGS(4);      # R__
+     data PT_LOAD FLAGS(6);        # RW_
++
++    # Identity-mapped bootstrap stack, beyond all file-backed segments.
++    bsp_stack PT_LOAD FLAGS(6);   # RW_
+ }
+ 
+ SECTIONS
+@@ -74,16 +77,9 @@ SECTIONS
+     .bsp_boot               : AT(ADDR(.bsp_boot)) {
+         KEEP(*(.bsp_boot))
+     } : bsp_boot
+-    # Create a separate .bsp_boot.stack section so that the executable doesn't
+-    # contain the boot stack (which is just hundreds of kilobytes of zeros).
+-    .bsp_boot.stack         : AT(ADDR(.bsp_boot.stack)) {
+-        KEEP(*(.bsp_boot.stack))
+-        . = ALIGN(4096);
+-    } : bsp_boot
+-
+     . = AP_EXEC_MA;
+ 
+-    .ap_boot                : AT(LOADADDR(.bsp_boot.stack) + SIZEOF(.bsp_boot.stack)) {
++    .ap_boot                : AT(ALIGN(LOADADDR(.bsp_boot) + SIZEOF(.bsp_boot), 4096)) {
+         __ap_boot_start = LOADADDR(.ap_boot) + KERNEL_VMA;
+         KEEP(*(.ap_boot))
+         __ap_boot_end = __ap_boot_start + (. - AP_EXEC_MA);
+@@ -180,5 +176,12 @@ SECTIONS
+         __bss_end = .;
+     } : data
+ 
+-    __kernel_end = .;
++    # The 32-bit boot entry needs physical stack addresses. The kernel's
++    # physical reservation still includes the full stack after .bss.
++    . = ALIGN(__bss_end - KERNEL_VMA, 4096);
++    .bsp_boot.stack (NOLOAD) : AT(ADDR(.bsp_boot.stack)) {
++        KEEP(*(.bsp_boot.stack))
++    } : bsp_stack
++
++    __kernel_end = . + KERNEL_VMA;
+ }
+diff --git a/ostd/src/arch/x86/cpu/context/mod.rs b/ostd/src/arch/x86/cpu/context/mod.rs
+index 92973f1..51d4085 100644
+--- a/ostd/src/arch/x86/cpu/context/mod.rs
++++ b/ostd/src/arch/x86/cpu/context/mod.rs
+@@ -33,6 +33,7 @@ cfg_select! {
+ 
+         use tdx::VirtualizationExceptionHandler;
+     }
++    _ => {}
+ }
+ 
+ /// RFLAGS bits that non-privileged code may modify.
+diff --git a/ostd/src/arch/x86/io/io_mem.rs b/ostd/src/arch/x86/io/io_mem.rs
+index c4f0add..4b2c384 100644
+--- a/ostd/src/arch/x86/io/io_mem.rs
++++ b/ostd/src/arch/x86/io/io_mem.rs
+@@ -4,6 +4,7 @@
+ 
+ use core::arch::asm;
+ 
++#[cfg(feature = "cvm_guest")]
+ use super::cvm;
+ use crate::{
+     arch::{if_tdx_enabled, mm::__memcpy_fallible},
+diff --git a/ostd/src/arch/x86/trap/mod.rs b/ostd/src/arch/x86/trap/mod.rs
+index d42651c..1092780 100644
+--- a/ostd/src/arch/x86/trap/mod.rs
++++ b/ostd/src/arch/x86/trap/mod.rs
+@@ -36,6 +36,7 @@ cfg_select! {
+         use tdx_guest::{tdcall, handle_virtual_exception};
+         use crate::arch::tdx_guest::TrapFrameWrapper;
+     }
++    _ => {}
+ }
+ 
+ /// Trap frame of kernel interrupt
+diff --git a/ostd/src/io/io_mem/mod.rs b/ostd/src/io/io_mem/mod.rs
+index 5aeb557..e3760bc 100644
+--- a/ostd/src/io/io_mem/mod.rs
++++ b/ostd/src/io/io_mem/mod.rs
+@@ -95,7 +95,7 @@ impl<SecuritySensitivity> IoMem<SecuritySensitivity> {
+         let frames_range = first_page_start..last_page_end;
+         let area_size = frames_range.len();
+ 
+-        #[cfg(target_arch = "x86_64")]
++        #[cfg(all(target_arch = "x86_64", feature = "cvm_guest"))]
+         let priv_flags = if_tdx_enabled!({
+             assert!(
+                 first_page_start == range.start && last_page_end == range.end,
+@@ -117,7 +117,7 @@ impl<SecuritySensitivity> IoMem<SecuritySensitivity> {
+         } else {
+             PrivilegedPageFlags::empty()
+         });
+-        #[cfg(not(target_arch = "x86_64"))]
++        #[cfg(not(all(target_arch = "x86_64", feature = "cvm_guest")))]
+         let priv_flags = PrivilegedPageFlags::empty();
+ 
+         let prop = PageProperty {

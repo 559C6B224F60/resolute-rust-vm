@@ -1,0 +1,60 @@
+diff --git a/kernel/core/comps/block/src/bio.rs b/kernel/core/comps/block/src/bio.rs
+index 89c68bf..0c5f81d 100644
+--- a/kernel/core/comps/block/src/bio.rs
++++ b/kernel/core/comps/block/src/bio.rs
+@@ -12,6 +12,7 @@ use io_util::{
+ };
+ use ostd::{
+     Error,
++    boot::{boot_info, memory_region::MemoryRegionType},
+     mm::{
+         HasSize, Infallible, USegment, VmReader, VmWriter,
+         dma::{DmaStream, FromAndToDevice},
+@@ -511,13 +512,12 @@ struct BioSegmentPool {
+ }
+ 
+ impl BioSegmentPool {
+-    /// Creates a new pool given the bio direction. The total number of
+-    /// managed blocks is currently set to `POOL_DEFAULT_NBLOCKS`.
+-    ///
+-    /// The new pool will be allocated and mapped for later allocation.
+-    fn new(direction: BioDirection) -> Self {
++    /// Allocates and maps a pool for one I/O direction.
++    fn new(direction: BioDirection, blocks: usize) -> Self {
+         Self {
+-            arena_pool: DmaArenaPool::new(POOL_DEFAULT_NBLOCKS).unwrap(),
++            arena_pool: DmaArenaPool::new(blocks)
++                .or_else(|_| DmaArenaPool::new(SMALL_POOL_BLOCKS))
++                .unwrap(),
+             direction,
+         }
+     }
+@@ -563,14 +563,23 @@ impl BioSegmentPool {
+ static BIO_SEGMENT_RPOOL: Once<Arc<BioSegmentPool>> = Once::new();
+ /// A pool of segments for write bio requests only.
+ static BIO_SEGMENT_WPOOL: Once<Arc<BioSegmentPool>> = Once::new();
+-/// Reserve 256 KiB per direction for ultra-lightweight VMs. Larger or
+-/// concurrent requests still allocate direct DMA buffers in BioSegment::alloc_inner.
+-const POOL_DEFAULT_NBLOCKS: usize = 64;
++const SMALL_POOL_BLOCKS: usize = 64;
+ 
+ /// Initializes the bio segment pool.
+ pub fn bio_segment_pool_init() {
+-    BIO_SEGMENT_RPOOL.call_once(|| Arc::new(BioSegmentPool::new(BioDirection::FromDevice)));
+-    BIO_SEGMENT_WPOOL.call_once(|| Arc::new(BioSegmentPool::new(BioDirection::ToDevice)));
++    let usable: usize = boot_info().memory_regions.iter()
++        .filter(|region| region.typ() == MemoryRegionType::Usable)
++        .map(|region| region.len())
++        .sum();
++    // A small VM reserves 256 KiB per direction. Scale larger guests up to
++    // 4 MiB per direction while preserving the direct DMA allocation fallback.
++    let blocks = if usable < 64 * 1024 * 1024 {
++        SMALL_POOL_BLOCKS
++    } else {
++        (usable / (512 * 1024)).min(1024)
++    };
++    BIO_SEGMENT_RPOOL.call_once(|| Arc::new(BioSegmentPool::new(BioDirection::FromDevice, blocks)));
++    BIO_SEGMENT_WPOOL.call_once(|| Arc::new(BioSegmentPool::new(BioDirection::ToDevice, blocks)));
+ }
+ 
+ /// Gets the target pool with the given `direction`.

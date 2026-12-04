@@ -2,6 +2,7 @@
 set -euo pipefail
 umask 022
 export LC_ALL=C RUSTUP_TOOLCHAIN=nightly-2026-07-21
+export RESOLUTE_TERMINAL_KERNEL=1
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 project=$(cd -- "$here/../.." && pwd)
 export PATH="/opt/cargo/bin:$PATH"
@@ -39,6 +40,7 @@ test -n "$sigreturn"
 sed -i "s/target_arch = \"aarch64\" => 0x538,/target_arch = \"aarch64\" => $sigreturn,/" "$kernel/kernel/core/src/vdso.rs"
 cp "$VDSO_LIBRARY_DIR/vdso_aarch64.so" "$out/"
 export RUSTFLAGS="-C link-arg=-T$kernel/resolute-boot/aarch64.ld -C relocation-model=static -C relro-level=off -C force-unwind-tables=yes --check-cfg cfg(ktest)"
+export CARGO_PROFILE_RELEASE_LTO=thin CARGO_PROFILE_RELEASE_OPT_LEVEL=z CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
 (cd "$kernel" && cargo build -p resolute-boot --target aarch64-unknown-none-softfloat --release \
     -Zbuild-std=core,alloc,compiler_builtins -Zbuild-std-features=compiler-builtins-mem)
 elf="$kernel/target/aarch64-unknown-none-softfloat/release/resolute-boot"
