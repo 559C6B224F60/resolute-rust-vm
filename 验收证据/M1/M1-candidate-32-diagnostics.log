@@ -1,0 +1,158 @@
+debugfs 1.47.2 (1-Jan-2025)
+
+debugfs 1.47.2 (1-Jan-2025)
+Allocated inode: 688
+debugfs 1.47.2 (1-Jan-2025)
+debugfs 1.47.2 (1-Jan-2025)
+debugfs 1.47.2 (1-Jan-2025)
+
+debugfs 1.47.2 (1-Jan-2025)
+Allocated inode: 609
+debugfs 1.47.2 (1-Jan-2025)
+debugfs 1.47.2 (1-Jan-2025)
+dpkg --print-architecture
+amd64
+
+$ cat /etc/resolv.conf
+cat /etc/resolv.conf
+[32m[     0.915][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[     1.642][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 275[0m
+[32m[     1.643][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 275[0m
+nameserver 10.0.2.3
+
+$ printf 'Types: deb\nURIs: http://10.0.2.2:45305\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/ubuntu.sources
+printf 'Types: deb\nURIs: http://10.0.2.2:45305\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/ubuntu.sources
+
+$ /usr/local/bin/resolute-apt-get -o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=- update
+127.0.0.1 - - [03/Dec/2026 19:12:52] "GET /dists/resolute/InRelease HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 19:12:53] "GET /dists/resolute/main/binary-amd64/Packages.gz HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 19:12:56] "GET /dists/resolute/universe/binary-amd64/Packages.gz HTTP/1.1" 200 -
+/usr/local/bin/resolute-apt-get -o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=- update
+[GNUPG:] GOODSIG 871920d1991bc93c
+Reading package lists... Done
+
+$ /usr/local/bin/resolute-apt-cache policy tree
+/usr/local/bin/resolute-apt-cache policy tree
+tree:
+  Installed: (none)
+  Candidate: 2.3.1-1
+
+$ /usr/local/bin/resolute-apt-get -s install jq
+/usr/local/bin/resolute-apt-get -s install jq
+Inst libonig5 (6.9.10-1build1)
+Inst libjq1 (1.8.1-4ubuntu1)
+Inst jq (1.8.1-4ubuntu1)
+
+$ cat /proc/meminfo
+cat /proc/meminfo
+[32m[    29.095][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[    29.154][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 275[0m
+[32m[    29.155][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 275[0m
+MemTotal:	26624 kB
+MemFree:	6328 kB
+MemAvailable:	6328 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	740 kB
+
+127.0.0.1 - - [03/Dec/2026 19:13:38] "GET /pool/main/libo/libonig/libonig5_6.9.10-1build1_amd64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 19:13:38] "GET /pool/main/j/jq/libjq1_1.8.1-4ubuntu1_amd64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 19:13:38] "GET /pool/main/j/jq/jq_1.8.1-4ubuntu1_amd64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 19:13:38] "GET /pool/universe/t/tree/tree_2.3.1-1_amd64.deb HTTP/1.1" 200 -
+RESOLUTE_DEB_TRACE=1 /usr/local/bin/resolute-apt-get -y install jq tree
+[32m[    39.852][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 326[0m
+[32m[    39.853][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 326[0m
+resolute-deb-stream: data.tar (Zstd)
+[32m[    39.903][0m [93mWARN  [0m: [39m[0m[39mpage fault handler failed: info: PageFaultInfo {
+    address: 0x7ffffedff000,
+    required_perms: READ | WRITE,
+    is_forced: false,
+}, err: Error { errno: ENOMEM, msg: None }[0m
+[32m[    39.904][0m [93mWARN  [0m: [39m[0m[39mpage fault handler failed: info: PageFaultInfo {
+    address: 0x7ffffef3cf80,
+    required_perms: READ | WRITE,
+    is_forced: false,
+}, err: Error { errno: ENOMEM, msg: None }[0m
+
+echo $__ignored $?
+139
+
+cat /proc/meminfo
+[32m[    40.004][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[    40.020][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 275[0m
+[32m[    40.021][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 275[0m
+MemTotal:	26624 kB
+MemFree:	5844 kB
+MemAvailable:	5844 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	780 kB
+
+dpkg --audit
+Package libonig5 (amd64) requires reinstallation.
+
+dpkg --print-architecture
+amd64
+
+dmesg | tail -30
+[32m[    40.206][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[    40.213][0m [93mWARN  [0m: [39m[0m[39mpage fault handler failed: info: PageFaultInfo {
+    address: 0x555556067000,
+    required_perms: READ | WRITE,
+    is_forced: false,
+}, err: Error { errno: ENOMEM, msg: None }[0m
+[32m[    40.214][0m [93mWARN  [0m: [39m[0m[39mPID 17: terminating on signal SIGSEGV[0m
+[32m[    40.217][0m [93mWARN  [0m: [39m[0m[39mPID 16: terminating on signal SIGSEGV[0m
+[32m[    40.230][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[    40.281][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 103[0m
+[32m[    40.282][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 103[0m
+dmesg: read kernel buffer failed: Function not implemented
+[32m[    40.291][0m [93mWARN  [0m: [39m[0m[39mPID 14: terminating on signal SIGSEGV[0m
+
+Traceback (most recent call last):
+  File "/tmp/compat-diagnostics.MAjc3G/verify.py", line 80, in <module>
+    shutdown(p)
+    ~~~~~~~~^^^
+  File "/tmp/compat-diagnostics.MAjc3G/verify.py", line 45, in shutdown
+    p.expect(pexpect.EOF)
+    ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 354, in expect
+    return self.expect_list(compiled_pattern_list,
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+            timeout, searchwindowsize, async_)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 383, in expect_list
+    return exp.expect_loop(timeout)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 181, in expect_loop
+    return self.timeout(e)
+           ~~~~~~~~~~~~^^^
+  File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 144, in timeout
+    raise exc
+pexpect.exceptions.TIMEOUT: Timeout exceeded.
+<pexpect.pty_spawn.spawn object at 0x7fcd0eb36f90>
+command: /usr/bin/qemu-system-x86_64
+args: [b'/usr/bin/qemu-system-x86_64', b'-machine', b'q35', b'-accel', b'tcg', b'-cpu', b'max', b'-smp', b'1', b'-m', b'32', b'-nodefaults', b'-no-reboot', b'-display', b'none', b'-device', b'VGA', b'-monitor', b'none', b'-serial', b'stdio', b'-kernel', b'/tmp/compat-diagnostics.MAjc3G/dist/resolute-kernel', b'-append', b'earlycon loglevel=6 console=ttyS0 root=/dev/vda2 rootfstype=ext2 rw init=/usr/local/sbin/vm-init', b'-device', b'isa-debug-exit,iobase=0xf4,iosize=4', b'-drive', b'if=none,id=root,format=qcow2,file=/tmp/tmphnf58f9u/verify.qcow2', b'-device', b'virtio-blk-pci,drive=root,disable-legacy=on,queue-size=64,num-queues=1', b'-device', b'virtio-rng-pci,disable-legacy=on', b'-device', b'virtio-serial-pci,disable-legacy=on', b'-chardev', b'null,id=quiet', b'-device', b'virtconsole,chardev=quiet', b'-netdev', b'user,id=net0', b'-device', b'virtio-net-pci,netdev=net0,disable-legacy=on']
+buffer (last 100 chars): '.350]\x1b[0m \x1b[93mWARN  \x1b[0m: \x1b[39m\x1b[0m\x1b[39mUnimplemented syscall number: 334\x1b[0m\r\r\nresolute-recovery# '
+before (last 100 chars): '.350]\x1b[0m \x1b[93mWARN  \x1b[0m: \x1b[39m\x1b[0m\x1b[39mUnimplemented syscall number: 334\x1b[0m\r\r\nresolute-recovery# '
+after: <class 'pexpect.exceptions.TIMEOUT'>
+match: None
+match_index: None
+exitstatus: None
+flag_eof: False
+pid: 1422
+child_fd: 6
+closed: False
+timeout: 110
+delimiter: <class 'pexpect.exceptions.EOF'>
+logfile: None
+logfile_read: <_io.TextIOWrapper name='/qa/m1-diagnostics-serial.log' mode='a' encoding='utf-8'>
+logfile_send: None
+maxread: 2000
+ignorecase: False
+searchwindowsize: None
+delaybeforesend: 0.05
+delayafterclose: 0.1
+delayafterterminate: 0.1
+searcher: searcher_re:
+    0: EOF

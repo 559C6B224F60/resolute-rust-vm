@@ -1,0 +1,59 @@
+   Compiling typenum v1.20.1
+   Compiling const-oid v0.10.3
+   Compiling cpufeatures v0.3.1
+   Compiling cfg-if v1.0.5
+   Compiling twox-hash v2.1.5
+   Compiling resolute-os-rt v0.9.0 (/qa/m3-alloc.G2zWMg/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling ruzstd v0.9.1
+   Compiling resolute-nostd-core v1.0.0 (/qa/m3-alloc.G2zWMg/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling hybrid-array v0.4.15
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling lzma-rust2 v0.26.0
+   Compiling resolute-dpkg-pure v0.9.0 (/qa/m3-alloc.G2zWMg/12-Rust包管理与用户态/resolute-dpkg-pure)
+    Finished `release` profile [optimized] target(s) in 7.60s
+warning: the following packages contain code that will be rejected by a future version of Rust: sha2 v0.11.3
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+debugfs 1.47.2 (1-Jan-2025)
+
+debugfs 1.47.2 (1-Jan-2025)
+Allocated inode: 40
+debugfs 1.47.2 (1-Jan-2025)
+16 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:46149/test-key.asc /etc/apt/test.asc SHA256:63338c998c8f9d425d32162ba85a5e838940598656f479acd8bafcf841ab0cfc
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:46149/bad check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:46149/bad-index check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:46149/repo check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:46149/repo/dists/check/InRelease /tmp/InRelease
+16 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+16 MiB $ apt-get install -y hello-xz hello-zstd
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get install -y hello-stream
+Traceback (most recent call last):
+  File "/work/13-ARM64内核与EL0用户态/verify_arm64_net.py", line 118, in <module>
+    verify(
+    ~~~~~~^
+        os.getenv("QEMU_SYSTEM_AARCH64", "qemu-system-aarch64"), args.rom, args.disk,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args.evidence, args.timeout, args.wide_window, args.ram or (8, 16),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/13-ARM64内核与EL0用户态/verify_arm64_net.py", line 91, in verify
+    t1 = boot(qemu, rom, disk, memory, evidence / f"net-{memory}-boot1.log", initial, timeout)
+  File "/work/13-ARM64内核与EL0用户态/verify_arm64_net.py", line 37, in boot
+    run_cmd(vm, command, rc, marker)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/14-Rust核心系统重写/verify_pure_rust_apt.py", line 157, in run_cmd
+    raise RuntimeError(f"cmd={cmd!r} rc={rc} (want {want_rc}) marker={marker!r}\n{out}")
+RuntimeError: cmd='apt-get install -y hello-stream' rc=125 (want 0) marker='Setting up hello-stream'
+apt-get install -y hello-stream
+Unpacking hello-stream (2.10-1) ...
+anonymous allocation bytes=1310721 rc=-12
+resolute-dpkg-pure: panic
+

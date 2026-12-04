@@ -1,0 +1,40 @@
+=== resolute-v09-x86_64 ===
+  rust_elf      :   14 unique ( 128 paths),  19.17 MiB (  20104496 B)
+  non_rust_bin  :  296 unique ( 298 paths),  22.40 MiB (  23486056 B)
+  non_rust_so   :  381 unique ( 381 paths),  37.26 MiB (  39067696 B)
+  script        :  253 unique ( 259 paths),   0.64 MiB (    672887 B)
+  data_other    : 3167 unique (4474 paths),  11.16 MiB (  11701938 B)
+  Unique ELF Rust share (all ELFs incl .so) :  24.32% (19.17 / 78.83 MiB)
+  Unique Executable Rust share (excl .so)   :  46.12% (19.17 / 41.57 MiB)
+
+=== resolute-v10-x86_64 ===
+  rust_elf      :   16 unique ( 130 paths),  19.25 MiB (  20182936 B)
+  non_rust_bin  :  145 unique ( 146 paths),  13.98 MiB (  14654832 B)
+  non_rust_so   :  128 unique ( 128 paths),  29.52 MiB (  30949296 B)
+  script        :  249 unique ( 255 paths),   0.64 MiB (    668635 B)
+  data_other    : 3167 unique (4474 paths),  11.16 MiB (  11702585 B)
+  Unique ELF Rust share (all ELFs incl .so) :  30.68% (19.25 / 62.74 MiB)
+  Unique Executable Rust share (excl .so)   :  57.93% (19.25 / 33.22 MiB)
+
+=== resolute-pure-rust-x86_64 (v1.0) ===
+  rust_elf      :    7 unique (  11 paths),   0.21 MiB (    223752 B)
+  non_rust_bin  :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_so   :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  data_other    :    7 unique (   7 paths),   0.00 MiB (      1442 B)
+  Unique ELF Rust share (all ELFs incl .so) : 100.00% (0.21 / 0.21 MiB)
+  Unique Executable Rust share (excl .so)   : 100.00% (0.21 / 0.21 MiB)
+
+=== resolute-v10-arm64 ===
+  rust_elf      :    4 unique (   6 paths),   0.14 MiB (    147136 B)
+  non_rust_bin  :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_so   :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  data_other    :    5 unique (   5 paths),   0.00 MiB (      1424 B)
+  Unique ELF Rust share (all ELFs incl .so) : 100.00% (0.14 / 0.14 MiB)
+  Unique Executable Rust share (excl .so)   : 100.00% (0.14 / 0.14 MiB)
+
+
+=== Kernel Boot Header Assembly Audit (11-深层内核与超轻量x86/kernel-asm-audit.tsv) ===
+  v0.9: 3 boot header .S files (multiboot/header.S, multiboot2/header.S, pvh/note.S)
+  v1.0: 0 boot header .S files (replaced by pure-Rust #[link_section] statics via rust-boot-headers.patch)

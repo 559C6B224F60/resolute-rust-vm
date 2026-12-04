@@ -1,0 +1,4 @@
+   Compiling compiler_builtins v0.1.160 (/workspace/scratch/922038185ff1/work/rust/toolchain/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/workspace/scratch/922038185ff1/work/rust/toolchain/lib/rustlib/src/rust/library/core)
+   Compiling resolute-loader-abi v0.1.0 (/workspace/scratch/922038185ff1/work/x86/Resolute-Rust-VM-Handoff/09-内核交接/guest-loader/abi)
+    Finished `release` profile [optimized] target(s) in 12.97s

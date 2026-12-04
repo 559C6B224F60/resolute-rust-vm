@@ -1,0 +1,1 @@
+lower-stack: expected a 16-byte aligned real-mode stack top between 0x2000 and 0xfff0

@@ -1,0 +1,8 @@
+45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c  ubuntu-arm64-mirror/dists/resolute/InRelease
+1095e9e8f2be837e0b3b3c2415b2f892ca4fd896048833799d51e6adeb3ce297  ubuntu-arm64-mirror/dists/resolute/main/binary-arm64/Packages.gz
+6041e93bfd06bbf6dc8e255fc98d617520601d9e8b819b74eab6790a0cde5c3f  ubuntu-arm64-mirror/dists/resolute/universe/binary-arm64/Packages.gz
+8ab9e5cf329e88413dd502edd5e0907550132470ecb926d500d0d23a30c735d8  ubuntu-arm64-mirror/pool/main/h/hello/hello_2.10-5build1_arm64.deb
+4a180eebd05c79d43982523d2760f4d14fc85394a6154c870acc8c4f13c79799  ubuntu-arm64-mirror/pool/main/j/jq/jq_1.8.1-4ubuntu1_arm64.deb
+5ef77c0e6aea48d3c1f5343d5fe908e2ba30f71e3e02f867178b8d60a403d32f  ubuntu-arm64-mirror/pool/main/j/jq/libjq1_1.8.1-4ubuntu1_arm64.deb
+ccd57631285e57e0a509d3177153288689770ff65fdf16f3086eac8c799aa637  ubuntu-arm64-mirror/pool/main/libo/libonig/libonig5_6.9.10-1build1_arm64.deb
+169ed4e53893dc134dc848d98124240d56fe659181449e05a588a695f518ed11  ubuntu-arm64-mirror/pool/universe/t/tree/tree_2.3.1-1_arm64.deb

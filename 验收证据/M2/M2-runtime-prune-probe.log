@@ -1,0 +1,14 @@
+Removed libapt-pkg7.0 after checking installed package dependencies and ELF DT_NEEDED
+Removed liblz4-1 after checking installed package dependencies and ELF DT_NEEDED
+Removed libseccomp2 after checking installed package dependencies and ELF DT_NEEDED
+Removed libstdc++6 after checking installed package dependencies and ELF DT_NEEDED
+Installed Rust APT at the four default entry points
+/usr/local/bin/resolute-apt
+ld-linux-x86-64.so.2
+libc.so.6
+libgcc_s.so.1
+libm.so.6
+libnss_compat.so.2
+libnss_dns.so.2
+libnss_files.so.2
+libnss_hesiod.so.2

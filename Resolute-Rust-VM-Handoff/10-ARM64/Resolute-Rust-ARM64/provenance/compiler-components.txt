@@ -1,0 +1,5 @@
+Fixed Rust distribution components (SHA-256 confirmed against the dated upstream channel manifest).
+https://static.rust-lang.org/dist/2026-07-21/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz
+93334788db99ab47f6bafa4e6c16cf3c6fbf19580cd04c26efc68585a933d644
+https://static.rust-lang.org/dist/2026-07-21/rust-std-nightly-aarch64-unknown-none-softfloat.tar.xz
+4fec17843c2f04a1e3d849f2dbcb61a1d80a873292a48b48f6f05d0e800777e1

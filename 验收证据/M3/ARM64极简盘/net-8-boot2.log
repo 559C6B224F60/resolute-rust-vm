@@ -1,0 +1,31 @@
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 8 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] VirtIO-net IPv4 ready (10.0.2.15/24)
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# hello && hello-xz && hello-zstd
+Hello, world!
+Hello, world!
+Hello, world!
+resolute# echo __rc__$?
+__rc__0
+resolute# apt-get remove -y hello-xz hello-zstd
+Purging hello-xz ...
+Purging hello-zstd ...
+resolute# echo __rc__$?
+__rc__0
+resolute# test -e /usr/bin/hello-xz
+resolute# echo __rc__$?
+__rc__1
+resolute# test -e /usr/bin/hello-zstd
+resolute# echo __rc__$?
+__rc__1
+resolute# sha256sum /usr/share/hello-stream/data
+649b90127d74d6d2dfe4f1a143769625e57c8aa4097478cb8762e15a66029435  /usr/share/hello-stream/data
+resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.

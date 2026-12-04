@@ -1,0 +1,5 @@
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+ROM SHA-256 d98590469acebf5ce5adce7f539b9d6f2e6c7ccd14bba97d49a6364f77f00b18
+Kernel SHA-256 38093924093b7dd9ca65bd98c4e13bfa5028188c3fbdf3f0c80cccb65b381e62
+Original disk SHA-256 67d05dd01b51c71a6f10f01ad11eaa0eb9f1a8faebd534806845528ba3dc3127
+TCG q35 1 vCPU, 96 MiB

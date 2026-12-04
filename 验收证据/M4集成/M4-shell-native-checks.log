@@ -1,0 +1,8 @@
+PASS status=7: 'say() { printf "%s:%s\\n" "$1" "$2"; return 7; }; say first second'
+PASS status=0: 'case "$1" in setup|ready) echo seen ;; *) echo missed ;; esac'
+PASS status=0: 'case "$1" in "literal*") echo wrong ;; literal*) echo wildcard ;; esac'
+PASS status=6: 'trap \'printf "exit=%s\\n" "$?"\' EXIT; exit 6'
+PASS status=0: "printf '%s\\n' '$HOME'"
+PASS status=0: 'set -e; check() { false; echo after; }; check || exit 9'
+PASS status=0: 'f() { echo pipeline; }; f | wc -l'
+PASS status=0: 'g() {\n        case "$1" in\n           preinst|postinst)\n               echo matched\n               ;;\n           *)\n               echo different\n               ;;\n        esac\n    }\n    g postinst\n    '

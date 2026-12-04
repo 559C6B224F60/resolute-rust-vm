@@ -1,0 +1,95 @@
+
+/workspace/scratch/922038185ff1/work/m05/rom32.elf:     file format elf32-i386
+
+
+Disassembly of section .protected:
+
+ffff3000 <protected_main>:
+ffff3000:	66 b8 10 00          	mov    $0x10,%ax
+ffff3004:	66 8e d8             	mov    %ax,%ds
+ffff3007:	66 8e c0             	mov    %ax,%es
+ffff300a:	66 8e d0             	mov    %ax,%ss
+ffff300d:	bc fc 77 00 00       	mov    $0x77fc,%esp
+ffff3012:	ea 00 32 ff ff 08 00 	ljmp   $0x8,$0xffff3200
+
+Disassembly of section .paging:
+
+ffff3200 <prepare_tables>:
+ffff3200:	c6 05 04 05 00 00 50 	movb   $0x50,0x504
+ffff3207:	31 c0                	xor    %eax,%eax
+ffff3209:	a3 84 06 00 00       	mov    %eax,0x684
+ffff320e:	a3 80 06 00 00       	mov    %eax,0x680
+ffff3213:	b9 ff ff 00 00       	mov    $0xffff,%ecx
+ffff3218:	89 0d 88 06 00 00    	mov    %ecx,0x688
+ffff321e:	c7 05 8c 06 00 00 00 	movl   $0xcf9a00,0x68c
+ffff3225:	9a cf 00 
+ffff3228:	89 0d 90 06 00 00    	mov    %ecx,0x690
+ffff322e:	c7 05 94 06 00 00 00 	movl   $0xcf9200,0x694
+ffff3235:	92 cf 00 
+ffff3238:	a3 98 06 00 00       	mov    %eax,0x698
+ffff323d:	c7 05 9c 06 00 00 00 	movl   $0x209a00,0x69c
+ffff3244:	9a 20 00 
+ffff3247:	66 c7 05 a0 06 00 00 	movw   $0x1f,0x6a0
+ffff324e:	1f 00 
+ffff3250:	66 c7 05 a2 06 00 00 	movw   $0x680,0x6a2
+ffff3257:	80 06 
+ffff3259:	66 c7 05 a4 06 00 00 	movw   $0x0,0x6a4
+ffff3260:	00 00 
+ffff3262:	b9 00 40 01 00       	mov    $0x14000,%ecx
+ffff3267:	89 81 04 c0 ff ff    	mov    %eax,-0x3ffc(%ecx)
+ffff326d:	89 81 00 c0 ff ff    	mov    %eax,-0x4000(%ecx)
+ffff3273:	89 81 04 d0 ff ff    	mov    %eax,-0x2ffc(%ecx)
+ffff3279:	89 81 00 d0 ff ff    	mov    %eax,-0x3000(%ecx)
+ffff327f:	89 81 04 e0 ff ff    	mov    %eax,-0x1ffc(%ecx)
+ffff3285:	89 81 00 e0 ff ff    	mov    %eax,-0x2000(%ecx)
+ffff328b:	89 81 04 f0 ff ff    	mov    %eax,-0xffc(%ecx)
+ffff3291:	89 81 00 f0 ff ff    	mov    %eax,-0x1000(%ecx)
+ffff3297:	89 41 04             	mov    %eax,0x4(%ecx)
+ffff329a:	89 01                	mov    %eax,(%ecx)
+ffff329c:	83 c1 08             	add    $0x8,%ecx
+ffff329f:	81 f9 00 50 01 00    	cmp    $0x15000,%ecx
+ffff32a5:	75 c0                	jne    ffff3267 <prepare_tables+0x67>
+ffff32a7:	31 c0                	xor    %eax,%eax
+ffff32a9:	a3 04 00 01 00       	mov    %eax,0x10004
+ffff32ae:	c7 05 00 00 01 00 03 	movl   $0x11003,0x10000
+ffff32b5:	10 01 00 
+ffff32b8:	a3 04 10 01 00       	mov    %eax,0x11004
+ffff32bd:	c7 05 00 10 01 00 03 	movl   $0x12003,0x11000
+ffff32c4:	20 01 00 
+ffff32c7:	a3 1c 10 01 00       	mov    %eax,0x1101c
+ffff32cc:	c7 05 18 10 01 00 03 	movl   $0x13003,0x11018
+ffff32d3:	30 01 00 
+ffff32d6:	a3 04 20 01 00       	mov    %eax,0x12004
+ffff32db:	c7 05 00 20 01 00 83 	movl   $0x83,0x12000
+ffff32e2:	00 00 00 
+ffff32e5:	a3 fc 3f 01 00       	mov    %eax,0x13ffc
+ffff32ea:	c7 05 f8 3f 01 00 03 	movl   $0x14003,0x13ff8
+ffff32f1:	40 01 00 
+ffff32f4:	b8 80 4f 01 00       	mov    $0x14f80,%eax
+ffff32f9:	b9 01 00 ff ff       	mov    $0xffff0001,%ecx
+ffff32fe:	89 08                	mov    %ecx,(%eax)
+ffff3300:	c7 40 04 00 00 00 00 	movl   $0x0,0x4(%eax)
+ffff3307:	83 c0 08             	add    $0x8,%eax
+ffff330a:	81 c1 00 10 00 00    	add    $0x1000,%ecx
+ffff3310:	3d 00 50 01 00       	cmp    $0x15000,%eax
+ffff3315:	75 e7                	jne    ffff32fe <prepare_tables+0xfe>
+ffff3317:	ea 00 3f ff ff 08 00 	ljmp   $0x8,$0xffff3f00
+
+Disassembly of section .switch:
+
+ffff3f00 <switch_to_long>:
+ffff3f00:	0f 01 15 a0 06 00 00 	lgdtl  0x6a0
+ffff3f07:	0f 20 e0             	mov    %cr4,%eax
+ffff3f0a:	83 c8 20             	or     $0x20,%eax
+ffff3f0d:	0f 22 e0             	mov    %eax,%cr4
+ffff3f10:	b8 00 00 01 00       	mov    $0x10000,%eax
+ffff3f15:	0f 22 d8             	mov    %eax,%cr3
+ffff3f18:	b9 80 00 00 c0       	mov    $0xc0000080,%ecx
+ffff3f1d:	0f 32                	rdmsr
+ffff3f1f:	0d 00 01 00 00       	or     $0x100,%eax
+ffff3f24:	0f 30                	wrmsr
+ffff3f26:	bc f8 77 00 00       	mov    $0x77f8,%esp
+ffff3f2b:	0f 20 c0             	mov    %cr0,%eax
+ffff3f2e:	0d 00 00 01 80       	or     $0x80010000,%eax
+ffff3f33:	0f 22 c0             	mov    %eax,%cr0
+ffff3f36:	ea 00 40 ff ff 18 00 	ljmp   $0x18,$0xffff4000

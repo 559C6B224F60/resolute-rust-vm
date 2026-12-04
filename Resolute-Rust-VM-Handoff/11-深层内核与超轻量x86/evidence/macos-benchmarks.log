@@ -1,0 +1,6 @@
+Host x86 QEMU: QEMU emulator version 11.1.4
+Host arm64 QEMU: QEMU emulator version 11.1.4
+x86_64 Ubuntu 26.04 (rust-bios, 32 MiB, tcg): median_boot=0.82s (runs=[0.82, 0.91, 0.8, 0.83, 0.77]), median_rss=100.1 MiB (rss_kb=[103232, 85584, 103200, 101568, 102464])
+x86_64 Pure-Rust Zero-Libc (rust-bios, 16 MiB, tcg): median_boot=0.61s (runs=[0.65, 0.65, 0.57, 0.61, 0.61]), median_rss=72.2 MiB (rss_kb=[73984, 74272, 74784, 73456, 73408])
+ARM64 EL0 Pure-Rust (virt-10.0, 8 MiB, tcg): median_boot=0.06s (runs=[0.15, 0.06, 0.06, 0.06, 0.06]), median_rss=40.5 MiB (rss_kb=[41312, 41504, 41488, 41456, 41472])
+ARM64 EL0 Pure-Rust (virt-10.0, 8 MiB, Apple HVF host): median_boot=0.06s (runs=[0.06, 0.05, 0.06, 0.05, 0.06]), median_rss=37.7 MiB (rss_kb=[38864, 38032, 38752, 38096, 38624])

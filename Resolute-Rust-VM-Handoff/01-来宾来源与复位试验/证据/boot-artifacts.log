@@ -1,0 +1,32 @@
+PASS ESP BOOTX64.EFI byte-identical to release copy
+PASS direct-kernel.py rebuilds the released direct image from the ESP ELF byte for byte
+aca41d35e626f9d8cce82f1c8edb46d8739b2d7072cd8748484f9d7169112438  /workspace/work/source-audit/bootx64.efi
+27cbb0823e37afd7d142ed3e437f95ce5f95402ed7c547b4a54070f8da643169  /workspace/work/source-audit/esp-kernel.elf
+38093924093b7dd9ca65bd98c4e13bfa5028188c3fbdf3f0c80cccb65b381e62  /workspace/work/source-audit/direct-from-esp
+
+Elf file type is EXEC (Executable file)
+Entry point 0x1001248
+There are 7 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x001000 0xffffffff81000000 0x0000000001000000 0x000048 0x000048 R   0x1000
+  NOTE           0x001048 0xffffffff81000048 0x0000000001000048 0x000000 0x000000 R   0x1
+  LOAD           0x002000 0x0000000001001000 0x0000000001001000 0x008026 0x049000 RWE 0x1000
+  LOAD           0x00b000 0x0000000000008000 0x000000000104a000 0x001000 0x001000 RWE 0x1000
+  LOAD           0x00c000 0xffffffff8104b000 0x000000000104b000 0x3f0c4e 0x3f0c4e R E 0x1000
+  LOAD           0x3fd000 0xffffffff8143c000 0x000000000143c000 0x129c34 0x129c34 R   0x1000
+  LOAD           0x527000 0xffffffff81566000 0x0000000001566000 0x007914 0x00e800 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .multiboot_header .multiboot2_header 
+   01     .note.Xen 
+   02     .bsp_boot .bsp_boot.stack 
+   03     .ap_boot 
+   04     .text 
+   05     .ex_table .ktest_array .init_array .sensitive_io_ports .rodata .eh_frame_hdr .eh_frame 
+   06     .data .cpu_local_tss .cpu_local .bss 
+ 15284: 0000000001001248     0 NOTYPE  GLOBAL DEFAULT    4 __multiboot_boot
+PASS esp-kernel.elf: bundled vDSO byte-identical at file offset 0x4530a0
+PASS direct-from-esp: bundled vDSO byte-identical at file offset 0x4920a0

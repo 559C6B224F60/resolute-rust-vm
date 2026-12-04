@@ -1,0 +1,96 @@
+--- |
+  ; ModuleID = '/workspace/scratch/922038185ff1/work/m05/switch32.ll'
+  source_filename = "resolute_rom_switch32.2a156d3f032eea98-cgu.0"
+  target datalayout = "e-m:e-p:32:32-p270:32:32-p271:32:32-p272:64:64-i128:128-f64:32:64-f80:32-n8:16:32-S128"
+  target triple = "i386-unknown-none"
+  
+  ; Function Attrs: noredzone noreturn nounwind optsize
+  define dso_local void @switch_to_long() unnamed_addr #0 section ".switch" {
+  start:
+    tail call void @resolute_enter_long(i32 noundef 1696, i32 noundef 65536, i32 noundef -49152, i16 noundef zeroext 24, i32 noundef 30712) #1
+    unreachable
+  }
+  
+  ; Function Attrs: noredzone noreturn nounwind optsize
+  declare dso_local void @resolute_enter_long(i32 noundef, i32 noundef, i32 noundef, i16 noundef zeroext, i32 noundef) unnamed_addr #0
+  
+  attributes #0 = { noredzone noreturn nounwind optsize "target-cpu"="i386" "target-features"="-aes,-avx,-avx10.1,-avx10.2,-avx2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-f16c,-fma,-fma4,-gfni,-kl,-pclmul,-sha,-sha512,-sm3,-sm4,-sse,-sse2,-sse3,-sse4.1,-sse4.2,-sse4a,-ssse3,-vaes,-vpclmulqdq,-widekl,-xop,-aes,-avx,-avx10.1,-avx10.2,-avx2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-f16c,-fma,-fma4,-gfni,-kl,-pclmul,-sha,-sha512,-sm3,-sm4,-sse2,-sse3,-sse4.1,-sse4.2,-sse4a,-ssse3,-vaes,-vpclmulqdq,-widekl,-xop,+soft-float" }
+  attributes #1 = { noreturn nounwind }
+  
+  !llvm.ident = !{!0}
+  
+  !0 = !{!"rustc version 1.99.0-nightly (87e5904f5 2026-07-20)"}
+...
+---
+name:            switch_to_long
+alignment:       1
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+noPhis:          false
+isSSA:           true
+noVRegs:         false
+hasFakeUses:     false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHContTarget: false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: false
+registers:
+  - { id: 0, class: gr32, preferred-register: '', flags: [  ] }
+liveins:         []
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       0
+  offsetAdjustment: 0
+  maxAlignment:    4
+  adjustsStack:    false
+  hasCalls:        false
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 4294967295
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: false
+  localFrameSize:  0
+fixedStack:      []
+stack:           []
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  amxProgModel:    None
+body:             |
+  bb.0.start:
+    liveins: $cr0, $cr4
+    LGDT32m $noreg, 1, $noreg, 1696, $noreg
+    $eax = MOV32rc $cr4
+    $eax = OR32ri8 $eax, 32, implicit-def dead $eflags
+    $cr4 = MOV32cr $eax
+    $eax = MOV32ri 65536
+    $cr3 = MOV32cr $eax
+    $ecx = MOV32ri -1073741696
+    RDMSR implicit-def $eax, implicit-def $edx, implicit $ecx
+    $eax = OR32ri $eax, 256, implicit-def dead $eflags
+    WRMSR implicit $eax, implicit $edx, implicit $ecx
+    $esp = MOV32ri 30712
+    $eax = MOV32rc $cr0
+    $eax = OR32ri $eax, -2147418112, implicit-def dead $eflags
+    $cr0 = MOV32cr $eax
+    FARJMP32i -49152, 24
+...

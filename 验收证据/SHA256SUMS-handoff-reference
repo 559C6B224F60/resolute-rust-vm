@@ -1,0 +1,6 @@
+fd3f26faf2ed929d034f879be175d1a05c73261ed3c46256c02d54aaada19db3  Resolute-Rust-VM-Handoff/resolute-v10-x86_64/resolute-kernel
+fccc88e58094e9071472ac9177f542e4333cca854f7079421a64bfa5350d16e2  Resolute-Rust-VM-Handoff/resolute-v10-x86_64/resolute-rust.qcow2
+11ecdcca4e4618184fbeb792111b83d8da6463ceda54d7ecabcd9b989b1f553f  Resolute-Rust-VM-Handoff/resolute-pure-rust-x86_64/resolute-kernel
+2cff8a70200214cd7581449d6860183dac1c9f5578ebf0146280e94155928d96  Resolute-Rust-VM-Handoff/resolute-pure-rust-x86_64/resolute-pure-rust.qcow2
+460b02faf83f0062e910e6e7b07a3d18f80b7e0657541271a0eb11eb9bd4d85b  Resolute-Rust-VM-Handoff/resolute-v10-arm64/resolute-arm64-v02.rom
+6794aed68fb269b6891b44ca52d181495a31ba7a835abc3e1d5d6b0ffd577f61  Resolute-Rust-VM-Handoff/resolute-v10-arm64/rootfs.ext2

@@ -1,0 +1,8 @@
+path	size_bytes	pt_interp	unstripped_undef_syms	libc_syms	file_desc
+/usr/bin/corebox	17848	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg	110944	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg-query	110944	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sh	30072	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sysbox	77808	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/sbin/init	30072	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/var/cache/apt/archives/hello-resolute.deb:/usr/bin/hello	672	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped

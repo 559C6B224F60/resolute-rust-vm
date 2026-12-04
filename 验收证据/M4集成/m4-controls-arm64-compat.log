@@ -1,0 +1,155 @@
+   Compiling zeroize v1.9.2
+   Compiling subtle v2.6.1
+   Compiling typenum v1.20.1
+   Compiling rand_core v0.10.1
+   Compiling cmov v0.5.4
+   Compiling ctutils v0.4.8
+   Compiling const-oid v0.10.3
+   Compiling hybrid-array v0.4.15
+   Compiling cpubits v0.1.1
+   Compiling autocfg v1.5.1
+   Compiling base64ct v1.8.3
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling pem-rfc7468 v1.0.0
+   Compiling num-traits v0.2.19
+   Compiling libc v0.2.191
+   Compiling digest v0.11.3
+   Compiling der v0.8.3
+   Compiling spki v0.8.1
+   Compiling crypto-bigint v0.7.11
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.1
+   Compiling pkcs8 v0.11.0
+   Compiling hmac v0.13.0
+   Compiling ff v0.14.0
+   Compiling inout v0.2.6
+   Compiling group v0.14.0
+   Compiling signature v3.0.0
+   Compiling semver v1.0.28
+   Compiling base16ct v1.0.0
+   Compiling sec1 v0.8.1
+   Compiling rustc_version v0.4.1
+   Compiling cipher v0.5.2
+   Compiling hkdf v0.13.0
+   Compiling universal-hash v0.6.1
+   Compiling elliptic-curve v0.14.3
+   Compiling primefield v0.14.0
+   Compiling curve25519-dalek v5.1.0
+   Compiling sha2 v0.11.3
+   Compiling wnaf v0.14.1
+   Compiling rfc6979 v0.6.0
+   Compiling rustls-pki-types v1.16.0
+   Compiling ecdsa v0.17.0
+   Compiling primeorder v0.14.0
+   Compiling polyval v0.7.3
+   Compiling aead v0.6.1
+   Compiling untrusted v0.9.0
+   Compiling getrandom v0.4.3
+   Compiling rustls v0.23.41
+   Compiling paste v1.0.15
+   Compiling rustls-webpki v0.103.17
+   Compiling ghash v0.6.0
+   Compiling poly1305 v0.9.1
+   Compiling crypto-primes v0.7.2
+   Compiling ctr v0.10.1
+   Compiling chacha20 v0.10.2
+   Compiling aes v0.9.4
+   Compiling ed25519 v3.0.0
+   Compiling pkcs1 v0.8.0
+   Compiling once_cell v1.21.4
+   Compiling rsa v0.10.0
+   Compiling aes-gcm v0.11.1
+   Compiling ed25519-dalek v3.0.0
+   Compiling chacha20poly1305 v0.11.0
+   Compiling x25519-dalek v3.0.0
+   Compiling p256 v0.14.0
+   Compiling p384 v0.14.0
+   Compiling rustls-rustcrypto v0.1.0-pre.0
+   Compiling webpki-roots v1.0.12
+   Compiling resolute-https v0.1.0 (/work/14-Rust核心系统重写/resolute-https)
+    Finished `release` profile [optimized] target(s) in 51.43s
+   Compiling hybrid-array v0.4.15
+   Compiling crc32fast v1.5.6
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling miniz_oxide v0.9.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling twox-hash v2.1.5
+   Compiling ruzstd v0.9.1
+   Compiling lzma-rust2 v0.26.0
+   Compiling flate2 v1.1.11
+   Compiling resolute-tar v1.0.0 (/work/14-Rust核心系统重写/resolute-tar)
+    Finished `release` profile [optimized] target(s) in 16.35s
+   Compiling libc v0.2.191
+   Compiling cpufeatures v0.3.1
+   Compiling sha2 v0.11.3
+   Compiling lzma-rust2 v0.26.0
+   Compiling resolute-dpkg v0.9.0 (/work/12-Rust包管理与用户态/resolute-dpkg)
+    Finished `release` profile [optimized] target(s) in 19.69s
+   Compiling resolute-dpkg-query v0.9.0 (/work/12-Rust包管理与用户态/resolute-dpkg-query)
+    Finished `release` profile [optimized] target(s) in 6.38s
+/qa/ubuntu-base-26.04-base-arm64.tar.gz: OK
+   Compiling resolute-os-rt v0.9.0 (/work/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-vm-init v0.9.0 (/work/12-Rust包管理与用户态/vm-init)
+    Finished `release` profile [optimized] target(s) in 1.16s
+Removed libapt-pkg7.0 after checking installed package dependencies and ELF DT_NEEDED
+Removed liblz4-1 after checking installed package dependencies and ELF DT_NEEDED
+Removed libseccomp2 after checking installed package dependencies and ELF DT_NEEDED
+Removed libstdc++6 after checking installed package dependencies and ELF DT_NEEDED
+Installed Rust APT at the four default entry points
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE-ARM64: 6407/131072 files (0.0% non-contiguous), 31687/524288 blocks
+127.0.0.1 - - [04/Dec/2026 04:35:02] "GET /dists/resolute/InRelease HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:35:02] "GET /dists/resolute/main/binary-arm64/Packages.gz HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:35:07] "GET /dists/resolute/universe/binary-arm64/Packages.gz HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:22] "GET /pool/main/libo/libonig/libonig5_6.9.10-1build1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:22] "GET /pool/main/j/jq/libjq1_1.8.1-4ubuntu1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:22] "GET /pool/main/j/jq/jq_1.8.1-4ubuntu1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:22] "GET /pool/universe/t/tree/tree_2.3.1-1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:22] "GET /pool/main/h/hello/hello_2.10-5build1_arm64.deb HTTP/1.1" 200 -
+e2fsck 1.47.2 (1-Jan-2025)
+127.0.0.1 - - [04/Dec/2026 04:36:29] "GET /ca.pem HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:29] "GET /dists/resolute/InRelease HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:30] "GET /dists/resolute/InRelease HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:30] "GET /dists/resolute/InRelease HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:31] "GET /dists/resolute/main/binary-arm64/Packages.gz HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:36:33] "GET /dists/resolute/universe/binary-arm64/Packages.gz HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:37:33] "GET /pool/main/libo/libonig/libonig5_6.9.10-1build1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:37:33] "GET /pool/main/j/jq/libjq1_1.8.1-4ubuntu1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:37:34] "GET /pool/main/j/jq/jq_1.8.1-4ubuntu1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:37:34] "GET /pool/universe/t/tree/tree_2.3.1-1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:37:34] "GET /pool/main/h/hello/hello_2.10-5build1_arm64.deb HTTP/1.1" 200 -
+e2fsck 1.47.2 (1-Jan-2025)
+$ printf 'b\na\nb\n' | resolute-sysbox sort -u
+$ printf '2\n10\n1\n' | resolute-sysbox sort -nr
+$ printf 'a\na\nb\n' | resolute-sysbox uniq -c
+$ printf 'a,b,c\n' | resolute-sysbox cut -d, -f2-
+$ printf 'alpha\n' | resolute-sysbox tr a-z A-Z
+$ printf 'one' | resolute-sysbox tee /tmp/io && printf 'two' | resolute-sysbox tee -a /tmp/io
+$ cat /tmp/io; echo
+$ resolute-sysbox dd if=/tmp/io of=/tmp/copied bs=3 count=1 && cat /tmp/copied; echo
+$ resolute-sysbox stat -c %s /tmp/copied
+$ resolute-sysbox df /
+$ resolute-sysbox du -s /tmp
+$ resolute-sysbox basename /tmp/file.txt .txt
+$ resolute-sysbox dirname /tmp/file.txt
+$ ln -s /tmp/copied /tmp/test-link
+$ resolute-sysbox readlink /tmp/test-link
+$ resolute-sysbox realpath /tmp/../tmp/test-link
+$ resolute-sysbox seq 1 2 5
+$ resolute-sysbox yes confirmed | head -n 1
+$ resolute-sysbox expr 8 + 2
+$ printf 'a,b,c\nd,e,f\n' | resolute-sysbox awk -F, '{print NR, $2, $NF}'
+$ printf 'note\nitem3\n' | resolute-sysbox awk '/^item/ {print $0}'
+$ printf 'a\nentry=old\n.\n1s/old/new/\nwq\n' | resolute-sysbox ed -s /tmp/edited && cat /tmp/edited
+$ : > /tmp/empty && test -e /tmp/empty
+PASS arm64-ubuntu: 18 Rust terminal applets, shell execution, and clean shutdown

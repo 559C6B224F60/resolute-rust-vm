@@ -1,0 +1,19 @@
+
+/workspace/work/boot-handoff/verified-delivery/rom.elf:     file format elf32-i386
+
+
+Disassembly of section .firmware:
+
+00002000 <firmware_main>:
+    2000:	c6 06 00 05 53       	movb   $0x53,0x500
+    2005:	ba f8 03             	mov    $0x3f8,%dx
+    2008:	b0 53                	mov    $0x53,%al
+    200a:	ee                   	out    %al,(%dx)
+    200b:	f3 90                	pause
+    200d:	eb fc                	jmp    200b <firmware_main+0xb>
+
+Disassembly of section .reset:
+
+0000fff0 <reset>:
+    fff0:	66 bc 00 70 00 00    	mov    $0x7000,%esp
+    fff6:	66 e8 04 20 ff ff    	calll  2000 <firmware_main>

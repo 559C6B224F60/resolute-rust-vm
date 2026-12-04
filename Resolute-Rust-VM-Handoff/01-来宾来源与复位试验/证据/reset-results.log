@@ -1,0 +1,10 @@
+qemu-system-x86_64: terminating on signal 15 from pid 18955 (python3)
+rust: reset bytes c606000552c606f80358ebfe
+0000000000000500: 0x52
+00000000000003f8: 0x58
+serial length=0 bytes hex=
+qemu-system-x86_64: terminating on signal 15 from pid 18948 (python3)
+control: reset bytes c606000552baf803b058eeebfe
+0000000000000500: 0x52
+00000000000003f8: 0x00
+serial length=1 bytes hex=58

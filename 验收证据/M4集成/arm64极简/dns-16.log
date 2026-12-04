@@ -1,0 +1,20 @@
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 16 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] VirtIO-net IPv4 ready (10.0.2.15/24)
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# printf 'nameserver 10.0.2.2\n' > /etc/resolv.conf
+resolute# echo __rc__$?
+__rc__0
+resolute# fetch http://mirror.resolute.test:44785/test.txt /tmp/dns-test SHA256:e14b346ec3ea4edc3f9389a90e00abdd190649f53f4d6f315792f51c9206b100
+resolute# echo __rc__$?
+__rc__0
+resolute# cat /tmp/dns-test
+arm64 DNS test over QEMU
+resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.

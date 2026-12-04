@@ -1,0 +1,75 @@
+ARM64 boot: 0.66s at 32 MiB
+$ cat /etc/resolv.conf
+cat /etc/resolv.conf
+nameserver 10.0.2.3
+
+$ printf 'Types: deb\nURIs: http://10.0.2.2:45893\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/ubuntu.sources
+printf 'Types: deb\nURIs: http://10.0.2.2:45893\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/ubuntu.sources
+
+$ /usr/bin/apt-get -o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=- update
+/usr/bin/apt-get -o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=- update
+[GNUPG:] GOODSIG 871920d1991bc93c
+Reading package lists... Done
+
+$ /usr/bin/apt-cache policy tree
+/usr/bin/apt-cache policy tree
+tree:
+  Installed: (none)
+  Candidate: 2.3.1-1
+
+$ /usr/bin/apt-get -s install jq
+/usr/bin/apt-get -s install jq
+Inst libonig5 (6.9.10-1build1)
+Inst libjq1 (1.8.1-4ubuntu1)
+Inst jq (1.8.1-4ubuntu1)
+
+$ cat /proc/meminfo
+cat /proc/meminfo
+MemTotal:	26696 kB
+MemFree:	20024 kB
+MemAvailable:	20024 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	560 kB
+
+$ /usr/bin/apt-get -y install jq tree hello
+/usr/bin/apt-get -y install jq tree hello
+Unpacking libonig5 (6.9.10-1build1) ...
+Setting up libonig5 (6.9.10-1build1) ...
+Unpacking libjq1 (1.8.1-4ubuntu1) ...
+Setting up libjq1 (1.8.1-4ubuntu1) ...
+Unpacking jq (1.8.1-4ubuntu1) ...
+Setting up jq (1.8.1-4ubuntu1) ...
+Unpacking tree (2.3.1-1) ...
+Setting up tree (2.3.1-1) ...
+Unpacking hello (2.10-5build1) ...
+Setting up hello (2.10-5build1) ...
+
+$ jq --version && tree --version && hello
+jq --version && tree --version && hello
+jq-1.8.1
+tree v2.3.1 © 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+Hello, world!
+
+$ cat /proc/meminfo
+cat /proc/meminfo
+MemTotal:	26696 kB
+MemFree:	15964 kB
+MemAvailable:	15964 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	860 kB
+
+ARM64 boot: 0.29s at 32 MiB
+printf '42\n' | jq -M . && tree --version && hello
+42
+tree v2.3.1 © 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+Hello, world!
+
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE-ARM64: 6464/131072 files (0.1% non-contiguous), 52621/524288 blocks
+PASS 32 MiB: official Ubuntu metadata, universe index, jq dependencies, native binaries and reboot

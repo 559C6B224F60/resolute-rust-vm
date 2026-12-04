@@ -1,0 +1,2 @@
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+ROM SHA-256 067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b

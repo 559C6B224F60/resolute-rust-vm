@@ -1,0 +1,15 @@
+0xffffffff813d5dd9: ostd::panic::print_stack_trace at ??:?
+0xffffffff8109675c: aster_core::thread::oops::panic_handler at ??:?
+0xffffffff810a2886: __ostd_panic_handler at ??:?
+0xffffffff8104b006: __rustc::rust_begin_unwind at ??:?
+0xffffffff8143a47b: core::panicking::panic_fmt at ??:?
+0xffffffff81432f52: core::result::unwrap_failed at ??:?
+0xffffffff8123880b: <ostd::mm::frame::Frame<ostd::mm::page_table::node::PageTablePageMeta<ostd::mm::vm_space::UserPtConfig>>>::alloc at ??:?
+0xffffffff8127702b: <ostd::mm::page_table::node::entry::Entry<ostd::mm::vm_space::UserPtConfig>>::alloc_if_none at ??:?
+0xffffffff81189964: <ostd::mm::page_table::cursor::Cursor<ostd::mm::vm_space::UserPtConfig>>::new at ??:?
+0xffffffff81083733: <aster_core::vm::vmar::vmar_impls::Vmar>::handle_page_fault at ??:?
+0xffffffff81290b5d: aster_core::thread::exception::handle_exception at ??:?
+0xffffffff812d3855: unwinding::panic::catch_unwind::<(), aster_core::thread::task::create_new_user_task::{closure#1}> at ??:?
+0xffffffff8140541d: <alloc::boxed::Box<dyn core::ops::function::FnOnce<(), Output = ()> + core::marker::Send> as core::ops::function::FnOnce<()>>::call_once at ??:?
+0xffffffff813f539a: kernel_task_entry at ??:?
+0xffffffff81402d94: syscall_return at ??:?

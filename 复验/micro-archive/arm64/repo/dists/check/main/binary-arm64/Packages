@@ -1,0 +1,46 @@
+Package: hello-resolute
+Version: 2.10-1
+Architecture: arm64
+Priority: optional
+Section: devel
+Maintainer: Resolute Pure-Rust Project <root@localhost>
+Description: Pure-Rust zero-libc ARM64 EL0 Hello package
+Filename: pool/hello-resolute_2.10-1_arm64.deb
+Size: 950
+SHA256: c128e01b5572e2d4608b004d8a7de298c889f958e04fe9b35dd15502a0a3aab7
+
+Package: hello-stream
+Version: 2.10-1
+Architecture: arm64
+Priority: optional
+Section: devel
+Maintainer: Resolute Pure-Rust Project <root@localhost>
+Description: Pure-Rust zero-libc ARM64 EL0 Hello package
+Filename: pool/hello-stream_2.10-1_arm64.deb
+Size: 768
+SHA256: 505ba5834382e99552d68d842b161a8ecf4d042b7a6b1277bc010db850882490
+
+Package: hello-xz
+Version: 2.10-1
+Architecture: arm64
+Priority: optional
+Section: devel
+Maintainer: Resolute Pure-Rust Project <root@localhost>
+Description: Pure-Rust zero-libc ARM64 EL0 Hello package
+Depends: missing-package | hello-resolute (= 2.10-1)
+Filename: pool/hello-xz_2.10-1_arm64.deb
+Size: 1084
+SHA256: be672cef58bee1e970804e4bbe47e0823caec99014526de94282535826edffa7
+
+Package: hello-zstd
+Version: 2.10-1
+Architecture: arm64
+Priority: optional
+Section: devel
+Maintainer: Resolute Pure-Rust Project <root@localhost>
+Description: Pure-Rust zero-libc ARM64 EL0 Hello package
+Depends: missing-package | hello-resolute (= 2.10-1)
+Filename: pool/hello-zstd_2.10-1_arm64.deb
+Size: 968
+SHA256: 43be3d28c193ce15ffe6c687d2a4715e1c2a96c574cdb8f39c6f064e0250469b
+

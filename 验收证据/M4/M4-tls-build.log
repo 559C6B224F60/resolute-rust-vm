@@ -1,0 +1,91 @@
+     Locking 99 packages to latest Rust 1.99.0-nightly compatible versions
+   Compiling zeroize v1.9.2
+   Compiling subtle v2.6.1
+   Compiling typenum v1.20.1
+   Compiling rand_core v0.10.1
+   Compiling cmov v0.5.4
+   Compiling const-oid v0.10.3
+   Compiling cpubits v0.1.1
+   Compiling cpufeatures v0.3.1
+   Compiling autocfg v1.5.1
+   Compiling ctutils v0.4.8
+   Compiling base64ct v1.8.3
+   Compiling cfg-if v1.0.5
+   Compiling ff v0.14.0
+   Compiling pem-rfc7468 v1.0.0
+   Compiling proc-macro2 v1.0.107
+   Compiling num-traits v0.2.19
+   Compiling der v0.8.3
+   Compiling unicode-ident v1.0.27
+   Compiling hybrid-array v0.4.15
+   Compiling quote v1.0.47
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling crypto-bigint v0.7.11
+   Compiling inout v0.2.6
+   Compiling group v0.14.0
+   Compiling spki v0.8.1
+   Compiling digest v0.11.3
+   Compiling hmac v0.13.0
+   Compiling pkcs8 v0.11.0
+   Compiling signature v3.0.0
+   Compiling base16ct v1.0.0
+   Compiling semver v1.0.28
+   Compiling sec1 v0.8.1
+   Compiling hkdf v0.13.0
+   Compiling rustc_version v0.4.1
+   Compiling cipher v0.5.2
+   Compiling universal-hash v0.6.1
+   Compiling curve25519-dalek v5.1.0
+   Compiling sha2 v0.11.3
+   Compiling syn v2.0.119
+   Compiling rustls-pki-types v1.16.0
+   Compiling polyval v0.7.3
+   Compiling aead v0.6.1
+   Compiling untrusted v0.9.0
+   Compiling rustls v0.23.41
+   Compiling paste v1.0.15
+   Compiling getrandom v0.4.3
+   Compiling rustls-webpki v0.103.17
+   Compiling ghash v0.6.0
+   Compiling ctr v0.10.1
+   Compiling aes v0.9.4
+   Compiling elliptic-curve v0.14.3
+   Compiling primefield v0.14.0
+   Compiling wnaf v0.14.1
+   Compiling rfc6979 v0.6.0
+   Compiling ecdsa v0.17.0
+   Compiling primeorder v0.14.0
+   Compiling crypto-primes v0.7.2
+   Compiling chacha20 v0.10.2
+   Compiling poly1305 v0.9.1
+   Compiling ed25519 v3.0.0
+   Compiling pkcs1 v0.8.0
+   Compiling once_cell v1.21.4
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling chacha20poly1305 v0.11.0
+   Compiling p256 v0.14.0
+   Compiling rsa v0.10.0
+   Compiling x25519-dalek v3.0.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling p384 v0.14.0
+   Compiling aes-gcm v0.11.1
+   Compiling resolute-os-rt v0.9.0 (/work/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-nostd-core v1.0.0 (/work/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling webpki-roots v1.0.12
+   Compiling rustls-rustcrypto v0.1.0-pre.0
+   Compiling resolute-https-pure v0.1.0 (/work/14-Rust核心系统重写/resolute-https-pure)
+    Finished `release` profile [optimized] target(s) in 19.27s
+
+Elf file type is EXEC (Executable file)
+Entry point 0x4000b0
+There is 1 program header, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x0b6018 0x0b6018 R E 0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text .rodata .got 
+-rwxrwxrwx 2 root root 1.1M Dec  3 20:18 /qa/m4-tls-target/x86_64-unknown-none/release/resolute-https

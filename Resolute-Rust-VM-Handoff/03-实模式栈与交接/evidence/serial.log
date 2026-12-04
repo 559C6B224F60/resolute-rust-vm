@@ -1,0 +1,3 @@
+reset bytes=12 firmware bytes=15
+reset=0xfffffff0 CALL=0xfffffff6 firmware=0xffff2000 checkpoint=53
+ESP=0x6ffc return EIP=0xfffc COM1=53 COM2=empty

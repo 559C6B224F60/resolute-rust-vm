@@ -1,0 +1,12 @@
+Resolute Rust / ARM64
+arm64> arch
+aarch64
+arm64> mem
+boot RAM bank: 8 MiB
+arm64> disk
+private VirtIO block disk ready
+arm64> load
+empty
+arm64> save cold-boot
+saved
+arm64> 

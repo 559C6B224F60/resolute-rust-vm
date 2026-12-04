@@ -1,0 +1,43 @@
+
+/workspace/scratch/922038185ff1/work/x86-dma/wrong-key/rom.elf:     file format elf32-i386
+
+
+Disassembly of section .dma:
+
+ffff3200 <probe_dma>:
+ffff3200:	31 c0                	xor    %eax,%eax
+ffff3202:	a3 00 91 01 00       	mov    %eax,0x19100
+ffff3207:	c7 05 00 90 01 00 00 	movl   $0xa000100,0x19000
+ffff320e:	01 00 0a 
+ffff3211:	c7 05 04 90 01 00 00 	movl   $0x4000000,0x19004
+ffff3218:	00 00 04 
+ffff321b:	a3 08 90 01 00       	mov    %eax,0x19008
+ffff3220:	c7 05 0c 90 01 00 00 	movl   $0x910100,0x1900c
+ffff3227:	01 91 00 
+ffff322a:	66 ba 14 05          	mov    $0x514,%dx
+ffff322e:	b8 00 00 00 00       	mov    $0x0,%eax
+ffff3233:	ef                   	out    %eax,(%dx)
+ffff3234:	66 ba 18 05          	mov    $0x518,%dx
+ffff3238:	b8 00 01 90 00       	mov    $0x900100,%eax
+ffff323d:	ef                   	out    %eax,(%dx)
+ffff323e:	b8 a1 86 01 00       	mov    $0x186a1,%eax
+ffff3243:	48                   	dec    %eax
+ffff3244:	74 10                	je     ffff3256 <probe_dma+0x56>
+ffff3246:	8b 0d 00 90 01 00    	mov    0x19000,%ecx
+ffff324c:	85 c9                	test   %ecx,%ecx
+ffff324e:	74 17                	je     ffff3267 <probe_dma+0x67>
+ffff3250:	0f ba e1 18          	bt     $0x18,%ecx
+ffff3254:	73 ed                	jae    ffff3243 <probe_dma+0x43>
+ffff3256:	c6 05 0c 05 00 00 45 	movb   $0x45,0x50c
+ffff325d:	66 ba f8 03          	mov    $0x3f8,%dx
+ffff3261:	b0 45                	mov    $0x45,%al
+ffff3263:	ee                   	out    %al,(%dx)
+ffff3264:	f4                   	hlt
+ffff3265:	eb fd                	jmp    ffff3264 <probe_dma+0x64>
+ffff3267:	a1 00 91 01 00       	mov    0x19100,%eax
+ffff326c:	3d 51 45 4d 55       	cmp    $0x554d4551,%eax
+ffff3271:	75 e3                	jne    ffff3256 <probe_dma+0x56>
+ffff3273:	c6 05 0c 05 00 00 44 	movb   $0x44,0x50c
+ffff327a:	66 ba f8 03          	mov    $0x3f8,%dx
+ffff327e:	b0 44                	mov    $0x44,%al
+ffff3280:	eb e1                	jmp    ffff3263 <probe_dma+0x63>

@@ -1,0 +1,28 @@
+LLVM 19.1.7 host machine verifier and x86 encoder, representative IR.
+The actual Rust lowerer instruction templates were substituted into the representative MIR.
+Initial optimization erased EAX and EBX from the indirect jump. Adding explicit uses preserved both loads.
+The real build script now rejects a jump without either required register value.
+The fixture archive, M04 stages and three ABI objects linked without relocations or undefined symbols.
+Packed exactly 65,536 bytes; synthetic monitor required an actual trace address and the MB1 witness field.
+No production Rust compile or QEMU boot was performed in this environment.
+
+
+Disassembly of section .firmware:
+
+Disassembly of section .reset:
+
+Disassembly of section .protected:
+
+Disassembly of section .loader:
+
+ffff3238 <enter_kernel>:
+ffff3238:	push   %ebx
+ffff3239:	cli
+ffff323a:	cld
+ffff323b:	mov    $0x10,%ax
+ffff323f:	mov    %ax,%fs
+ffff3242:	mov    %ax,%gs
+ffff3245:	mov    0x19200,%edx
+ffff324b:	mov    $0x2badb002,%eax
+ffff3250:	mov    $0x18000,%ebx
+ffff3255:	jmp    *%edx

@@ -1,0 +1,30 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Resolute Pure-Rust QA
+Label: Resolute Signed Test
+Suite: check
+Codename: check
+Date: Thu, 03 Dec 2026 20:12:46 GMT
+Architectures: amd64
+Components: main
+SHA256:
+ 85b7aedaf1f3c78a0d532a2cf3aa1489a1a68a1b4e610d54d447ee8e552f193c 1483 main/binary-amd64/Packages
+ 0d687beb4e0c44faf516ac15edea75fe02fac899434c03143af5fc3892ad00a5 485 main/binary-amd64/Packages.gz
+SHA512:
+ a9838c36a04dbf6cc3742f9824e7950540c970cf6b0d18830d150d0b2a41fda188d089b125995cece94a01e55b102349bbec43c662a76a82abf70a72ce904b80 1483 main/binary-amd64/Packages
+ 1423b546dd4d704d1aa5960bd107ca934d576d9c715878faf966c38f0a194e5ce946f77bb1a48cae2d467c09610dea20cc1d3f3b8452c8d35cd4a9d969396817 485 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+wsDzBAEBCgAdBQJrEc0gFiEE8/WWGAm1EgaW+FzWpnZ9WgKTy7sACgkQpnZ9WgKT
+y7uDhAv/djuSRtuORKDfNdBYRBdDNo9MfqEtmfFH0fKyiUpLgtX4P01xaw3K15se
+yb8KvDpGPY5KM+VC0x/Fv1gNqcZR139YET4TQ6q5kiP8lYFCYKnAe4/MOb3Nkfkv
+SPIgWCwehAdkpAtFCT2FT92grls7O8TN5XVdz8ZSDHJfqpxT9SvBJfunsVj5QTUF
+RR4tc7iSloQ7PVjy/mkqmO1ZRCp2gi1ozTRDEQc/HzNSSgcGhbros60151+4OENV
+Jqqi5esQXaJ3YJOtGBC+y036JEIOfK8i7a+d2lmULyfxFlGID1Of2kI1lE1SZK1+
+psNJIdLN75G2f+PP7INhbyUcnVgWaE6jfRF2o8zrsdUAZKbcwRd6esI0aabBVRAn
+5ATrQXHAFdqllKKfl4TCU55OpMi4xhqP584mIv4KNIeaNbCT6Lw2nB/+4BSuw49L
+szhrXaAwSq14pQqSLy2C/Cpr9Ac7JdF4Fq6WALJMUMX6aRhI8Kx/UExUInTywsuO
+U7ZwrJ2A
+=Lx+Q
+-----END PGP SIGNATURE-----

@@ -1,0 +1,8 @@
+EBDA=0x9fc00 RSDT=0x722e0 reserved=0x70000..0x100000
+FACP 0x720d8 checksum=0
+APIC 0x721cc checksum=0
+HPET 0x72244 checksum=0
+MCFG 0x7227c checksum=0
+WAET 0x722b8 checksum=0
+q35 32 MiB reached Asterinas entry 0x1001248 with Multiboot info at 0x18000
+q35 ACPI-off: rejected before publishing the EBDA pointer and kernel handoff

@@ -1,0 +1,4 @@
+PASS pure-rust q35 24 MiB: boot1=0.97s boot2=0.59s, dpkg -i/-P + persist + e2fsck clean
+PASS pure-rust q35 16 MiB: boot1=0.54s boot2=0.72s, dpkg -i/-P + persist + e2fsck clean
+PROBE 12 MiB: floor reached (RuntimeError: boot1.log (12 MiB): EOF: 'echo pure-rust | wc -c\r\r\n')
+PASS: Pure-Rust x86_64 32 MiB NAT signed apt-get (GOODSIG, BADSIG, Hash Sum mismatch, install, sysbox, reboot, e2fsck clean)

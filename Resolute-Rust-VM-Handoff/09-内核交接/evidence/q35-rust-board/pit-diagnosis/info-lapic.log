@@ -1,0 +1,17 @@
+dumping local APIC state for CPU 0 
+
+LVT0	 0x00010000 active-hi edge  masked                      Fixed  (vec 0)
+LVT1	 0x00010000 active-hi edge  masked                      Fixed  (vec 0)
+LVTPC	 0x00010000 active-hi edge  masked                      Fixed  (vec 0)
+LVTERR	 0x00010000 active-hi edge  masked                      Fixed  (vec 0)
+LVTTHMR	 0x00010000 active-hi edge  masked                      Fixed  (vec 0)
+LVTT	 0x00010000 active-hi edge  masked         one-shot     Fixed  (vec 0)
+Timer	 DCR=0x0 (divide by 2) initial_count = 0 current_count = 0
+SPIV	 0x000000ff APIC disabled, focus=off, spurious vec 255
+ICR	 0x00000000 physical edge de-assert no-shorthand
+ICR2	 0x00000000 cpu 0 (X2APIC ID)
+ESR	 0x00000000
+ISR	 (none)
+IRR	 33 
+
+APR 0x00 TPR 0x00 DFR 0x0f LDR 0x00 PPR 0x00

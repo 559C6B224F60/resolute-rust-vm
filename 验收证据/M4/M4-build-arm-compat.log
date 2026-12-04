@@ -1,0 +1,16 @@
+/qa/ubuntu-base-26.04-base-arm64.tar.gz: OK
+   Compiling resolute-os-rt v0.9.0 (/work/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-vm-init v0.9.0 (/work/12-Rust包管理与用户态/vm-init)
+    Finished `release` profile [optimized] target(s) in 1.05s
+Removed libapt-pkg7.0 after checking installed package dependencies and ELF DT_NEEDED
+Removed liblz4-1 after checking installed package dependencies and ELF DT_NEEDED
+Removed libseccomp2 after checking installed package dependencies and ELF DT_NEEDED
+Removed libstdc++6 after checking installed package dependencies and ELF DT_NEEDED
+Installed Rust APT at the four default entry points
+Pass 1: Checking inodes, blocks, and sizes
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE-ARM64: 6406/131072 files (0.0% non-contiguous), 31681/524288 blocks

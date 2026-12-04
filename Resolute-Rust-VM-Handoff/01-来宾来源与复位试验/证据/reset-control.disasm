@@ -1,0 +1,12 @@
+
+control.o:     file format elf32-i386
+
+
+Disassembly of section .reset:
+
+00000000 <.reset>:
+   0:	c6 06 00 05 52       	movb   $0x52,0x500
+   5:	ba f8 03             	mov    $0x3f8,%dx
+   8:	b0 58                	mov    $0x58,%al
+   a:	ee                   	out    %al,(%dx)
+   b:	eb fe                	jmp    0xb

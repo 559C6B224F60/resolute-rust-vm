@@ -1,0 +1,11 @@
+cat /etc/resolv.conf
+nameserver 10.0.2.3
+
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/work/14-Rust核心系统重写/verify_pure_rust_apt.py", line 154, in run_cmd
+    raise RuntimeError(f"cmd={cmd!r} rc={rc} (want {want_rc}) marker={marker!r}\n{out}")
+RuntimeError: cmd='/usr/local/bin/resolute-apt-helper download-file https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease /tmp/official-live' rc=100 (want 0) marker=None
+/usr/local/bin/resolute-apt-helper download-file https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease /tmp/official-live
+E: Failed to fetch https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease
+

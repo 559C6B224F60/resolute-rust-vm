@@ -1,0 +1,131 @@
+ARM64 boot: 0.37s at 64 MiB
+$ printf 'nameserver 10.0.2.2\n' > /etc/resolv.conf
+printf 'nameserver 10.0.2.2\n' > /etc/resolv.conf
+
+$ /usr/lib/apt/apt-helper download-file https://10.0.2.2:45909/dists/resolute/InRelease /tmp/archive
+/usr/lib/apt/apt-helper download-file https://10.0.2.2:45909/dists/resolute/InRelease /tmp/archive
+resolute-https: invalid peer certificate: UnknownIssuer
+E: Failed to fetch https://10.0.2.2:45909/dists/resolute/InRelease
+
+$ mkdir -p /etc/ssl/certs
+mkdir -p /etc/ssl/certs
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43135/ca.pem /etc/ssl/certs/ca-certificates.crt
+127.0.0.1 - - [03/Dec/2026 20:29:11] "GET /ca.pem HTTP/1.1" 200 -
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:43135/ca.pem /etc/ssl/certs/ca-certificates.crt
+
+$ /usr/lib/apt/apt-helper download-file https://10.0.2.2:45909/dists/resolute/InRelease /tmp/archive
+/usr/lib/apt/apt-helper download-file https://10.0.2.2:45909/dists/resolute/InRelease /tmp/archive
+resolute-https: invalid peer certificate: certificate not valid for name "10.0.2.2"; certificate is only valid for DnsName("mirror.resolute.test")
+E: Failed to fetch https://10.0.2.2:45909/dists/resolute/InRelease
+
+$ printf '10.0.2.2 mirror.resolute.test\n' >> /etc/hosts
+printf '10.0.2.2 mirror.resolute.test\n' >> /etc/hosts
+
+$ /usr/lib/apt/apt-helper download-file https://mirror.resolute.test:45909/dists/resolute/InRelease /tmp/archive
+127.0.0.1 - - [03/Dec/2026 20:29:11] "GET /dists/resolute/InRelease HTTP/1.1" 200 -
+/usr/lib/apt/apt-helper download-file https://mirror.resolute.test:45909/dists/resolute/InRelease /tmp/archive
+
+$ /usr/bin/gpgv --keyring /usr/share/keyrings/ubuntu-archive-keyring.gpg /tmp/archive
+/usr/bin/gpgv --keyring /usr/share/keyrings/ubuntu-archive-keyring.gpg /tmp/archive
+gpgv: Good signature from "Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>"
+
+$ printf '' > /etc/hosts
+printf '' > /etc/hosts
+
+$ /usr/lib/apt/apt-helper download-file https://mirror.resolute.test:45909/dists/resolute/InRelease /tmp/archive
+DNS question received 066d6972726f72087265736f6c75746504746573740000010001
+127.0.0.1 - - [03/Dec/2026 20:29:12] "GET /dists/resolute/InRelease HTTP/1.1" 200 -
+/usr/lib/apt/apt-helper download-file https://mirror.resolute.test:45909/dists/resolute/InRelease /tmp/archive
+
+$ cat /etc/resolv.conf
+cat /etc/resolv.conf
+nameserver 10.0.2.2
+
+$ printf 'Types: deb\nURIs: https://mirror.resolute.test:45909\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/ubuntu.sources
+printf 'Types: deb\nURIs: https://mirror.resolute.test:45909\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/ubuntu.sources
+
+$ /usr/bin/apt-get -o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=- update
+DNS question received 066d6972726f72087265736f6c75746504746573740000010001
+127.0.0.1 - - [03/Dec/2026 20:29:13] "GET /dists/resolute/InRelease HTTP/1.1" 200 -
+DNS question received 066d6972726f72087265736f6c75746504746573740000010001
+127.0.0.1 - - [03/Dec/2026 20:29:13] "GET /dists/resolute/main/binary-arm64/Packages.gz HTTP/1.1" 200 -
+DNS question received 066d6972726f72087265736f6c75746504746573740000010001
+127.0.0.1 - - [03/Dec/2026 20:29:15] "GET /dists/resolute/universe/binary-arm64/Packages.gz HTTP/1.1" 200 -
+/usr/bin/apt-get -o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=- update
+[GNUPG:] GOODSIG 871920d1991bc93c
+Reading package lists... Done
+
+$ /usr/bin/apt-cache policy tree
+/usr/bin/apt-cache policy tree
+tree:
+  Installed: (none)
+  Candidate: 2.3.1-1
+
+$ /usr/bin/apt-get -s install jq
+/usr/bin/apt-get -s install jq
+Inst libonig5 (6.9.10-1build1)
+Inst libjq1 (1.8.1-4ubuntu1)
+Inst jq (1.8.1-4ubuntu1)
+
+$ cat /proc/meminfo
+cat /proc/meminfo
+MemTotal:	59464 kB
+MemFree:	51200 kB
+MemAvailable:	51200 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	620 kB
+
+$ /usr/bin/apt-get -y install jq tree hello
+DNS question received 066d6972726f72087265736f6c75746504746573740000010001
+127.0.0.1 - - [03/Dec/2026 20:30:33] "GET /pool/main/libo/libonig/libonig5_6.9.10-1build1_arm64.deb HTTP/1.1" 200 -
+DNS question received 066d6972726f72087265736f6c75746504746573740000010001
+127.0.0.1 - - [03/Dec/2026 20:30:33] "GET /pool/main/j/jq/libjq1_1.8.1-4ubuntu1_arm64.deb HTTP/1.1" 200 -
+DNS question received 066d6972726f72087265736f6c75746504746573740000010001
+127.0.0.1 - - [03/Dec/2026 20:30:33] "GET /pool/main/j/jq/jq_1.8.1-4ubuntu1_arm64.deb HTTP/1.1" 200 -
+DNS question received 066d6972726f72087265736f6c75746504746573740000010001
+127.0.0.1 - - [03/Dec/2026 20:30:33] "GET /pool/universe/t/tree/tree_2.3.1-1_arm64.deb HTTP/1.1" 200 -
+DNS question received 066d6972726f72087265736f6c75746504746573740000010001
+127.0.0.1 - - [03/Dec/2026 20:30:33] "GET /pool/main/h/hello/hello_2.10-5build1_arm64.deb HTTP/1.1" 200 -
+/usr/bin/apt-get -y install jq tree hello
+Unpacking libonig5 (6.9.10-1build1) ...
+Setting up libonig5 (6.9.10-1build1) ...
+Unpacking libjq1 (1.8.1-4ubuntu1) ...
+Setting up libjq1 (1.8.1-4ubuntu1) ...
+Unpacking jq (1.8.1-4ubuntu1) ...
+Setting up jq (1.8.1-4ubuntu1) ...
+Unpacking tree (2.3.1-1) ...
+Setting up tree (2.3.1-1) ...
+Unpacking hello (2.10-5build1) ...
+Setting up hello (2.10-5build1) ...
+
+$ jq --version && tree --version && hello
+jq --version && tree --version && hello
+jq-1.8.1
+tree v2.3.1 © 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+Hello, world!
+
+$ cat /proc/meminfo
+cat /proc/meminfo
+MemTotal:	59464 kB
+MemFree:	47192 kB
+MemAvailable:	47192 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	880 kB
+
+ARM64 boot: 0.37s at 64 MiB
+printf '42\n' | jq -M . && tree --version && hello
+42
+tree v2.3.1 © 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+Hello, world!
+
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE-ARM64: 6467/131072 files (0.2% non-contiguous), 52652/524288 blocks
+PASS guest IPv4 DNS, TLS 1.3, hostname/CA validation and installation from signed Ubuntu metadata

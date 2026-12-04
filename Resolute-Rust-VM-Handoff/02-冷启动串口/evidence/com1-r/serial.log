@@ -1,0 +1,2 @@
+reset=0xfffffff0 code_bytes=15 checkpoint=0x52 port_ram=0x00
+port=0x03f8 COM1=52 COM2=empty

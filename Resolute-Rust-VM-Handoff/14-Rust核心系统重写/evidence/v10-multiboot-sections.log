@@ -1,0 +1,2 @@
+  [ 1] .multiboot_header PROGBITS         ffffffff81000000  00001000
+  [ 2] .multiboot2_[...] PROGBITS         ffffffff81000010  00001010

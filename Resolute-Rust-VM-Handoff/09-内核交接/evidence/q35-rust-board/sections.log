@@ -1,0 +1,17 @@
+
+/workspace/scratch/922038185ff1/work/release/rom.elf:     file format elf32-i386
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .multiboot_info 00001000  00018000  00018000  00005000  2**0
+                  ALLOC
+  1 .loader_scratch 00007000  00019000  00019000  00005000  2**4
+                  ALLOC
+  2 .firmware     00000066  00002000  00002000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  3 .reset        0000000c  0000fff0  0000fff0  00004ff0  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  4 .protected    00000019  ffff3000  00003000  00002000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  5 .loader       000026cb  ffff3200  00003200  00002200  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE

@@ -1,0 +1,13 @@
+total 39M
+-rw-r--r-- 1 root root 6.0K Dec  3 20:34 BOOTX64.EFI
+-rw-r--r-- 1 root root  826 Dec  3 20:34 SHA256SUMS-RUST-BUILD
+-rw-r--r-- 1 root root  64K Dec  3 20:34 bios.bin
+drwxr-xr-x 4 root root 4.0K Dec  3 20:34 checks
+drwxr-xr-x 2 root root 4.0K Dec  3 20:34 firmware
+drwxr-xr-x 3 root root 4.0K Dec  3 20:34 kernel
+-rw-r--r-- 1 root root 5.5M Dec  3 20:34 resolute-kernel
+-rw-r--r-- 1 root root  34M Dec  3 20:34 resolute-rust.qcow2
+-rwxr-xr-x 1 root root 2.8K Dec  3 20:34 start-linux.sh
+drwxr-xr-x 3 root root 4.0K Dec  3 20:34 userspace
+-rwxr-xr-x 1 root root 2.4K Dec  3 20:34 vdso_x86_64.so
+b6056456e4a3add057350c972ec92115c34837f4d8d0449152aa43f90fe666fd  /qa/m4-x86-exact/resolute-rust.qcow2

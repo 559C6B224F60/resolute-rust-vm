@@ -1,0 +1,26 @@
+127.0.0.1 - - [03/Dec/2026 20:14:46] "GET /arm64/test-key.asc HTTP/1.1" 200 -
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:46399/arm64/test-key.asc /etc/apt/test.asc
+
+printf 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:46399/arm64/repo check main\n' > /etc/apt/sources.list
+
+127.0.0.1 - - [03/Dec/2026 20:14:46] "GET /arm64/repo/dists/check/InRelease HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 20:14:46] "GET /arm64/repo/dists/check/main/binary-arm64/Packages.gz HTTP/1.1" 200 -
+apt-get update
+[GNUPG:] GOODSIG 3154e3ca128641ac
+Reading package lists... Done
+
+127.0.0.1 - - [03/Dec/2026 20:14:46] "GET /arm64/repo/pool/hello-resolute_2.10-1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 20:14:46] "GET /arm64/repo/pool/hello-xz_2.10-1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 20:14:46] "GET /arm64/repo/pool/hello-zstd_2.10-1_arm64.deb HTTP/1.1" 200 -
+apt-get install -y hello-xz hello-zstd
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+Unpacking hello-xz (2.10-1) ...
+Setting up hello-xz (2.10-1) ...
+Unpacking hello-zstd (2.10-1) ...
+Setting up hello-zstd (2.10-1) ...
+
+hello
+Hello, world!
+
+PASS Quick-start ARM64 8 MiB launcher and bundled signed package walkthrough

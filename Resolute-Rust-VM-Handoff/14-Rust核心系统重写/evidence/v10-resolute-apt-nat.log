@@ -1,0 +1,34 @@
+$ rm -f /var/cache/apt/archives/hello_*.deb
+rm -f /var/cache/apt/archives/hello_*.deb
+
+
+$ /usr/local/bin/resolute-apt-helper download-file http://10.0.2.2:37319/test-key.asc /etc/apt/trusted.gpg.d/test.asc
+/usr/local/bin/resolute-apt-helper download-file http://10.0.2.2:37319/test-key.asc /etc/apt/trusted.gpg.d/test.asc
+
+
+$ echo 'deb [signed-by=/etc/apt/trusted.gpg.d/test.asc] http://10.0.2.2:37319/repo check main' > /etc/apt/sources.list
+echo 'deb [signed-by=/etc/apt/trusted.gpg.d/test.asc] http://10.0.2.2:37319/repo check main' > /etc/apt/sources.list
+
+
+$ /usr/local/bin/resolute-apt-get update
+/usr/local/bin/resolute-apt-get update
+Reading package lists... Done
+
+
+$ /usr/local/bin/resolute-apt-get install -y hello
+/usr/local/bin/resolute-apt-get install -y hello
+Unpacking hello (2.10-5build1) ...
+Setting up hello (2.10-5build1) ...
+
+
+$ hello
+hello
+Hello, world!
+
+
+$ /usr/local/bin/resolute-apt-cache policy hello
+/usr/local/bin/resolute-apt-cache policy hello
+hello:
+  Installed: 2.10-5build1
+  Candidate: 2.10-5build1
+

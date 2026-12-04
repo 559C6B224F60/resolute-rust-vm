@@ -1,0 +1,771 @@
+=== 2. Build ARM64 EL1->EL0 kernel ROM ===
+   Compiling heapless v0.8.0
+   Compiling byteorder v1.5.0
+   Compiling smoltcp v0.11.0 (/tmp/resolute-arm64-v02-igmeyeg8/smoltcp)
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling managed v0.8.0
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v1.3.2
+warning: unused import: `super::fragmentation::PacketAssemblerSet`
+  --> smoltcp/src/iface/interface/mod.rs:35:5
+   |
+35 | use super::fragmentation::PacketAssemblerSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT`
+  --> smoltcp/src/iface/interface/mod.rs:41:43
+   |
+41 | use crate::config::{IFACE_MAX_ADDR_COUNT, IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT};
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `frag`
+  --> smoltcp/src/iface/interface/ipv4.rs:91:9
+   |
+91 |         frag: &'a mut FragmentsBuffer,
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_frag`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `fragmenter`
+   --> smoltcp/src/iface/interface/mod.rs:971:9
+    |
+971 |         fragmenter: &mut Fragmenter,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fragmenter`
+
+warning: unreachable pattern
+    --> smoltcp/src/iface/interface/mod.rs:1168:13
+     |
+1162 |             Medium::Ethernet => {
+     |             ---------------- matches all the relevant values
+...
+1168 |             _ => (EthernetAddress([0; 6]), tx_token),
+     |             ^ no value can reach this
+     |
+     = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+    --> smoltcp/src/iface/interface/mod.rs:1165:21
+     |
+1164 |                     (HardwareAddress::Ethernet(addr), tx_token) => (addr, tx_token),
+     |                     ------------------------------------------- matches all the relevant values
+1165 |                     (_, _) => unreachable!(),
+     |                     ^^^^^^ no value can reach this
+
+warning: unused variable: `repr`
+    --> smoltcp/src/iface/interface/mod.rs:1202:26
+     |
+1202 |             IpRepr::Ipv4(repr) => {
+     |                          ^^^^ help: if this is intentional, prefix it with an underscore: `_repr`
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> smoltcp/src/storage/assembler.rs:330:22
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter {
+    |                      ^^^^^                          ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter<'_> {
+    |                                                                  ++++
+
+warning: `smoltcp` (lib) generated 8 warnings (run `cargo fix --lib -p smoltcp` to apply 6 suggestions)
+   Compiling resolute-arm64-kernel v0.3.0 (/tmp/resolute-arm64-v02-igmeyeg8)
+warning: function `rd64` is never used
+  --> src/hal.rs:17:8
+   |
+17 | pub fn rd64(addr: u64) -> u64 {
+   |        ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `resolute-arm64-kernel` (bin "resolute-arm64-kernel") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 4.55s
+ARM64 ROM built: /tmp/tmp.ycDuKVqBaI/dist/resolute-arm64-v02.rom (73112 bytes, kernel 69016 bytes, sha256 396a1a47b911a3f39066d033c386428e1d8e14ced426e4f38577f79faa2811cb)
+=== 3. Cross-compile #![no_std] EL0 aarch64-unknown-none-softfloat userspace ===
+   Compiling resolute-os-rt v0.9.0 (/work/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-rescue v0.9.0 (/work/12-Rust包管理与用户态/resolute-rescue)
+    Finished `release` profile [optimized] target(s) in 1.26s
+   Compiling resolute-corebox v0.9.0 (/work/12-Rust包管理与用户态/resolute-corebox)
+    Finished `release` profile [optimized] target(s) in 0.27s
+   Compiling typenum v1.20.1
+   Compiling const-oid v0.10.3
+   Compiling cpufeatures v0.3.1
+   Compiling cfg-if v1.0.5
+   Compiling twox-hash v2.1.5
+   Compiling ruzstd v0.9.1
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling resolute-nostd-core v1.0.0 (/work/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling lzma-rust2 v0.26.0
+   Compiling resolute-dpkg-pure v0.9.0 (/work/12-Rust包管理与用户态/resolute-dpkg-pure)
+    Finished `release` profile [optimized] target(s) in 7.89s
+warning: the following packages contain code that will be rejected by a future version of Rust: sha2 v0.11.3
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+   Compiling resolute-hello v2.10.0 (/work/12-Rust包管理与用户态/resolute-hello)
+    Finished `release` profile [optimized] target(s) in 0.16s
+   Compiling resolute-sysbox v1.0.0 (/work/14-Rust核心系统重写/resolute-sysbox)
+    Finished `release` profile [optimized] target(s) in 3.21s
+   Compiling resolute-apt v1.0.0 (/work/14-Rust核心系统重写/resolute-apt)
+    Finished `release` profile [optimized] target(s) in 3.80s
+   Compiling resolute-gpgv v1.0.0 (/work/14-Rust核心系统重写/resolute-gpgv)
+    Finished `release` profile [optimized] target(s) in 0.46s
+=== 4. Package arm64 hello-resolute_2.10-1_arm64.deb (-Zgzip) & populate 16 MiB rootfs.ext2 ===
+=== 5. Audit ARM64 ELFs (unstripped symbol table: 0 dynamic INTERP / 0 libc / aarch64 only) ===
+ARM64 ELF AUDIT PASSED: 9 AArch64 static no_std ELFs (incl. .deb hello), 0 unstripped undefined symbols, 0 libc/musl.
+path	size_bytes	pt_interp	unstripped_undef_syms	libc_syms	file_desc
+/usr/bin/apt-get	108768	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/corebox	18144	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg	139616	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg-query	139616	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/gpgv	20784	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sh	37208	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sysbox	137496	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/sbin/init	37208	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/var/cache/apt/archives/hello-resolute.deb:/usr/bin/hello	672	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE: 128/4096 files (0.0% non-contiguous), 464/4096 blocks
+=== 6. Boot & verify ARM64 EL0 QEMU virt-10.0 at 8 MiB and 16 MiB ===
+PASS ARM64 EL0 virt-10.0 8 MiB: boot1=0.07s boot2=0.12s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+PASS ARM64 EL0 virt-10.0 16 MiB: boot1=0.08s boot2=0.07s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+rom sha256: 396a1a47b911a3f39066d033c386428e1d8e14ced426e4f38577f79faa2811cb (73112 bytes)
+base rootfs.ext2 sha256: fe22367df574481fbb8bd4ad4d4bf455c0b26364d0e8ba5d05e1ece8d72de803 (16777216 bytes)
+PASS ARM64 EL0 virt-10.0 8 MiB: boot1=0.07s boot2=0.12s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+PASS ARM64 EL0 virt-10.0 16 MiB: boot1=0.08s boot2=0.07s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+8 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+8 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33345/test-key.asc /etc/apt/test.asc SHA256:b35eef0d0b0e8df3945248d7f6d60f7fc75fb980ba7035a803bf9b0caddd8f1e
+8 MiB $ fetch http://10.0.2.2:33345/test-key.asc /tmp/fetched.asc SHA256:b35eef0d0b0e8df3945248d7f6d60f7fc75fb980ba7035a803bf9b0caddd8f1e
+8 MiB $ cmp /etc/apt/test.asc /tmp/fetched.asc
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:33345/bad check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:33345/bad-index check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:33345/repo check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33345/repo/dists/check/InRelease /tmp/InRelease
+8 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+8 MiB $ apt-get install -y hello-xz hello-zstd
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ apt-get install -y hello-stream
+8 MiB $ sha256sum /usr/share/hello-stream/data
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ apt-get remove -y hello-xz hello-zstd
+8 MiB $ dpkg-query -s hello-zstd
+8 MiB $ test -e /usr/bin/hello-xz
+8 MiB $ test -e /usr/bin/hello-zstd
+8 MiB $ sha256sum /usr/share/hello-stream/data
+PASS ARM64 8 MiB: boot 0.08s/0.04s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck, 8 MiB Zstd window stream
+16 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33345/test-key.asc /etc/apt/test.asc SHA256:b35eef0d0b0e8df3945248d7f6d60f7fc75fb980ba7035a803bf9b0caddd8f1e
+16 MiB $ fetch http://10.0.2.2:33345/test-key.asc /tmp/fetched.asc SHA256:b35eef0d0b0e8df3945248d7f6d60f7fc75fb980ba7035a803bf9b0caddd8f1e
+16 MiB $ cmp /etc/apt/test.asc /tmp/fetched.asc
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:33345/bad check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:33345/bad-index check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:33345/repo check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33345/repo/dists/check/InRelease /tmp/InRelease
+16 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+16 MiB $ apt-get install -y hello-xz hello-zstd
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get install -y hello-stream
+16 MiB $ sha256sum /usr/share/hello-stream/data
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get remove -y hello-xz hello-zstd
+16 MiB $ dpkg-query -s hello-zstd
+16 MiB $ test -e /usr/bin/hello-xz
+16 MiB $ test -e /usr/bin/hello-zstd
+16 MiB $ sha256sum /usr/share/hello-stream/data
+PASS ARM64 16 MiB: boot 0.05s/0.05s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck, 8 MiB Zstd window stream
+STAGE 4 ARM64 EL0 KERNEL & WRITABLE EXT2 VERIFIED: /qa/resolute-pure-rust-arm64-m4-controls
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/lifecycle-0.deb /tmp/lifecycle-0.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/lifecycle-0.deb /tmp/lifecycle-0.deb
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/lifecycle-1.deb /tmp/lifecycle-1.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/lifecycle-1.deb /tmp/lifecycle-1.deb
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/lifecycle-2.deb /tmp/lifecycle-2.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/lifecycle-2.deb /tmp/lifecycle-2.deb
+
+$ dpkg -i /tmp/lifecycle-0.deb
+dpkg -i /tmp/lifecycle-0.deb
+dpkg: maintainer script failed: resolute-lifecycle.preinst
+dpkg: package transaction failed
+
+$ test ! -e /usr/share/resolute-lifecycle/payload
+test ! -e /usr/share/resolute-lifecycle/payload
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+dpkg-query: no packages found matching resolute-lifecycle
+
+$ dpkg -i /tmp/lifecycle-1.deb
+dpkg -i /tmp/lifecycle-1.deb
+dpkg: another package transaction holds the database lock
+dpkg: package transaction failed
+Unpacking resolute-lifecycle (1) ...
+Setting up resolute-lifecycle (1) ...
+dpkg: maintainer script failed: resolute-lifecycle.postinst
+dpkg: package transaction failed
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: install ok half-configured
+Package: resolute-lifecycle
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ dpkg --audit
+dpkg --audit
+Package resolute-lifecycle is not fully configured.
+
+$ test ! -e /root/lifecycle-configured
+test ! -e /root/lifecycle-configured
+
+$ cat /usr/share/resolute-lifecycle/payload
+cat /usr/share/resolute-lifecycle/payload
+payload-1
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: install ok half-configured
+Package: resolute-lifecycle
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ : > /root/allow-configure && dpkg --configure -a
+: > /root/allow-configure && dpkg --configure -a
+Setting up resolute-lifecycle (1) ...
+
+$ cat /root/lifecycle-configured
+cat /root/lifecycle-configured
+configured
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: install ok installed
+Package: resolute-lifecycle
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ dpkg --unpack /tmp/lifecycle-2.deb
+dpkg --unpack /tmp/lifecycle-2.deb
+Unpacking resolute-lifecycle (2) ...
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: install ok unpacked
+Config-Version: 1
+Package: resolute-lifecycle
+Version: 2
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ test ! -e /usr/share/resolute-lifecycle/obsolete
+test ! -e /usr/share/resolute-lifecycle/obsolete
+
+$ dpkg --configure resolute-lifecycle
+dpkg --configure resolute-lifecycle
+Setting up resolute-lifecycle (2) ...
+
+$ cat /usr/share/resolute-lifecycle/payload
+cat /usr/share/resolute-lifecycle/payload
+payload-2
+
+$ dpkg -r resolute-lifecycle
+dpkg -r resolute-lifecycle
+Removing resolute-lifecycle ...
+
+$ test ! -e /usr/share/resolute-lifecycle/payload
+test ! -e /usr/share/resolute-lifecycle/payload
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: deinstall ok config-files
+Package: resolute-lifecycle
+Version: 2
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ dpkg -P resolute-lifecycle
+dpkg -P resolute-lifecycle
+Purging resolute-lifecycle ...
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+dpkg-query: no packages found matching resolute-lifecycle
+
+$ dpkg --audit
+dpkg --audit
+
+$ cat /root/lifecycle-journal
+cat /root/lifecycle-journal
+preinst:install::
+postinst:configure::
+postinst:configure::
+prerm:upgrade:2:
+preinst:upgrade:1:2
+postinst:configure:1:
+prerm:remove::
+postrm:remove::
+postrm:purge::
+
+$ dpkg-divert --local --add --no-rename /usr/bin/hello
+dpkg-divert --local --add --no-rename /usr/bin/hello
+Adding diversion of /usr/bin/hello to /usr/bin/hello.distrib
+
+$ printf 'local copy\n' > /usr/bin/hello
+printf 'local copy\n' > /usr/bin/hello
+
+$ dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+
+$ cat /usr/bin/hello
+cat /usr/bin/hello
+local copy
+
+$ /usr/bin/hello.distrib
+/usr/bin/hello.distrib
+Hello, world!
+
+$ dpkg-query -L hello-resolute
+dpkg-query -L hello-resolute
+/.
+/usr
+/usr/bin
+/usr/bin/hello
+
+$ dpkg -P hello-resolute
+dpkg -P hello-resolute
+Purging hello-resolute ...
+
+$ test ! -e /usr/bin/hello.distrib && cat /usr/bin/hello
+test ! -e /usr/bin/hello.distrib && cat /usr/bin/hello
+local copy
+
+$ dpkg-divert --local --remove --no-rename /usr/bin/hello && rm /usr/bin/hello
+dpkg-divert --local --remove --no-rename /usr/bin/hello && rm /usr/bin/hello
+
+$ dpkg-divert --package hello-resolute --add --no-rename /usr/bin/hello
+dpkg-divert --package hello-resolute --add --no-rename /usr/bin/hello
+Adding diversion of /usr/bin/hello to /usr/bin/hello.distrib
+
+$ dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb && hello
+dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb && hello
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+Hello, world!
+
+$ test ! -e /usr/bin/hello.distrib && dpkg -P hello-resolute
+test ! -e /usr/bin/hello.distrib && dpkg -P hello-resolute
+Purging hello-resolute ...
+
+$ dpkg-divert --package hello-resolute --remove --no-rename /usr/bin/hello
+dpkg-divert --package hello-resolute --remove --no-rename /usr/bin/hello
+
+$ printf 'original\n' > /tmp/rename && printf 'saved\n' > /tmp/rename.distrib
+printf 'original\n' > /tmp/rename && printf 'saved\n' > /tmp/rename.distrib
+
+$ dpkg-divert --local --add --rename /tmp/rename
+dpkg-divert --local --add --rename /tmp/rename
+dpkg-divert: rename would overwrite a file or could not be completed
+
+$ cat /tmp/rename /tmp/rename.distrib
+cat /tmp/rename /tmp/rename.distrib
+original
+saved
+
+$ rm /tmp/rename.distrib && dpkg-divert --local --add --rename /tmp/rename
+rm /tmp/rename.distrib && dpkg-divert --local --add --rename /tmp/rename
+Adding diversion of /tmp/rename to /tmp/rename.distrib
+
+$ test ! -e /tmp/rename && cat /tmp/rename.distrib
+test ! -e /tmp/rename && cat /tmp/rename.distrib
+original
+
+$ dpkg-divert --local --remove --rename /tmp/rename
+dpkg-divert --local --remove --rename /tmp/rename
+
+$ test ! -e /tmp/rename.distrib && cat /tmp/rename
+test ! -e /tmp/rename.distrib && cat /tmp/rename
+original
+
+$ dpkg-trigger --check-supported
+dpkg-trigger --check-supported
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/resolute-trigger-listener.deb /tmp/listener.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/resolute-trigger-listener.deb /tmp/listener.deb
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/resolute-trigger-sender.deb /tmp/sender.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/resolute-trigger-sender.deb /tmp/sender.deb
+
+$ dpkg -i /tmp/listener.deb
+dpkg -i /tmp/listener.deb
+Unpacking resolute-trigger-listener (1) ...
+Setting up resolute-trigger-listener (1) ...
+
+$ dpkg -i /tmp/sender.deb
+dpkg -i /tmp/sender.deb
+Unpacking resolute-trigger-sender (1) ...
+Setting up resolute-trigger-sender (1) ...
+dpkg: maintainer script failed: resolute-trigger-listener.postinst
+dpkg: package transaction failed
+
+$ dpkg-query -s resolute-trigger-sender
+dpkg-query -s resolute-trigger-sender
+Status: install ok installed
+Package: resolute-trigger-sender
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Named trigger fixture
+
+$ test ! -e /root/trigger-journal
+test ! -e /root/trigger-journal
+
+$ : > /root/allow-trigger && dpkg --triggers-only --pending
+: > /root/allow-trigger && dpkg --triggers-only --pending
+
+$ dpkg-trigger --no-await resolute-refresh && dpkg-trigger --no-await resolute-refresh
+dpkg-trigger --no-await resolute-refresh && dpkg-trigger --no-await resolute-refresh
+
+$ dpkg --triggers-only -a && dpkg --triggers-only -a
+dpkg --triggers-only -a && dpkg --triggers-only -a
+
+$ cat /root/trigger-journal
+cat /root/trigger-journal
+triggered:resolute-refresh
+triggered:resolute-refresh
+
+PASS arm64 8 MiB: maintainer scripts, database lock, failure recovery, upgrade, remove and purge, diversions, named triggers, reboot and e2fsck
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/lifecycle-0.deb /tmp/lifecycle-0.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/lifecycle-0.deb /tmp/lifecycle-0.deb
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/lifecycle-1.deb /tmp/lifecycle-1.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/lifecycle-1.deb /tmp/lifecycle-1.deb
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/lifecycle-2.deb /tmp/lifecycle-2.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/lifecycle-2.deb /tmp/lifecycle-2.deb
+
+$ dpkg -i /tmp/lifecycle-0.deb
+dpkg -i /tmp/lifecycle-0.deb
+dpkg: maintainer script failed: resolute-lifecycle.preinst
+dpkg: package transaction failed
+
+$ test ! -e /usr/share/resolute-lifecycle/payload
+test ! -e /usr/share/resolute-lifecycle/payload
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+dpkg-query: no packages found matching resolute-lifecycle
+
+$ dpkg -i /tmp/lifecycle-1.deb
+dpkg -i /tmp/lifecycle-1.deb
+dpkg: another package transaction holds the database lock
+dpkg: package transaction failed
+Unpacking resolute-lifecycle (1) ...
+Setting up resolute-lifecycle (1) ...
+dpkg: maintainer script failed: resolute-lifecycle.postinst
+dpkg: package transaction failed
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: install ok half-configured
+Package: resolute-lifecycle
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ dpkg --audit
+dpkg --audit
+Package resolute-lifecycle is not fully configured.
+
+$ test ! -e /root/lifecycle-configured
+test ! -e /root/lifecycle-configured
+
+$ cat /usr/share/resolute-lifecycle/payload
+cat /usr/share/resolute-lifecycle/payload
+payload-1
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: install ok half-configured
+Package: resolute-lifecycle
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ : > /root/allow-configure && dpkg --configure -a
+: > /root/allow-configure && dpkg --configure -a
+Setting up resolute-lifecycle (1) ...
+
+$ cat /root/lifecycle-configured
+cat /root/lifecycle-configured
+configured
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: install ok installed
+Package: resolute-lifecycle
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ dpkg --unpack /tmp/lifecycle-2.deb
+dpkg --unpack /tmp/lifecycle-2.deb
+Unpacking resolute-lifecycle (2) ...
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: install ok unpacked
+Config-Version: 1
+Package: resolute-lifecycle
+Version: 2
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ test ! -e /usr/share/resolute-lifecycle/obsolete
+test ! -e /usr/share/resolute-lifecycle/obsolete
+
+$ dpkg --configure resolute-lifecycle
+dpkg --configure resolute-lifecycle
+Setting up resolute-lifecycle (2) ...
+
+$ cat /usr/share/resolute-lifecycle/payload
+cat /usr/share/resolute-lifecycle/payload
+payload-2
+
+$ dpkg -r resolute-lifecycle
+dpkg -r resolute-lifecycle
+Removing resolute-lifecycle ...
+
+$ test ! -e /usr/share/resolute-lifecycle/payload
+test ! -e /usr/share/resolute-lifecycle/payload
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+Status: deinstall ok config-files
+Package: resolute-lifecycle
+Version: 2
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+
+$ dpkg -P resolute-lifecycle
+dpkg -P resolute-lifecycle
+Purging resolute-lifecycle ...
+
+$ dpkg-query -s resolute-lifecycle
+dpkg-query -s resolute-lifecycle
+dpkg-query: no packages found matching resolute-lifecycle
+
+$ dpkg --audit
+dpkg --audit
+
+$ cat /root/lifecycle-journal
+cat /root/lifecycle-journal
+preinst:install::
+postinst:configure::
+postinst:configure::
+prerm:upgrade:2:
+preinst:upgrade:1:2
+postinst:configure:1:
+prerm:remove::
+postrm:remove::
+postrm:purge::
+
+$ dpkg-divert --local --add --no-rename /usr/bin/hello
+dpkg-divert --local --add --no-rename /usr/bin/hello
+Adding diversion of /usr/bin/hello to /usr/bin/hello.distrib
+
+$ printf 'local copy\n' > /usr/bin/hello
+printf 'local copy\n' > /usr/bin/hello
+
+$ dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+
+$ cat /usr/bin/hello
+cat /usr/bin/hello
+local copy
+
+$ /usr/bin/hello.distrib
+/usr/bin/hello.distrib
+Hello, world!
+
+$ dpkg-query -L hello-resolute
+dpkg-query -L hello-resolute
+/.
+/usr
+/usr/bin
+/usr/bin/hello
+
+$ dpkg -P hello-resolute
+dpkg -P hello-resolute
+Purging hello-resolute ...
+
+$ test ! -e /usr/bin/hello.distrib && cat /usr/bin/hello
+test ! -e /usr/bin/hello.distrib && cat /usr/bin/hello
+local copy
+
+$ dpkg-divert --local --remove --no-rename /usr/bin/hello && rm /usr/bin/hello
+dpkg-divert --local --remove --no-rename /usr/bin/hello && rm /usr/bin/hello
+
+$ dpkg-divert --package hello-resolute --add --no-rename /usr/bin/hello
+dpkg-divert --package hello-resolute --add --no-rename /usr/bin/hello
+Adding diversion of /usr/bin/hello to /usr/bin/hello.distrib
+
+$ dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb && hello
+dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb && hello
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+Hello, world!
+
+$ test ! -e /usr/bin/hello.distrib && dpkg -P hello-resolute
+test ! -e /usr/bin/hello.distrib && dpkg -P hello-resolute
+Purging hello-resolute ...
+
+$ dpkg-divert --package hello-resolute --remove --no-rename /usr/bin/hello
+dpkg-divert --package hello-resolute --remove --no-rename /usr/bin/hello
+
+$ printf 'original\n' > /tmp/rename && printf 'saved\n' > /tmp/rename.distrib
+printf 'original\n' > /tmp/rename && printf 'saved\n' > /tmp/rename.distrib
+
+$ dpkg-divert --local --add --rename /tmp/rename
+dpkg-divert --local --add --rename /tmp/rename
+dpkg-divert: rename would overwrite a file or could not be completed
+
+$ cat /tmp/rename /tmp/rename.distrib
+cat /tmp/rename /tmp/rename.distrib
+original
+saved
+
+$ rm /tmp/rename.distrib && dpkg-divert --local --add --rename /tmp/rename
+rm /tmp/rename.distrib && dpkg-divert --local --add --rename /tmp/rename
+Adding diversion of /tmp/rename to /tmp/rename.distrib
+
+$ test ! -e /tmp/rename && cat /tmp/rename.distrib
+test ! -e /tmp/rename && cat /tmp/rename.distrib
+original
+
+$ dpkg-divert --local --remove --rename /tmp/rename
+dpkg-divert --local --remove --rename /tmp/rename
+
+$ test ! -e /tmp/rename.distrib && cat /tmp/rename
+test ! -e /tmp/rename.distrib && cat /tmp/rename
+original
+
+$ dpkg-trigger --check-supported
+dpkg-trigger --check-supported
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/resolute-trigger-listener.deb /tmp/listener.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/resolute-trigger-listener.deb /tmp/listener.deb
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/resolute-trigger-sender.deb /tmp/sender.deb
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/resolute-trigger-sender.deb /tmp/sender.deb
+
+$ dpkg -i /tmp/listener.deb
+dpkg -i /tmp/listener.deb
+Unpacking resolute-trigger-listener (1) ...
+Setting up resolute-trigger-listener (1) ...
+
+$ dpkg -i /tmp/sender.deb
+dpkg -i /tmp/sender.deb
+Unpacking resolute-trigger-sender (1) ...
+Setting up resolute-trigger-sender (1) ...
+dpkg: maintainer script failed: resolute-trigger-listener.postinst
+dpkg: package transaction failed
+
+$ dpkg-query -s resolute-trigger-sender
+dpkg-query -s resolute-trigger-sender
+Status: install ok installed
+Package: resolute-trigger-sender
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Named trigger fixture
+
+$ test ! -e /root/trigger-journal
+test ! -e /root/trigger-journal
+
+$ : > /root/allow-trigger && dpkg --triggers-only --pending
+: > /root/allow-trigger && dpkg --triggers-only --pending
+
+$ dpkg-trigger --no-await resolute-refresh && dpkg-trigger --no-await resolute-refresh
+dpkg-trigger --no-await resolute-refresh && dpkg-trigger --no-await resolute-refresh
+
+$ dpkg --triggers-only -a && dpkg --triggers-only -a
+dpkg --triggers-only -a && dpkg --triggers-only -a
+
+$ cat /root/trigger-journal
+cat /root/trigger-journal
+triggered:resolute-refresh
+triggered:resolute-refresh
+
+PASS arm64 16 MiB: maintainer scripts, database lock, failure recovery, upgrade, remove and purge, diversions, named triggers, reboot and e2fsck
+$ printf 'b\na\nb\n' | sort -u
+$ printf '2\n10\n1\n' | sort -nr
+$ printf 'a\na\nb\n' | uniq -c
+$ printf 'a,b,c\n' | cut -d, -f2-
+$ printf 'alpha\n' | tr a-z A-Z
+$ printf 'one' | tee /tmp/io && printf 'two' | tee -a /tmp/io
+$ cat /tmp/io; echo
+$ dd if=/tmp/io of=/tmp/copied bs=3 count=1 && cat /tmp/copied; echo
+$ stat -c %s /tmp/copied
+$ df /
+$ du -s /tmp
+$ basename /tmp/file.txt .txt
+$ dirname /tmp/file.txt
+$ ln -s /tmp/copied /tmp/test-link
+$ readlink /tmp/test-link
+$ realpath /tmp/../tmp/test-link
+$ seq 1 2 5
+$ yes confirmed | head -n 1
+$ expr 8 + 2
+$ printf 'a,b,c\nd,e,f\n' | awk -F, '{print NR, $2, $NF}'
+$ printf 'note\nitem3\n' | awk '/^item/ {print $0}'
+$ printf 'a\nentry=old\n.\n1s/old/new/\nwq\n' | ed -s /tmp/edited && cat /tmp/edited
+$ : > /tmp/empty && test -e /tmp/empty
+$ /bin/sh -c 'render() { printf "%s:%s\n" "$1" "$2"; return 7; }; render first second'
+$ /bin/sh -c 'case "$1" in setup|ready) echo selected ;; *) echo missed ;; esac' example ready
+$ /bin/sh -c 'trap '"'"'printf "exit=%s\n" "$?"'"'"' EXIT; exit 6'
+$ /bin/sh -c 'printf '"'"'%s\n'"'"' '"'"'$HOME'"'"''
+$ /bin/sh -c 'f() { echo pipeline; }; f | wc -l'
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE: 133/4096 files (0.0% non-contiguous), 467/4096 blocks
+PASS arm64-micro: 18 Rust terminal applets, shell execution, and clean shutdown

@@ -1,0 +1,23 @@
+
+/workspace/scratch/922038185ff1/work/x86-loader/rom.elf:     file format elf32-i386
+
+
+Disassembly of section .firmware:
+
+Disassembly of section .reset:
+
+Disassembly of section .protected:
+
+Disassembly of section .loader:
+
+ffff42d4 <enter_kernel>:
+ffff42d4:	push   %ebx
+ffff42d5:	cli
+ffff42d6:	cld
+ffff42d7:	mov    $0x10,%ax
+ffff42db:	mov    %ax,%fs
+ffff42de:	mov    %ax,%gs
+ffff42e1:	mov    0x19200,%edx
+ffff42e7:	mov    $0x2badb002,%eax
+ffff42ec:	mov    $0x18000,%ebx
+ffff42f1:	jmp    *%edx

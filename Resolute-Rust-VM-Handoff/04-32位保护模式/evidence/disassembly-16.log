@@ -1,0 +1,33 @@
+
+/workspace/work/protected-mode/build/rom.elf:     file format elf32-i386
+
+
+Disassembly of section .firmware:
+
+00002000 <firmware_main>:
+    2000:	66 31 c0             	xor    %eax,%eax
+    2003:	67 66 a3 04 06 00 00 	addr32 mov %eax,0x604
+    200a:	67 66 a3 00 06 00 00 	addr32 mov %eax,0x600
+    2011:	66 b8 ff ff 00 00    	mov    $0xffff,%eax
+    2017:	67 66 a3 08 06 00 00 	addr32 mov %eax,0x608
+    201e:	66 c7 06 0c 06 00 9a 	movl   $0xcf9a00,0x60c
+    2025:	cf 00 
+    2027:	67 66 a3 10 06 00 00 	addr32 mov %eax,0x610
+    202e:	66 c7 06 14 06 00 92 	movl   $0xcf9200,0x614
+    2035:	cf 00 
+    2037:	c7 06 20 06 17 00    	movw   $0x17,0x620
+    203d:	c7 06 22 06 00 06    	movw   $0x600,0x622
+    2043:	c7 06 24 06 00 00    	movw   $0x0,0x624
+    2049:	c6 06 00 05 54       	movb   $0x54,0x500
+    204e:	66 0f 01 16 20 06    	lgdtl  0x620
+    2054:	0f 20 c0             	mov    %cr0,%eax
+    2057:	66 83 c8 01          	or     $0x1,%eax
+    205b:	0f 22 c0             	mov    %eax,%cr0
+    205e:	66 ea 00 30 ff ff 08 	ljmpl  $0x8,$0xffff3000
+    2065:	00 
+
+Disassembly of section .reset:
+
+0000fff0 <reset>:
+    fff0:	66 bc 00 70 00 00    	mov    $0x7000,%esp
+    fff6:	66 e8 04 20 ff ff    	calll  2000 <firmware_main>

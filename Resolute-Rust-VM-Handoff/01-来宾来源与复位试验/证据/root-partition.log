@@ -1,0 +1,2 @@
+PASS qcow2 GPT partition 2 'Ubuntu Base': LBA 133120..4327423
+PASS fresh ext2 slice matches inventory input SHA-256 7de86e7a174d53cf7d5d05f9e1b7df570e344de91d3b9e46038d39f666d0648a

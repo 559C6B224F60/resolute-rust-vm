@@ -1,0 +1,13 @@
+   Compiling compiler_builtins v0.1.160 (/workspace/scratch/922038185ff1/work/rust/toolchain/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/workspace/scratch/922038185ff1/work/rust/toolchain/lib/rustlib/src/rust/library/core)
+   Compiling resolute-guest-loader v0.1.0 (/workspace/scratch/922038185ff1/work/x86/Resolute-Rust-VM-Handoff/09-内核交接/guest-loader)
+warning: unused imports: `FwFile` and `FwFiles`
+ --> src/../../src/boot.rs:5:17
+  |
+5 | pub use fwcfg::{FwFile, FwFiles, files};
+  |                 ^^^^^^  ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `resolute-guest-loader` (lib) generated 1 warning (run `cargo fix --lib -p resolute-guest-loader` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 15.13s

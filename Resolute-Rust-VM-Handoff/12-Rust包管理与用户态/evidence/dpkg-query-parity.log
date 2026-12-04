@@ -1,0 +1,1 @@
+PASS extended dpkg-query parity: 21 exact stdout/stderr/exit-code checks

@@ -1,0 +1,2 @@
+PASS q35 96 MiB: two cold boots, userspace, pipeline, disk persistence, clean shutdown
+PASS frozen Ubuntu amd64 Hello package: checksum, install, execute, query and purge

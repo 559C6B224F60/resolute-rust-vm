@@ -1,0 +1,67 @@
+M05 host-side LLVM 19.1.7 machine-code probe
+Inputs: representative LLVM IR and the exact instruction templates from compiler/lower_long.rs.
+Scope: backend machine verifier, encoder, link addresses and sections. Paging fixture contains a representative loop.
+No guest Rust build or QEMU CPU execution was performed. No fixture binaries are distributed.
+
+Original failure (LLVM MachineVerifier):
+  MBB has allocatable live-in, but isn't entry, landing-pad, or inlineasm-br-indirect-target. ***
+
+Revised layout: MachineVerifier passed on entry32, paging, switch32, long.
+
+Both linked ELFs had no relocations or unresolved symbols. The ROM packer emitted 65,536 bytes.
+
+Linked 32-bit probe disassembly:
+
+Disassembly of section .protected:
+
+ffff3000 <protected_main>:
+ffff3000:	mov    $0x10,%ax
+ffff3004:	mov    %ax,%ds
+ffff3007:	mov    %ax,%es
+ffff300a:	mov    %ax,%ss
+ffff300d:	mov    $0x77fc,%esp
+ffff3012:	ljmp   $0x8,$0xffff3200
+
+Disassembly of section .paging:
+
+ffff3200 <prepare_tables>:
+ffff3200:	movb   $0x50,0x504
+ffff3207:	xor    %eax,%eax
+ffff3209:	xor    %ecx,%ecx
+ffff320b:	mov    %eax,0x10004(%ecx)
+ffff3211:	mov    %eax,0x10000(%ecx)
+ffff3217:	add    $0x8,%ecx
+ffff321a:	cmp    $0x1000,%ecx
+ffff3220:	jb     ffff320b <prepare_tables+0xb>
+ffff3222:	ljmp   $0x8,$0xffff3f00
+
+Disassembly of section .switch:
+
+ffff3f00 <switch_to_long>:
+ffff3f00:	lgdtl  0x6a0
+ffff3f07:	mov    %cr4,%eax
+ffff3f0a:	or     $0x20,%eax
+ffff3f0d:	mov    %eax,%cr4
+ffff3f10:	mov    $0x10000,%eax
+ffff3f15:	mov    %eax,%cr3
+ffff3f18:	mov    $0xc0000080,%ecx
+ffff3f1d:	rdmsr
+ffff3f1f:	or     $0x100,%eax
+ffff3f24:	wrmsr
+ffff3f26:	mov    $0x77f8,%esp
+ffff3f2b:	mov    %cr0,%eax
+ffff3f2e:	or     $0x80010000,%eax
+ffff3f33:	mov    %eax,%cr0
+ffff3f36:	ljmp   $0x18,$0xffff4000
+
+Linked 64-bit probe disassembly:
+
+Disassembly of section .long:
+
+00000000ffff4000 <long_main>:
+    ffff4000:	movb   $0x4c,0x508
+    ffff4008:	mov    $0x3f8,%dx
+    ffff400c:	mov    $0x4c,%al
+    ffff400e:	out    %al,(%dx)
+    ffff400f:	hlt
+    ffff4010:	jmp    ffff400f <long_main+0xf>

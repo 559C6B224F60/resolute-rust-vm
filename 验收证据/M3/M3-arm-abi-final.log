@@ -1,0 +1,3 @@
+Boot 1 at 64 MiB in 0.33s
+Boot 2 at 64 MiB in 0.31s
+PASS AArch64 official glibc, Rust kernel, TPIDR_EL0, syscall, two clean boots, ext2 persistence

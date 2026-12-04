@@ -1,0 +1,4 @@
+addr=00000000ffff0000 size=0x010000 mem=rom name="/workspace/scratch/922038185ff1/work/release/bios.bin"
+/rom@etc/acpi/tables size=0x200000 name="etc/acpi/tables"
+/rom@etc/table-loader size=0x010000 name="etc/table-loader"
+/rom@etc/acpi/rsdp size=0x001000 name="etc/acpi/rsdp"

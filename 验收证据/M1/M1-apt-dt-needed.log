@@ -1,0 +1,29 @@
+/usr/bin/apt: libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/bin/apt-cache: libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/bin/apt-cdrom: libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/bin/apt-config: libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/bin/apt-get: libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/bin/apt-mark: libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/apt-extracttemplates: libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/apt-helper: libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/methods/cdrom: libapt-pkg.so.7.0, libseccomp.so.2, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/methods/copy: libapt-pkg.so.7.0, libseccomp.so.2, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/methods/file: libapt-pkg.so.7.0, libseccomp.so.2, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/methods/gpgv: libapt-pkg.so.7.0, libseccomp.so.2, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/methods/http: libapt-pkg.so.7.0, libseccomp.so.2, libssl.so.3, libsystemd.so.0, libcrypto.so.3, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/methods/mirror: libapt-pkg.so.7.0, libseccomp.so.2, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/methods/rred: libseccomp.so.2, libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/methods/store: libapt-pkg.so.7.0, libseccomp.so.2, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+/usr/lib/apt/solvers/dump: libapt-private.so.0.0, libapt-pkg.so.7.0, libstdc++.so.6, libgcc_s.so.1, libc.so.6
+
+8 shared-library files reached only from the original APT executables via DT_NEEDED
+/usr/lib/x86_64-linux-gnu/libapt-pkg.so.7.0.0
+/usr/lib/x86_64-linux-gnu/libapt-private.so.0.0.0
+/usr/lib/x86_64-linux-gnu/libcrypto.so.3
+/usr/lib/x86_64-linux-gnu/liblz4.so.1.10.0
+/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0
+/usr/lib/x86_64-linux-gnu/libssl.so.3
+/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35
+/usr/lib/x86_64-linux-gnu/libxxhash.so.0.8.3
+
+Missing or loader-only NEEDED aliases in this SONAME scan

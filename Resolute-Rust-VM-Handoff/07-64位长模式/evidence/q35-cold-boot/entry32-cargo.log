@@ -1,0 +1,19 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded adler2 v2.0.1
+  Downloaded cfg-if v1.0.4
+  Downloaded rustc-demangle v0.1.28
+  Downloaded foldhash v0.2.0
+  Downloaded memchr v2.7.6
+  Downloaded addr2line v0.27.0
+  Downloaded getopts v0.2.24
+  Downloaded miniz_oxide v0.9.1
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded hashbrown v0.17.1
+  Downloaded gimli v0.34.0
+  Downloaded object v0.39.1
+  Downloaded libc v0.2.185
+   Compiling compiler_builtins v0.1.160 (/workspace/scratch/922038185ff1/work/rust/toolchain/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/workspace/scratch/922038185ff1/work/rust/toolchain/lib/rustlib/src/rust/library/core)
+   Compiling resolute-rom-entry32 v0.1.0 (/workspace/scratch/922038185ff1/work/x86/Resolute-Rust-VM-Handoff/07-64位长模式/guest/entry32)
+    Finished `release` profile [optimized] target(s) in 25.39s

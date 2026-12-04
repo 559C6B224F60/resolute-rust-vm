@@ -1,0 +1,14 @@
+
+/workspace/scratch/922038185ff1/work/m05/rom64.elf:     file format elf64-x86-64
+
+
+Disassembly of section .long:
+
+00000000ffff4000 <long_main>:
+    ffff4000:	c6 04 25 08 05 00 00 	movb   $0x4c,0x508
+    ffff4007:	4c 
+    ffff4008:	66 ba f8 03          	mov    $0x3f8,%dx
+    ffff400c:	b0 4c                	mov    $0x4c,%al
+    ffff400e:	ee                   	out    %al,(%dx)
+    ffff400f:	f4                   	hlt
+    ffff4010:	eb fd                	jmp    ffff400f <long_main+0xf>

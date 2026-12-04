@@ -1,0 +1,88 @@
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 8 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] VirtIO-net IPv4 ready (10.0.2.15/24)
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# dpkg-query -s resolute-lifecycle
+Status: install ok half-configured
+Package: resolute-lifecycle
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+resolute# echo __rc__$?
+__rc__0
+resolute# : > /root/allow-configure && dpkg --configure -a
+Setting up resolute-lifecycle (1) ...
+resolute# echo __rc__$?
+__rc__0
+resolute# cat /root/lifecycle-configured
+configured
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-query -s resolute-lifecycle
+Status: install ok installed
+Package: resolute-lifecycle
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg --unpack /tmp/lifecycle-2.deb
+Unpacking resolute-lifecycle (2) ...
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-query -s resolute-lifecycle
+Status: install ok unpacked
+Config-Version: 1
+Package: resolute-lifecycle
+Version: 2
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+resolute# echo __rc__$?
+__rc__0
+resolute# test ! -e /usr/share/resolute-lifecycle/obsolete
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg --configure resolute-lifecycle
+Setting up resolute-lifecycle (2) ...
+resolute# echo __rc__$?
+__rc__0
+resolute# cat /usr/share/resolute-lifecycle/payload
+payload-2
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg -r resolute-lifecycle
+Removing resolute-lifecycle ...
+resolute# echo __rc__$?
+__rc__0
+resolute# test ! -e /usr/share/resolute-lifecycle/payload
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-query -s resolute-lifecycle
+Status: deinstall ok config-files
+Package: resolute-lifecycle
+Version: 2
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg -P resolute-lifecycle
+Purging resolute-lifecycle ...
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-query -s resolute-lifecycle
+dpkg-query: no packages found matching resolute-lifecycle
+resolute# echo __rc__$?
+__rc__1
+resolute# dpkg --audit
+resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.

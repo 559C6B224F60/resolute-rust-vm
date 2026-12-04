@@ -1,0 +1,1 @@
+PASS q35 40 MiB: two cold boots, userspace, pipeline, disk persistence, clean shutdown

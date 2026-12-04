@@ -1,0 +1,21 @@
+Clean build in a second output directory
+resolute-arm64.rom  067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b  identical
+rootfs.ustar  8cac3d38011a41a302ff9078266f3ca00914e0ebb32757cf665b19d6efc338c6  identical
+kernel.elf  29d81dd93857f06ff0aad4f1cd72fd96b565a8e338c6ed0a5351d0f6d77348f4  identical
+kernel.o  ec006b637ee529d963be2edd71c189f1699d58f437a266de103ff22b6d2f1198  identical
+reset.o  c545e1556dcd803dec58479f19b87f99fc5b85e3c9958ee9f4f8fb176666e242  identical
+
+Elf file type is EXEC (Executable file)
+Entry point 0x1000
+There is 1 program header, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x001000 0x0000000000001000 0x0000000000001000 0x0020d4 0x0020d4 R E 0x10000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text 
+
+There are no relocations in this file.
+Undefined symbols in kernel.elf: (none)

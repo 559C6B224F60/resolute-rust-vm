@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/u-build/pkg-parity.py", line 10, in <module>
+    dispatcher,stock,rust=map(lambda s:Path(s).resolve(),sys.argv[1:])
+    ^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)

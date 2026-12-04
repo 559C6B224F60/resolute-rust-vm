@@ -1,0 +1,1 @@
+'count=$(printf tiny | wc -c) && test "$count" = 4 && printf "pipeline bytes %s\\n" "$count"' exited 395

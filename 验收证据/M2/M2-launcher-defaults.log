@@ -1,0 +1,2 @@
+127.0.0.1 - - [03/Dec/2026 19:48:00] "GET /test HTTP/1.1" 200 -
+PASS default 32 MiB launcher, default NAT and clean shutdown; guest MemTotal=26660 KiB

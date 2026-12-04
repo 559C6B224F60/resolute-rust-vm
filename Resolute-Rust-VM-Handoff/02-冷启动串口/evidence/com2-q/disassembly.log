@@ -1,0 +1,13 @@
+
+/workspace/work/port-io/verified-delivery/com2-q/reset.o:     file format elf32-i386
+
+
+Disassembly of section .reset:
+
+00000000 <reset>:
+   0:	c6 06 00 05 52       	movb   $0x52,0x500
+   5:	ba f8 02             	mov    $0x2f8,%dx
+   8:	b0 51                	mov    $0x51,%al
+   a:	ee                   	out    %al,(%dx)
+   b:	f3 90                	pause
+   d:	eb fc                	jmp    b <reset+0xb>

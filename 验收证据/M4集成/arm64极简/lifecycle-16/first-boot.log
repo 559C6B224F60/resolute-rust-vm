@@ -1,0 +1,60 @@
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 16 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] VirtIO-net IPv4 ready (10.0.2.15/24)
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# /usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/lifecycle-0.deb /tmp/lifecycle-0.deb
+resolute# echo __rc__$?
+__rc__0
+resolute# /usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/lifecycle-1.deb /tmp/lifecycle-1.deb
+resolute# echo __rc__$?
+__rc__0
+resolute# /usr/lib/apt/apt-helper download-file http://10.0.2.2:33343/lifecycle-2.deb /tmp/lifecycle-2.deb
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg -i /tmp/lifecycle-0.deb
+dpkg: maintainer script failed: resolute-lifecycle.preinst
+dpkg: package transaction failed
+resolute# echo __rc__$?
+__rc__2
+resolute# test ! -e /usr/share/resolute-lifecycle/payload
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-query -s resolute-lifecycle
+dpkg-query: no packages found matching resolute-lifecycle
+resolute# echo __rc__$?
+__rc__1
+resolute# dpkg -i /tmp/lifecycle-1.deb
+dpkg: another package transaction holds the database lock
+dpkg: package transaction failed
+Unpacking resolute-lifecycle (1) ...
+Setting up resolute-lifecycle (1) ...
+dpkg: maintainer script failed: resolute-lifecycle.postinst
+dpkg: package transaction failed
+resolute# echo __rc__$?
+__rc__2
+resolute# dpkg-query -s resolute-lifecycle
+Status: install ok half-configured
+Package: resolute-lifecycle
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Unit package for the zero-libc guest transaction test
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg --audit
+Package resolute-lifecycle is not fully configured.
+resolute# echo __rc__$?
+__rc__0
+resolute# test ! -e /root/lifecycle-configured
+resolute# echo __rc__$?
+__rc__0
+resolute# cat /usr/share/resolute-lifecycle/payload
+payload-1
+resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.

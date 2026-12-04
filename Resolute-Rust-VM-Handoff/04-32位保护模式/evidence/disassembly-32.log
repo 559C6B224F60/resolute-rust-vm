@@ -1,0 +1,18 @@
+
+/workspace/work/protected-mode/build/rom.elf:     file format elf32-i386
+
+
+Disassembly of section .protected:
+
+ffff3000 <protected_main>:
+ffff3000:	66 b8 10 00          	mov    $0x10,%ax
+ffff3004:	66 8e d8             	mov    %ax,%ds
+ffff3007:	66 8e c0             	mov    %ax,%es
+ffff300a:	66 8e d0             	mov    %ax,%ss
+ffff300d:	bc 00 78 00 00       	mov    $0x7800,%esp
+ffff3012:	c6 05 04 05 00 00 50 	movb   $0x50,0x504
+ffff3019:	66 ba f8 03          	mov    $0x3f8,%dx
+ffff301d:	b0 50                	mov    $0x50,%al
+ffff301f:	ee                   	out    %al,(%dx)
+ffff3020:	f3 90                	pause
+ffff3022:	eb fc                	jmp    ffff3020 <protected_main+0x20>

@@ -1,0 +1,31 @@
+path	bytes	kind	role	rust_convergence_plan
+ostd/src/arch/x86/boot/ap_boot.S	3989	ASM_FILE	AP trampoline for SMP wakeup (SIPI)	Required for multi-core SMP wakeup; reducible via Rust LLVM MIR lowering
+ostd/src/arch/x86/boot/bsp_boot.S	10517	ASM_FILE	BSP 16/32->64-bit boot & initial paging	Bypassed when booted via Resolute M05/09 Rust firmware; kept for Multiboot1/2 fallback
+ostd/src/arch/x86/boot/mod.rs	5252	RUST_INLINE_ASM(global=2,naked=0,asm=0)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/boot/multiboot/header.S	364	UNREFERENCED_ASM	Multiboot1 header replaced by pure-Rust #[link_section=".multiboot_header"] static	Rust header selected in Resolute. Original assembly remains in the frozen source.
+ostd/src/arch/x86/boot/multiboot/mod.rs	14674	PURE_RUST	Multiboot1 header & parser (global_asm eliminated in v1.0)	Completed in v1.0
+ostd/src/arch/x86/boot/multiboot2/header.S	1245	UNREFERENCED_ASM	Multiboot2 header replaced by pure-Rust #[link_section=".multiboot2_header"] static	Rust header selected in Resolute. Original assembly remains in the frozen source.
+ostd/src/arch/x86/boot/multiboot2/mod.rs	7192	PURE_RUST	Multiboot2 header & parser (global_asm eliminated in v1.0)	Completed in v1.0
+ostd/src/arch/x86/boot/pvh/mod.rs	9732	PURE_RUST	PVH boot parser (global_asm note.S eliminated in v1.0)	Completed in v1.0
+ostd/src/arch/x86/boot/pvh/note.S	1062	UNREFERENCED_ASM	Archived PVH ELF note	PVH boot feature disabled in Resolute. Multiboot and UEFI are the tested boot paths.
+ostd/src/arch/x86/cpu/context/mod.rs	26286	RUST_INLINE_ASM(global=0,naked=0,asm=1)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/cpu/local.rs	7307	RUST_INLINE_ASM(global=0,naked=0,asm=11)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/io/io_mem.rs	8204	RUST_INLINE_ASM(global=0,naked=0,asm=10)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/irq/ops.rs	2155	RUST_INLINE_ASM(global=0,naked=0,asm=1)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/mm/atomic_cmpxchg_fallible.S	698	ASM_FILE	User-ptr fallible cmpxchg + .ex_table	Needs .ex_table PC recovery on #PF; cannot use plain LLVM atomic without ex_table
+ostd/src/arch/x86/mm/atomic_load_fallible.S	598	ASM_FILE	User-ptr fallible u32 load + .ex_table	Needs .ex_table PC recovery on #PF
+ostd/src/arch/x86/mm/memcpy_fallible.S	993	ASM_FILE	User-ptr rep movsb + .ex_table	Needs .ex_table PC recovery on #PF
+ostd/src/arch/x86/mm/memset_fallible.S	920	ASM_FILE	User-ptr rep stosb + .ex_table	Needs .ex_table PC recovery on #PF
+ostd/src/arch/x86/mm/util.rs	1473	RUST_INLINE_ASM(global=4,naked=0,asm=0)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/task/mod.rs	1337	RUST_INLINE_ASM(global=1,naked=0,asm=0)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/task/switch.S	1355	ASM_FILE	Callee-saved kernel context_switch / kernel_task_entry_wrapper	Low-level RSP/callee-reg swap; candidate for naked/MIR lowering
+ostd/src/arch/x86/trap/idt.rs	2333	RUST_INLINE_ASM(global=1,naked=0,asm=0)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/trap/syscall.S	3502	ASM_FILE	SYSCALL/SYSRET entry, swapgs, GPR save/restore	Privileged entry stub; cannot use standard Rust C-ABI prologue
+ostd/src/arch/x86/trap/syscall.rs	3496	RUST_INLINE_ASM(global=1,naked=0,asm=0)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/trap/trap.S	3141	ASM_FILE	IDT 256-vector stubs & IRETQ return	Privileged interrupt stub; requires exact stack layout
+ostd/src/arch/x86/vm/vmx/context_switch.S	2527	ASM_FILE	VMX vmlaunch/vmresume host/guest register swap	Unused unless VMX guest feature enabled
+ostd/src/arch/x86/vm/vmx/context_switch.rs	2031	RUST_INLINE_ASM(global=1,naked=0,asm=0)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/vm/vmx/instructions.rs	6272	RUST_INLINE_ASM(global=0,naked=0,asm=8)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+ostd/src/arch/x86/vm/x86.rs	396	RUST_INLINE_ASM(global=0,naked=0,asm=2)	Embedded or inline arch instructions	Keep minimal privileged instructions; eliminate global_asm includes in future milestones
+kernel/vdso/vdso.rs	3964	RUST_INLINE_ASM(global=0,naked=0,asm=3)	Userspace vDSO syscall/vvar_data/rdtsc helpers (global_asm weak aliases eliminated by v0.9 layout.ld patch)	Minimal userspace instruction sequences (syscall, rdtsc, RIP-relative vvar_data)
+ostd/libs/linux-bzimage/setup/src/x86/legacy_i386/boot.S	0	NOT_PRESENT	Historical Linux bzImage setup path	Absent from the staged Asterinas 0.19.0 build tree.

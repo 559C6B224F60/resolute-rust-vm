@@ -1,0 +1,4 @@
+pure-rust disk sha256: 60153c7a4426db45bb3487817f9746af2eeaf8b8d96b467d0cd05fc0e138e933 (3230720 bytes)
+PASS pure-rust q35 24 MiB: boot1=2.64s boot2=2.59s, dpkg -i/-P + persist + e2fsck clean
+PASS pure-rust q35 16 MiB: boot1=2.59s boot2=2.54s, dpkg -i/-P + persist + e2fsck clean
+PROBE 12 MiB: floor reached (RuntimeError: boot1.log (12 MiB): EOF: 'echo pure-rust | wc -c\r\r\n')

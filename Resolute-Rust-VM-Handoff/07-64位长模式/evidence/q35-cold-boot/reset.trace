@@ -1,0 +1,241 @@
+CPU Reset (CPU 0)
+EAX=00000000 EBX=00000000 ECX=00000000 EDX=00000000
+ESI=00000000 EDI=00000000 EBP=00000000 ESP=00000000
+EIP=00000000 EFL=00000000 [-------] CPL=0 II=0 A20=0 SMM=0 HLT=0
+ES =0000 00000000 00000000 00000000
+CS =0000 00000000 00000000 00000000
+SS =0000 00000000 00000000 00000000
+DS =0000 00000000 00000000 00000000
+FS =0000 00000000 00000000 00000000
+GS =0000 00000000 00000000 00000000
+LDT=0000 00000000 00000000 00000000
+TR =0000 00000000 00000000 00000000
+GDT=     00000000 00000000
+IDT=     00000000 00000000
+CR0=00000000 CR2=00000000 CR3=00000000 CR4=00000000
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=0000000000000000 DR7=0000000000000000
+CCS=00000000 CCD=00000000 CCO=EFLAGS
+EFER=0000000000000000
+FCW=0000 FSW=0000 [ST=0] FTW=ff MXCSR=00000000
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=0000000000000000 0000000000000000 XMM01=0000000000000000 0000000000000000
+XMM02=0000000000000000 0000000000000000 XMM03=0000000000000000 0000000000000000
+XMM04=0000000000000000 0000000000000000 XMM05=0000000000000000 0000000000000000
+XMM06=0000000000000000 0000000000000000 XMM07=0000000000000000 0000000000000000
+CPU Reset (CPU 0)
+EAX=00000000 EBX=00000000 ECX=00000000 EDX=00000663
+ESI=00000000 EDI=00000000 EBP=00000000 ESP=00000000
+EIP=0000fff0 EFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 00000000 0000ffff 00009300
+CS =f000 ffff0000 0000ffff 00009b00
+SS =0000 00000000 0000ffff 00009300
+DS =0000 00000000 0000ffff 00009300
+FS =0000 00000000 0000ffff 00009300
+GS =0000 00000000 0000ffff 00009300
+LDT=0000 00000000 0000ffff 00008200
+TR =0000 00000000 0000ffff 00008b00
+GDT=     00000000 0000ffff
+IDT=     00000000 0000ffff
+CR0=60000010 CR2=00000000 CR3=00000000 CR4=00000000
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+CCS=00000000 CCD=00000000 CCO=EFLAGS
+EFER=0000000000000000
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=0000000000000000 0000000000000000 XMM01=0000000000000000 0000000000000000
+XMM02=0000000000000000 0000000000000000 XMM03=0000000000000000 0000000000000000
+XMM04=0000000000000000 0000000000000000 XMM05=0000000000000000 0000000000000000
+XMM06=0000000000000000 0000000000000000 XMM07=0000000000000000 0000000000000000
+----------------
+IN: 
+0xfffffff0:  66 bc 00 70 00 00        movl     $0x7000, %esp
+0xfffffff6:  66 e8 04 20 ff ff        calll    0xffff2000
+
+----------------
+IN: 
+0xffff2000:  66 31 c0                 xorl     %eax, %eax
+0xffff2003:  67 66 a3 04 06 00 00     movl     %eax, 0x604
+0xffff200a:  67 66 a3 00 06 00 00     movl     %eax, 0x600
+0xffff2011:  66 b8 ff ff 00 00        movl     $0xffff, %eax
+0xffff2017:  67 66 a3 08 06 00 00     movl     %eax, 0x608
+0xffff201e:  66 c7 06 0c 06 00 9a cf  movl     $0xcf9a00, 0x60c
+0xffff2026:  00
+0xffff2027:  67 66 a3 10 06 00 00     movl     %eax, 0x610
+0xffff202e:  66 c7 06 14 06 00 92 cf  movl     $0xcf9200, 0x614
+0xffff2036:  00
+0xffff2037:  c7 06 20 06 17 00        movw     $0x17, 0x620
+0xffff203d:  c7 06 22 06 00 06        movw     $0x600, 0x622
+0xffff2043:  c7 06 24 06 00 00        movw     $0, 0x624
+0xffff2049:  c6 06 00 05 54           movb     $0x54, 0x500
+0xffff204e:  66 0f 01 16 20 06        lgdtl    0x620
+0xffff2054:  0f 20 c0                 movl     %cr0, %eax
+0xffff2057:  66 83 c8 01              orl      $1, %eax
+0xffff205b:  0f 22 c0                 movl     %eax, %cr0
+
+----------------
+IN: 
+0xffff205e:  66 ea 00 30 ff ff 08 00  ljmpl    $0x8:$0xffff3000
+
+----------------
+IN: 
+0xffff3000:  66 b8 10 00              movw     $0x10, %ax
+0xffff3004:  66 8e d8                 movw     %ax, %ds
+
+----------------
+IN: 
+0xffff3007:  66 8e c0                 movw     %ax, %es
+
+----------------
+IN: 
+0xffff300a:  66 8e d0                 movw     %ax, %ss
+
+----------------
+IN: 
+0xffff300d:  bc fc 77 00 00           movl     $0x77fc, %esp
+
+----------------
+IN: 
+0xffff3012:  ea 00 32 ff ff 08 00     ljmpl    $0x8:$0xffff3200
+
+----------------
+IN: 
+0xffff3200:  c6 05 04 05 00 00 50     movb     $0x50, 0x504
+0xffff3207:  31 c0                    xorl     %eax, %eax
+0xffff3209:  a3 84 06 00 00           movl     %eax, 0x684
+0xffff320e:  a3 80 06 00 00           movl     %eax, 0x680
+0xffff3213:  b9 ff ff 00 00           movl     $0xffff, %ecx
+0xffff3218:  89 0d 88 06 00 00        movl     %ecx, 0x688
+0xffff321e:  c7 05 8c 06 00 00 00 9a  movl     $0xcf9a00, 0x68c
+0xffff3226:  cf 00
+0xffff3228:  89 0d 90 06 00 00        movl     %ecx, 0x690
+0xffff322e:  c7 05 94 06 00 00 00 92  movl     $0xcf9200, 0x694
+0xffff3236:  cf 00
+0xffff3238:  a3 98 06 00 00           movl     %eax, 0x698
+0xffff323d:  c7 05 9c 06 00 00 00 9a  movl     $0x209a00, 0x69c
+0xffff3245:  20 00
+0xffff3247:  66 c7 05 a0 06 00 00 1f  movw     $0x1f, 0x6a0
+0xffff324f:  00
+0xffff3250:  66 c7 05 a2 06 00 00 80  movw     $0x680, 0x6a2
+0xffff3258:  06
+0xffff3259:  66 c7 05 a4 06 00 00 00  movw     $0, 0x6a4
+0xffff3261:  00
+0xffff3262:  b9 00 40 01 00           movl     $0x14000, %ecx
+0xffff3267:  89 81 04 c0 ff ff        movl     %eax, -0x3ffc(%ecx)
+0xffff326d:  89 81 00 c0 ff ff        movl     %eax, -0x4000(%ecx)
+0xffff3273:  89 81 04 d0 ff ff        movl     %eax, -0x2ffc(%ecx)
+0xffff3279:  89 81 00 d0 ff ff        movl     %eax, -0x3000(%ecx)
+0xffff327f:  89 81 04 e0 ff ff        movl     %eax, -0x1ffc(%ecx)
+0xffff3285:  89 81 00 e0 ff ff        movl     %eax, -0x2000(%ecx)
+0xffff328b:  89 81 04 f0 ff ff        movl     %eax, -0xffc(%ecx)
+0xffff3291:  89 81 00 f0 ff ff        movl     %eax, -0x1000(%ecx)
+0xffff3297:  89 41 04                 movl     %eax, 4(%ecx)
+0xffff329a:  89 01                    movl     %eax, (%ecx)
+0xffff329c:  83 c1 08                 addl     $8, %ecx
+0xffff329f:  81 f9 00 50 01 00        cmpl     $0x15000, %ecx
+0xffff32a5:  75 c0                    jne      0xffff3267
+
+----------------
+IN: 
+0xffff3267:  89 81 04 c0 ff ff        movl     %eax, -0x3ffc(%ecx)
+0xffff326d:  89 81 00 c0 ff ff        movl     %eax, -0x4000(%ecx)
+0xffff3273:  89 81 04 d0 ff ff        movl     %eax, -0x2ffc(%ecx)
+0xffff3279:  89 81 00 d0 ff ff        movl     %eax, -0x3000(%ecx)
+0xffff327f:  89 81 04 e0 ff ff        movl     %eax, -0x1ffc(%ecx)
+0xffff3285:  89 81 00 e0 ff ff        movl     %eax, -0x2000(%ecx)
+0xffff328b:  89 81 04 f0 ff ff        movl     %eax, -0xffc(%ecx)
+0xffff3291:  89 81 00 f0 ff ff        movl     %eax, -0x1000(%ecx)
+0xffff3297:  89 41 04                 movl     %eax, 4(%ecx)
+0xffff329a:  89 01                    movl     %eax, (%ecx)
+0xffff329c:  83 c1 08                 addl     $8, %ecx
+0xffff329f:  81 f9 00 50 01 00        cmpl     $0x15000, %ecx
+0xffff32a5:  75 c0                    jne      0xffff3267
+
+----------------
+IN: 
+0xffff32a7:  31 c0                    xorl     %eax, %eax
+0xffff32a9:  a3 04 00 01 00           movl     %eax, 0x10004
+0xffff32ae:  c7 05 00 00 01 00 03 10  movl     $0x11003, 0x10000
+0xffff32b6:  01 00
+0xffff32b8:  a3 04 10 01 00           movl     %eax, 0x11004
+0xffff32bd:  c7 05 00 10 01 00 03 20  movl     $0x12003, 0x11000
+0xffff32c5:  01 00
+0xffff32c7:  a3 1c 10 01 00           movl     %eax, 0x1101c
+0xffff32cc:  c7 05 18 10 01 00 03 30  movl     $0x13003, 0x11018
+0xffff32d4:  01 00
+0xffff32d6:  a3 04 20 01 00           movl     %eax, 0x12004
+0xffff32db:  c7 05 00 20 01 00 83 00  movl     $0x83, 0x12000
+0xffff32e3:  00 00
+0xffff32e5:  a3 fc 3f 01 00           movl     %eax, 0x13ffc
+0xffff32ea:  c7 05 f8 3f 01 00 03 40  movl     $0x14003, 0x13ff8
+0xffff32f2:  01 00
+0xffff32f4:  b8 80 4f 01 00           movl     $0x14f80, %eax
+0xffff32f9:  b9 01 00 ff ff           movl     $0xffff0001, %ecx
+0xffff32fe:  89 08                    movl     %ecx, (%eax)
+0xffff3300:  c7 40 04 00 00 00 00     movl     $0, 4(%eax)
+0xffff3307:  83 c0 08                 addl     $8, %eax
+0xffff330a:  81 c1 00 10 00 00        addl     $0x1000, %ecx
+0xffff3310:  3d 00 50 01 00           cmpl     $0x15000, %eax
+0xffff3315:  75 e7                    jne      0xffff32fe
+
+----------------
+IN: 
+0xffff32fe:  89 08                    movl     %ecx, (%eax)
+0xffff3300:  c7 40 04 00 00 00 00     movl     $0, 4(%eax)
+0xffff3307:  83 c0 08                 addl     $8, %eax
+0xffff330a:  81 c1 00 10 00 00        addl     $0x1000, %ecx
+0xffff3310:  3d 00 50 01 00           cmpl     $0x15000, %eax
+0xffff3315:  75 e7                    jne      0xffff32fe
+
+----------------
+IN: 
+0xffff3317:  ea 00 3f ff ff 08 00     ljmpl    $0x8:$0xffff3f00
+
+----------------
+IN: 
+0xffff3f00:  0f 01 15 a0 06 00 00     lgdtl    0x6a0
+0xffff3f07:  0f 20 e0                 movl     %cr4, %eax
+0xffff3f0a:  83 c8 20                 orl      $0x20, %eax
+0xffff3f0d:  0f 22 e0                 movl     %eax, %cr4
+
+----------------
+IN: 
+0xffff3f10:  b8 00 00 01 00           movl     $0x10000, %eax
+0xffff3f15:  0f 22 d8                 movl     %eax, %cr3
+
+----------------
+IN: 
+0xffff3f18:  b9 80 00 00 c0           movl     $0xc0000080, %ecx
+0xffff3f1d:  0f 32                    rdmsr    
+0xffff3f1f:  0d 00 01 00 00           orl      $0x100, %eax
+0xffff3f24:  0f 30                    wrmsr    
+
+----------------
+IN: 
+0xffff3f26:  bc f8 77 00 00           movl     $0x77f8, %esp
+0xffff3f2b:  0f 20 c0                 movl     %cr0, %eax
+0xffff3f2e:  0d 00 00 01 80           orl      $0x80010000, %eax
+0xffff3f33:  0f 22 c0                 movl     %eax, %cr0
+
+----------------
+IN: 
+0xffff3f36:  ea 00 40 ff ff 18 00     ljmpl    $0x18:$0xffff4000
+
+----------------
+IN: 
+0xffff4000:  c6 04 25 08 05 00 00 4c  movb     $0x4c, 0x508
+0xffff4008:  66 ba f8 03              movw     $0x3f8, %dx
+0xffff400c:  b0 4c                    movb     $0x4c, %al
+0xffff400e:  ee                       outb     %al, %dx
+
+----------------
+IN: 
+0xffff400f:  f4                       hlt      
+

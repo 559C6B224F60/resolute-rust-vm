@@ -1,0 +1,2 @@
+PASS simulated Darwin arm64 probe: approved HVF -> host CPU; failed HVF -> TCG; profile, snapshot and forwarding argument checks
+HVF was not executed on Apple Silicon

@@ -1,0 +1,4 @@
+   Compiling compiler_builtins v0.1.160 (/workspace/work/toolchain/rustup/toolchains/nightly-2026-07-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/workspace/work/toolchain/rustup/toolchains/nightly-2026-07-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling resolute-rom-protected v0.1.0 (/workspace/work/protected-mode/package/guest/protected)
+    Finished `release` profile [optimized] target(s) in 16.98s

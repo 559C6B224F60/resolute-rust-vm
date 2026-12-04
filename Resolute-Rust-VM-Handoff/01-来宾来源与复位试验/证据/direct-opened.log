@@ -1,0 +1,6 @@
+19029 openat(AT_FDCWD, "/workspace/work/qemu-data/bios-256k.bin", O_RDONLY) = 12
+19029 openat(AT_FDCWD, "/workspace/work/qemu-data/bios-256k.bin", O_RDONLY|O_CLOEXEC) = 12
+19029 openat(AT_FDCWD, "resolute-kernel", O_RDONLY) = 12
+19029 openat(AT_FDCWD, "/workspace/work/qemu-data/multiboot_dma.bin", O_RDONLY|O_CLOEXEC) = 12
+19029 openat(AT_FDCWD, "/workspace/work/qemu-data/vgabios-stdvga.bin", O_RDONLY) = 13
+19029 openat(AT_FDCWD, "/workspace/work/qemu-data/vgabios-stdvga.bin", O_RDONLY) = 13

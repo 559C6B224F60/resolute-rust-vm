@@ -1,0 +1,8 @@
+19048 openat(AT_FDCWD, "firmware/OVMF_CODE_4M.fd", O_RDONLY|O_NONBLOCK|O_CLOEXEC) = 12
+19048 openat(AT_FDCWD, "firmware/OVMF_CODE_4M.fd", O_RDONLY|O_CLOEXEC) = 12
+19048 openat(AT_FDCWD, "state/vars.fd", O_RDONLY|O_NONBLOCK|O_CLOEXEC) = 13
+19048 openat(AT_FDCWD, "state/vars.fd", O_RDONLY|O_CLOEXEC) = 13
+19048 openat(AT_FDCWD, "state/vars.fd", O_RDWR|O_CLOEXEC) = 14
+19048 openat(AT_FDCWD, "/workspace/work/qemu-data/vgabios-stdvga.bin", O_RDONLY) = 15
+19048 openat(AT_FDCWD, "/workspace/work/qemu-data/vgabios-stdvga.bin", O_RDONLY) = 15
+19048 openat(AT_FDCWD, "state/vars.fd", O_RDONLY|O_CLOEXEC) = 10

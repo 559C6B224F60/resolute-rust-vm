@@ -1,0 +1,66 @@
+Printing stack trace:
+   1: fn 0xffffffff813d5d70 - pc 0xffffffff813d5dd9 / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx              0x910;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049ba0;
+
+   2: fn 0xffffffff81096530 - pc 0xffffffff8109675c / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff81049cf0;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049bc0;
+
+   3: fn 0xffffffff810a2880 - pc 0xffffffff810a2886 / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff81049f10;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049cc0;
+
+   4: fn 0xffffffff8104b000 - pc 0xffffffff8104b006 / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff81049f10;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049cd0;
+
+   5: fn 0xffffffff8143a450 - pc 0xffffffff8143a47b / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff81049f10;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049ce0;
+
+   6: fn 0xffffffff8143a440 - pc 0xffffffff8143a44e / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff81049f10;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049d10;
+
+   7: fn 0xffffffff81433ee0 - pc 0xffffffff81433ef5 / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff81049f10;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049d20;
+
+   8: fn 0xffffffff813df320 - pc 0xffffffff813dfd73 / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff81049f10;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049d30;
+
+   9: fn 0xffffffff81403970 - pc 0xffffffff81403a1b / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff81049f10;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049ec0;
+
+  10: fn 0xffffffff813db110 - pc 0xffffffff813db30d / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx           0x100000;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049fc0;
+
+  11: fn 0xffffffff813fcee0 - pc 0xffffffff813fcee6 / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff80000000;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049fe0;
+
+  12: fn 0xffffffff81402cc0 - pc 0xffffffff81402ceb / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff80000000;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff81049ff0;
+
+  13: fn                0x0 - pc 0xffffffff813e4499 / registers:
+
+     rax         0xffffffff; rdx 0x81408e000008e286; rcx         0xffffffff; rbx 0xffffffff80000000;
+     rsi         0xffffffff; rdi 0x81408e000008e29e; rbp                0x0; rsp 0xffffffff8104a000;
+

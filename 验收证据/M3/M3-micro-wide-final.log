@@ -1,0 +1,223 @@
+=== 2. Build ARM64 EL1->EL0 kernel ROM ===
+   Compiling byteorder v1.5.0
+   Compiling heapless v0.8.0
+   Compiling smoltcp v0.11.0 (/tmp/resolute-arm64-v02-0qt5trvf/smoltcp)
+   Compiling stable_deref_trait v1.2.1
+   Compiling managed v0.8.0
+   Compiling hash32 v0.3.1
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v1.3.2
+warning: unused import: `super::fragmentation::PacketAssemblerSet`
+  --> smoltcp/src/iface/interface/mod.rs:35:5
+   |
+35 | use super::fragmentation::PacketAssemblerSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT`
+  --> smoltcp/src/iface/interface/mod.rs:41:43
+   |
+41 | use crate::config::{IFACE_MAX_ADDR_COUNT, IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT};
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `frag`
+  --> smoltcp/src/iface/interface/ipv4.rs:91:9
+   |
+91 |         frag: &'a mut FragmentsBuffer,
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_frag`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `fragmenter`
+   --> smoltcp/src/iface/interface/mod.rs:971:9
+    |
+971 |         fragmenter: &mut Fragmenter,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fragmenter`
+
+warning: unreachable pattern
+    --> smoltcp/src/iface/interface/mod.rs:1168:13
+     |
+1162 |             Medium::Ethernet => {
+     |             ---------------- matches all the relevant values
+...
+1168 |             _ => (EthernetAddress([0; 6]), tx_token),
+     |             ^ no value can reach this
+     |
+     = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+    --> smoltcp/src/iface/interface/mod.rs:1165:21
+     |
+1164 |                     (HardwareAddress::Ethernet(addr), tx_token) => (addr, tx_token),
+     |                     ------------------------------------------- matches all the relevant values
+1165 |                     (_, _) => unreachable!(),
+     |                     ^^^^^^ no value can reach this
+
+warning: unused variable: `repr`
+    --> smoltcp/src/iface/interface/mod.rs:1202:26
+     |
+1202 |             IpRepr::Ipv4(repr) => {
+     |                          ^^^^ help: if this is intentional, prefix it with an underscore: `_repr`
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> smoltcp/src/storage/assembler.rs:330:22
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter {
+    |                      ^^^^^                          ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter<'_> {
+    |                                                                  ++++
+
+warning: `smoltcp` (lib) generated 8 warnings (run `cargo fix --lib -p smoltcp` to apply 6 suggestions)
+   Compiling resolute-arm64-kernel v0.3.0 (/tmp/resolute-arm64-v02-0qt5trvf)
+warning: function `rd64` is never used
+  --> src/hal.rs:17:8
+   |
+17 | pub fn rd64(addr: u64) -> u64 {
+   |        ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `resolute-arm64-kernel` (bin "resolute-arm64-kernel") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 4.65s
+ARM64 ROM built: /tmp/tmp.0LDR7wLJGp/dist/resolute-arm64-v02.rom (71648 bytes, kernel 67552 bytes, sha256 b1b6b0356c6706a5b78d95574e887db47390cdbe2358cac1baa7cbbca387ce69)
+=== 3. Cross-compile #![no_std] EL0 aarch64-unknown-none-softfloat userspace ===
+   Compiling resolute-os-rt v0.9.0 (/work/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-rescue v0.9.0 (/work/12-Rust包管理与用户态/resolute-rescue)
+    Finished `release` profile [optimized] target(s) in 1.51s
+   Compiling resolute-corebox v0.9.0 (/work/12-Rust包管理与用户态/resolute-corebox)
+    Finished `release` profile [optimized] target(s) in 0.29s
+   Compiling typenum v1.20.1
+   Compiling const-oid v0.10.3
+   Compiling cpufeatures v0.3.1
+   Compiling cfg-if v1.0.5
+   Compiling twox-hash v2.1.5
+   Compiling resolute-nostd-core v1.0.0 (/work/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling ruzstd v0.9.1
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling lzma-rust2 v0.26.0
+   Compiling resolute-dpkg-pure v0.9.0 (/work/12-Rust包管理与用户态/resolute-dpkg-pure)
+    Finished `release` profile [optimized] target(s) in 5.52s
+warning: the following packages contain code that will be rejected by a future version of Rust: sha2 v0.11.3
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+   Compiling resolute-hello v2.10.0 (/work/12-Rust包管理与用户态/resolute-hello)
+    Finished `release` profile [optimized] target(s) in 0.55s
+   Compiling resolute-sysbox v1.0.0 (/work/14-Rust核心系统重写/resolute-sysbox)
+    Finished `release` profile [optimized] target(s) in 1.23s
+   Compiling resolute-apt v1.0.0 (/work/14-Rust核心系统重写/resolute-apt)
+    Finished `release` profile [optimized] target(s) in 2.89s
+   Compiling resolute-gpgv v1.0.0 (/work/14-Rust核心系统重写/resolute-gpgv)
+    Finished `release` profile [optimized] target(s) in 0.43s
+=== 4. Package arm64 hello-resolute_2.10-1_arm64.deb (-Zgzip) & populate 16 MiB rootfs.ext2 ===
+=== 5. Audit ARM64 ELFs (unstripped symbol table: 0 dynamic INTERP / 0 libc / aarch64 only) ===
+ARM64 ELF AUDIT PASSED: 9 AArch64 static no_std ELFs (incl. .deb hello), 0 unstripped undefined symbols, 0 libc/musl.
+path	size_bytes	pt_interp	unstripped_undef_syms	libc_syms	file_desc
+/usr/bin/apt-get	108440	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/corebox	17848	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg	119136	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg-query	119136	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/gpgv	20784	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sh	30072	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sysbox	77808	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/sbin/init	30072	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/var/cache/apt/archives/hello-resolute.deb:/usr/bin/hello	672	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE: 108/4096 files (0.0% non-contiguous), 435/4096 blocks
+=== 6. Boot & verify ARM64 EL0 QEMU virt-10.0 at 8 MiB and 16 MiB ===
+PASS ARM64 EL0 virt-10.0 8 MiB: boot1=0.05s boot2=0.04s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+PASS ARM64 EL0 virt-10.0 16 MiB: boot1=0.05s boot2=0.04s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+rom sha256: b1b6b0356c6706a5b78d95574e887db47390cdbe2358cac1baa7cbbca387ce69 (71648 bytes)
+base rootfs.ext2 sha256: 199d810c0c134ab890db7eb3a31415e39c18da8ec80c7d79a94401159743b70b (16777216 bytes)
+PASS ARM64 EL0 virt-10.0 8 MiB: boot1=0.05s boot2=0.04s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+PASS ARM64 EL0 virt-10.0 16 MiB: boot1=0.05s boot2=0.04s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+8 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+8 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43189/test-key.asc /etc/apt/test.asc SHA256:ce0b3bb6516e0da2539c65fb3e1011fbc4ab65776e8985fca299db1214aacd57
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/bad check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/bad-index check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/repo check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43189/repo/dists/check/InRelease /tmp/InRelease
+8 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+8 MiB $ apt-get install -y hello-xz hello-zstd
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ apt-get remove -y hello-xz hello-zstd
+8 MiB $ test -e /usr/bin/hello-xz
+8 MiB $ test -e /usr/bin/hello-zstd
+PASS ARM64 8 MiB: boot 0.07s/0.14s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck
+16 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43189/test-key.asc /etc/apt/test.asc SHA256:ce0b3bb6516e0da2539c65fb3e1011fbc4ab65776e8985fca299db1214aacd57
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/bad check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/bad-index check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/repo check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43189/repo/dists/check/InRelease /tmp/InRelease
+16 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+16 MiB $ apt-get install -y hello-xz hello-zstd
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get remove -y hello-xz hello-zstd
+16 MiB $ test -e /usr/bin/hello-xz
+16 MiB $ test -e /usr/bin/hello-zstd
+PASS ARM64 16 MiB: boot 0.04s/0.11s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck
+STAGE 4 ARM64 EL0 KERNEL & WRITABLE EXT2 VERIFIED: /qa/resolute-pure-rust-arm64-m3-wide
+8 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+8 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43669/test-key.asc /etc/apt/test.asc SHA256:2cecd627b9f33ffed6fddacf82f4f2dacb98bb4306e5965d7394d27f4611b62d
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43669/bad check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43669/bad-index check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43669/repo check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43669/repo/dists/check/InRelease /tmp/InRelease
+8 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+8 MiB $ apt-get install -y hello-xz hello-zstd
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ apt-get install -y hello-stream
+8 MiB $ sha256sum /usr/share/hello-stream/data
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ apt-get remove -y hello-xz hello-zstd
+8 MiB $ test -e /usr/bin/hello-xz
+8 MiB $ test -e /usr/bin/hello-zstd
+8 MiB $ sha256sum /usr/share/hello-stream/data
+PASS ARM64 8 MiB: boot 0.05s/0.09s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck, 8 MiB Zstd window stream
+16 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43669/test-key.asc /etc/apt/test.asc SHA256:2cecd627b9f33ffed6fddacf82f4f2dacb98bb4306e5965d7394d27f4611b62d
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43669/bad check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43669/bad-index check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43669/repo check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43669/repo/dists/check/InRelease /tmp/InRelease
+16 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+16 MiB $ apt-get install -y hello-xz hello-zstd
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get install -y hello-stream
+16 MiB $ sha256sum /usr/share/hello-stream/data
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get remove -y hello-xz hello-zstd
+16 MiB $ test -e /usr/bin/hello-xz
+16 MiB $ test -e /usr/bin/hello-zstd
+16 MiB $ sha256sum /usr/share/hello-stream/data
+PASS ARM64 16 MiB: boot 0.11s/0.09s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck, 8 MiB Zstd window stream

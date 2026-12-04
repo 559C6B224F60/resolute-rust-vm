@@ -1,0 +1,35 @@
+Resolute Rust / ARM64
+arm64> pwd
+/
+arm64> ls
+etc/
+usr/
+arm64> cd /etc
+arm64> pwd
+/etc
+arm64> ls
+motd
+os-release
+arm64> cat os-release
+NAME="Resolute Rust"
+ID=resolute-rust
+PRETTY_NAME="Resolute Rust ARM64 prototype"
+arm64> cat ../etc/./motd
+Resolute Rust ARM64
+Type help for console commands.
+arm64> ls /etc/motd
+/etc/motd
+arm64> cd os-release
+not a directory
+arm64> cat /etc/motd/..
+not a directory
+arm64> ls /missing/../etc
+path not found
+arm64> pwd
+/etc
+arm64> cat .
+is a directory
+arm64> cd ../../..
+arm64> pwd
+/
+arm64> 

@@ -1,0 +1,12 @@
+direct bios-256k.bin fc6d2ea888862e6b26d53fb877ab712324726eb8f44eb6baf076c64a31f1c3fb
+  reset 0xfffffff0: ea5be000f0 matches last 16-byte region
+direct vgabios-stdvga.bin 88277c3ebff60fe83696d99d44b7eee4426112ee1763c87347c30a5b75781932
+  instruction bytes match at physical 0x000c55a0, ROM offset 0x55a0, inferred base 0x000c0000: 665566566657061e8cd08ed86689e3660fb7e46689e050e86ee0
+direct multiboot_dma.bin 46def003b1c413cc4a5880d858ca54456ad6978d5fdb6e1b7d086b2905a66df0
+  instruction bytes match at physical 0x000ca03c, ROM offset 0x3c, inferred base 0x000ca000: 8cc88ed8fafc668cc866c1e004668cd166c1e1046689e36601d9
+  kernel entry 0x01001248 executed
+uefi OVMF_CODE_4M.fd 624e06de18b4fa535e90db7160d00d3d07d206422b89999bf1e27d920264e4e0
+  reset 0xfffffff0: 0f20c0 matches last 16-byte region
+uefi vgabios-stdvga.bin 88277c3ebff60fe83696d99d44b7eee4426112ee1763c87347c30a5b75781932
+  no matching 25-byte executed block at 0xc0000..0xeffff using this test
+  kernel entry 0x01001248 executed

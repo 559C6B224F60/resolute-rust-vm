@@ -1,0 +1,13 @@
+Origin: Resolute Pure-Rust QA
+Label: Resolute Signed Test
+Suite: check
+Codename: check
+Date: Thu, 03 Dec 2026 20:12:46 GMT
+Architectures: arm64
+Components: main
+SHA256:
+ 74ffbbdff839ab7761f190db2eb90d7c334a0b8551a24ae09d35bf0fa48a1007 1435 main/binary-arm64/Packages
+ cc02cdc63084c5d889526c68397e4c62e5659522b306833dd704b07877546265 480 main/binary-arm64/Packages.gz
+SHA512:
+ 1ccb8f98d05b081b9edc965b387eb11d83f81acb621f51debfa41182a2b723b5ef882ac94f72728922f64ff772b5dd7a3eaacc18fc08bfcd3573c015015ce2a6 1435 main/binary-arm64/Packages
+ 6c0622f9eb462ad8fd0fb8f9fb33020ed72bc22b4b23e4825cc8fe2253f0f1ec0a9df3a9d22b948e30dbf3e3de065cc6d740a452e63268217d5e283cdca9c684 480 main/binary-arm64/Packages.gz

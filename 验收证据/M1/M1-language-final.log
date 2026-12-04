@@ -1,0 +1,65 @@
+Byte-weighted unique ELF share. Rust attribution uses build hashes or Rust compiler markers.
+
+=== resolute-v09-x86_64 ===
+  (skipped: /work/resolute-v09-x86_64/resolute-rust.qcow2 not present)
+
+=== resolute-v10-x86_64 ===
+  rust_elf      :   13 unique ( 127 paths),  18.03 MiB (  18903936 B)
+  rust_so       :    2 unique (   2 paths),   0.05 MiB (     50800 B)
+  non_rust_bin  :  146 unique ( 147 paths),  14.03 MiB (  14714776 B)
+  non_rust_so   :  129 unique ( 129 paths),  31.91 MiB (  33461768 B)
+  script        :  249 unique ( 255 paths),   0.64 MiB (    668635 B)
+  data_other    : 3167 unique (4474 paths),  11.16 MiB (  11702585 B)
+  Unique ELF Rust share (all ELFs incl .so) :  28.24% (18.08 / 64.02 MiB)
+  Unique Executable Rust share (excl .so)   :  56.23% (18.03 / 32.06 MiB)
+
+=== resolute-pure-rust-x86_64 (v1.0) ===
+  rust_elf      :    7 unique (  11 paths),   0.33 MiB (    350736 B)
+  rust_so       :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_bin  :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_so   :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  data_other    :    7 unique (   7 paths),   0.00 MiB (      1446 B)
+  Unique ELF Rust share (all ELFs incl .so) : 100.00% (0.33 / 0.33 MiB)
+  Unique Executable Rust share (excl .so)   : 100.00% (0.33 / 0.33 MiB)
+
+=== resolute-v10-arm64 ===
+  rust_elf      :    4 unique (   6 paths),   0.23 MiB (    236672 B)
+  rust_so       :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_bin  :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_so   :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  data_other    :    5 unique (   5 paths),   0.00 MiB (      1422 B)
+  Unique ELF Rust share (all ELFs incl .so) : 100.00% (0.23 / 0.23 MiB)
+  Unique Executable Rust share (excl .so)   : 100.00% (0.23 / 0.23 MiB)
+
+=== M1 x86_64 Ubuntu ===
+  rust_elf      :   13 unique ( 127 paths),  18.05 MiB (  18924416 B)
+  rust_so       :    2 unique (   2 paths),   0.05 MiB (     50800 B)
+  non_rust_bin  :  146 unique ( 147 paths),  14.03 MiB (  14714776 B)
+  non_rust_so   :  129 unique ( 129 paths),  31.91 MiB (  33461768 B)
+  script        :  249 unique ( 255 paths),   0.64 MiB (    668635 B)
+  data_other    : 3167 unique (4474 paths),  11.16 MiB (  11702585 B)
+  Unique ELF Rust share (all ELFs incl .so) :  28.26% (18.10 / 64.04 MiB)
+  Unique Executable Rust share (excl .so)   :  56.26% (18.05 / 32.08 MiB)
+
+=== M1 x86_64 pure ===
+  rust_elf      :    7 unique (  11 paths),   0.34 MiB (    358928 B)
+  rust_so       :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_bin  :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_so   :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  data_other    :    7 unique (   7 paths),   0.00 MiB (      1448 B)
+  Unique ELF Rust share (all ELFs incl .so) : 100.00% (0.34 / 0.34 MiB)
+  Unique Executable Rust share (excl .so)   : 100.00% (0.34 / 0.34 MiB)
+
+=== M1 ARM64 pure ===
+  rust_elf      :    4 unique (   6 paths),   0.23 MiB (    244864 B)
+  rust_so       :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_bin  :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_so   :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  data_other    :    5 unique (   5 paths),   0.00 MiB (      1424 B)
+  Unique ELF Rust share (all ELFs incl .so) : 100.00% (0.23 / 0.23 MiB)
+  Unique Executable Rust share (excl .so)   : 100.00% (0.23 / 0.23 MiB)
+

@@ -1,0 +1,6 @@
+ELF SHA-256: 27cbb0823e37afd7d142ed3e437f95ce5f95402ed7c547b4a54070f8da643169
+Panic return address: 0xffffffff813dfd73
+0xffffffff813dfd6e calls core::option::unwrap_failed after testing ACPI_TABLES.
+Rust panic location: ostd/src/arch/x86/irq/chip/mod.rs:170:41
+Source expression: let acpi_tables = get_acpi_tables().unwrap();
+The firmware must make the ACPI tables discoverable to the frozen kernel before interrupt chip setup can proceed.

@@ -1,0 +1,34 @@
+8 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+8 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43189/test-key.asc /etc/apt/test.asc SHA256:ce0b3bb6516e0da2539c65fb3e1011fbc4ab65776e8985fca299db1214aacd57
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/bad check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/bad-index check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/repo check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43189/repo/dists/check/InRelease /tmp/InRelease
+8 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+8 MiB $ apt-get install -y hello-xz hello-zstd
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ apt-get remove -y hello-xz hello-zstd
+8 MiB $ test -e /usr/bin/hello-xz
+8 MiB $ test -e /usr/bin/hello-zstd
+PASS ARM64 8 MiB: boot 0.07s/0.14s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck
+16 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43189/test-key.asc /etc/apt/test.asc SHA256:ce0b3bb6516e0da2539c65fb3e1011fbc4ab65776e8985fca299db1214aacd57
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/bad check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/bad-index check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:43189/repo check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:43189/repo/dists/check/InRelease /tmp/InRelease
+16 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+16 MiB $ apt-get install -y hello-xz hello-zstd
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get remove -y hello-xz hello-zstd
+16 MiB $ test -e /usr/bin/hello-xz
+16 MiB $ test -e /usr/bin/hello-zstd
+PASS ARM64 16 MiB: boot 0.04s/0.11s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck

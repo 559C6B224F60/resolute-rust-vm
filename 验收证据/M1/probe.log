@@ -1,0 +1,6 @@
+crates.io HTTP 403 (0.154581s) rc=0 
+crates.io sparse HTTP 200 (0.183669s) rc=0 
+Ubuntu archive amd64 HTTP 200 (4.075145s) rc=0 
+Ubuntu ports arm64 HTTP 200 (0.791335s) rc=0 
+Ubuntu base arm64 HTTP 200 (1.173585s) rc=0 
+交接 ZIP HEAD HTTP 200 (0.490515s) rc=0 

@@ -1,0 +1,31 @@
+Formatting '/tmp/resolute-launcher-q3lj15ng/test, data.ext2', fmt=raw size=67108864
+TCP forwarding listener accepted a connection on 58045
+$ mkdir -p /mnt/data && mount -t ext2 /dev/vdb /mnt/data
+mkdir -p /mnt/data && mount -t ext2 /dev/vdb /mnt/data
+
+$ echo root-base > /root/launcher-keep && echo data-base > /mnt/data/launcher-keep && sync && umount /mnt/data
+echo root-base > /root/launcher-keep && echo data-base > /mnt/data/launcher-keep && sync && umount /mnt/data
+
+$ mkdir -p /mnt/data && mount -t ext2 /dev/vdb /mnt/data
+mkdir -p /mnt/data && mount -t ext2 /dev/vdb /mnt/data
+
+$ cat /root/launcher-keep && cat /mnt/data/launcher-keep
+cat /root/launcher-keep && cat /mnt/data/launcher-keep
+root-base
+data-base
+
+$ echo root-snapshot > /root/launcher-keep && echo data-snapshot > /mnt/data/launcher-keep && sync && umount /mnt/data
+echo root-snapshot > /root/launcher-keep && echo data-snapshot > /mnt/data/launcher-keep && sync && umount /mnt/data
+
+$ mkdir -p /mnt/data && mount -t ext2 /dev/vdb /mnt/data
+mkdir -p /mnt/data && mount -t ext2 /dev/vdb /mnt/data
+
+$ cat /root/launcher-keep
+cat /root/launcher-keep
+root-base
+
+$ cat /mnt/data/launcher-keep && umount /mnt/data
+cat /mnt/data/launcher-keep && umount /mnt/data
+data-base
+
+PASS x86 launcher: TCP forwarding listener, appended ext2, snapshot isolation and clean restart

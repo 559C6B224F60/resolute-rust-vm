@@ -1,0 +1,2 @@
+The firmware mounts a small read-only root archive. Use pwd, cd, ls and cat.
+Use save TEXT to write a note to the separate VirtIO disk. Use load to read it after a restart.

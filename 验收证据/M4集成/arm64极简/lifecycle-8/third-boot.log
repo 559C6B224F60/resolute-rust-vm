@@ -1,0 +1,137 @@
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 8 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] VirtIO-net IPv4 ready (10.0.2.15/24)
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# cat /root/lifecycle-journal
+preinst:install::
+postinst:configure::
+postinst:configure::
+prerm:upgrade:2:
+preinst:upgrade:1:2
+postinst:configure:1:
+prerm:remove::
+postrm:remove::
+postrm:purge::
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-divert --local --add --no-rename /usr/bin/hello
+Adding diversion of /usr/bin/hello to /usr/bin/hello.distrib
+resolute# echo __rc__$?
+__rc__0
+resolute# printf 'local copy\n' > /usr/bin/hello
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+resolute# echo __rc__$?
+__rc__0
+resolute# cat /usr/bin/hello
+local copy
+resolute# echo __rc__$?
+__rc__0
+resolute# /usr/bin/hello.distrib
+Hello, world!
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-query -L hello-resolute
+/.
+/usr
+/usr/bin
+/usr/bin/hello
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg -P hello-resolute
+Purging hello-resolute ...
+resolute# echo __rc__$?
+__rc__0
+resolute# test ! -e /usr/bin/hello.distrib && cat /usr/bin/hello
+local copy
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-divert --local --remove --no-rename /usr/bin/hello && rm /usr/bin/hello
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-divert --package hello-resolute --add --no-rename /usr/bin/hello
+Adding diversion of /usr/bin/hello to /usr/bin/hello.distrib
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb && hello
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+Hello, world!
+resolute# echo __rc__$?
+__rc__0
+resolute# test ! -e /usr/bin/hello.distrib && dpkg -P hello-resolute
+Purging hello-resolute ...
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-divert --package hello-resolute --remove --no-rename /usr/bin/hello
+resolute# echo __rc__$?
+__rc__0
+resolute# printf 'original\n' > /tmp/rename && printf 'saved\n' > /tmp/rename.distrib
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-divert --local --add --rename /tmp/rename
+dpkg-divert: rename would overwrite a file or could not be completed
+resolute# echo __rc__$?
+__rc__2
+resolute# cat /tmp/rename /tmp/rename.distrib
+original
+saved
+resolute# echo __rc__$?
+__rc__0
+resolute# rm /tmp/rename.distrib && dpkg-divert --local --add --rename /tmp/rename
+Adding diversion of /tmp/rename to /tmp/rename.distrib
+resolute# echo __rc__$?
+__rc__0
+resolute# test ! -e /tmp/rename && cat /tmp/rename.distrib
+original
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-divert --local --remove --rename /tmp/rename
+resolute# echo __rc__$?
+__rc__0
+resolute# test ! -e /tmp/rename.distrib && cat /tmp/rename
+original
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg-trigger --check-supported
+resolute# echo __rc__$?
+__rc__0
+resolute# /usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/resolute-trigger-listener.deb /tmp/listener.deb
+resolute# echo __rc__$?
+__rc__0
+resolute# /usr/lib/apt/apt-helper download-file http://10.0.2.2:33225/resolute-trigger-sender.deb /tmp/sender.deb
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg -i /tmp/listener.deb
+Unpacking resolute-trigger-listener (1) ...
+Setting up resolute-trigger-listener (1) ...
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg -i /tmp/sender.deb
+Unpacking resolute-trigger-sender (1) ...
+Setting up resolute-trigger-sender (1) ...
+dpkg: maintainer script failed: resolute-trigger-listener.postinst
+dpkg: package transaction failed
+resolute# echo __rc__$?
+__rc__2
+resolute# dpkg-query -s resolute-trigger-sender
+Status: install ok installed
+Package: resolute-trigger-sender
+Version: 1
+Architecture: all
+Maintainer: Resolute VM QA <qa@example.invalid>
+Description: Named trigger fixture
+resolute# echo __rc__$?
+__rc__0
+resolute# test ! -e /root/trigger-journal
+resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.

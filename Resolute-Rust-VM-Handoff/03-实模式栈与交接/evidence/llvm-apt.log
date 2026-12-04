@@ -1,0 +1,8 @@
+LLVM APT source https://apt.llvm.org/trixie/dists/llvm-toolchain-trixie-22/
+Verified signer fingerprint
+6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
+Verified Packages index
+Packages.gz: OK
+Artifact package digests
+66cc3d293cb9ed0684e6141ded06e4e34bf04e80e1e49e919b0dc87a08cfe8d7  libllvm22.deb
+1149b2c037cd3b8efeba286d2443a23d23fa8543161ce17af352c2e49135643d  llvm-22.deb

@@ -1,0 +1,17 @@
+0xffffffff813d5dd9: ostd::panic::print_stack_trace at ??:?
+0xffffffff8109675c: aster_core::thread::oops::panic_handler at ??:?
+0xffffffff810a2886: __ostd_panic_handler at ??:?
+0xffffffff8104b006: __rustc::rust_begin_unwind at ??:?
+0xffffffff8143a47b: core::panicking::panic_fmt at ??:?
+0xffffffff81432f52: core::result::unwrap_failed at ??:?
+0xffffffff812df4cd: aster_core::thread::task::create_new_user_task at ??:?
+0xffffffff812f3893: <aster_core::process::posix_thread::builder::PosixThreadBuilder>::build at ??:?
+0xffffffff812fafed: aster_core::process::clone::create_child_process at ??:?
+0xffffffff812fa636: aster_core::process::clone::clone_child at ??:?
+0xffffffff8114e161: aster_core::syscall::fork::sys_fork at ??:?
+0xffffffff81136096: aster_core::syscall::arch::syscall_dispatch at ??:?
+0xffffffff811fcd44: aster_core::syscall::handle_syscall at ??:?
+0xffffffff812d391a: unwinding::panic::catch_unwind::<(), aster_core::thread::task::create_new_user_task::{closure#1}> at ??:?
+0xffffffff8140541d: <alloc::boxed::Box<dyn core::ops::function::FnOnce<(), Output = ()> + core::marker::Send> as core::ops::function::FnOnce<()>>::call_once at ??:?
+0xffffffff813f539a: kernel_task_entry at ??:?
+0xffffffff81402d94: syscall_return at ??:?

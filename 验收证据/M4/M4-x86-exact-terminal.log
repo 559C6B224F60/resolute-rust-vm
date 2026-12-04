@@ -1,0 +1,21 @@
+$ printf 'b\na\nb\n' | resolute-sysbox sort -u
+$ printf '2\n10\n1\n' | resolute-sysbox sort -nr
+$ printf 'a\na\nb\n' | resolute-sysbox uniq -c
+$ printf 'a,b,c\n' | resolute-sysbox cut -d, -f2-
+$ printf 'alpha\n' | resolute-sysbox tr a-z A-Z
+$ printf 'one' | resolute-sysbox tee /tmp/io && printf 'two' | resolute-sysbox tee -a /tmp/io
+$ cat /tmp/io; echo
+$ resolute-sysbox dd if=/tmp/io of=/tmp/copied bs=3 count=1 && cat /tmp/copied; echo
+$ resolute-sysbox stat -c %s /tmp/copied
+$ resolute-sysbox df /
+$ resolute-sysbox du -s /tmp
+$ resolute-sysbox basename /tmp/file.txt .txt
+$ resolute-sysbox dirname /tmp/file.txt
+$ ln -s /tmp/copied /tmp/test-link
+$ resolute-sysbox readlink /tmp/test-link
+$ resolute-sysbox realpath /tmp/../tmp/test-link
+$ resolute-sysbox seq 1 2 5
+$ resolute-sysbox yes confirmed | head -n 1
+$ resolute-sysbox expr 8 + 2
+$ : > /tmp/empty && test -e /tmp/empty
+PASS x86-ubuntu: 16 Rust terminal applets, colon redirection, and clean shutdown

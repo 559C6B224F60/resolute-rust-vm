@@ -1,0 +1,6 @@
+Resolute Rust / ARM64
+arm64> disk
+private VirtIO block disk unavailable
+arm64> save x
+disk I/O failed
+arm64> 

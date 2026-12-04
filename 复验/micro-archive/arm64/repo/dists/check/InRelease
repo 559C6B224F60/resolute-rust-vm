@@ -1,0 +1,30 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Resolute Pure-Rust QA
+Label: Resolute Signed Test
+Suite: check
+Codename: check
+Date: Thu, 03 Dec 2026 20:12:46 GMT
+Architectures: arm64
+Components: main
+SHA256:
+ 74ffbbdff839ab7761f190db2eb90d7c334a0b8551a24ae09d35bf0fa48a1007 1435 main/binary-arm64/Packages
+ cc02cdc63084c5d889526c68397e4c62e5659522b306833dd704b07877546265 480 main/binary-arm64/Packages.gz
+SHA512:
+ 1ccb8f98d05b081b9edc965b387eb11d83f81acb621f51debfa41182a2b723b5ef882ac94f72728922f64ff772b5dd7a3eaacc18fc08bfcd3573c015015ce2a6 1435 main/binary-arm64/Packages
+ 6c0622f9eb462ad8fd0fb8f9fb33020ed72bc22b4b23e4825cc8fe2253f0f1ec0a9df3a9d22b948e30dbf3e3de065cc6d740a452e63268217d5e283cdca9c684 480 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+wsDzBAEBCgAdBQJrEc0gFiEEgF4CoVWUj2fujuxiMVTjyhKGQawACgkQMVTjyhKG
+QayFUwwAoBjDQHBC83qsu9RILnkHaP2dn/yFzTmBHp9hNxmpTDv4x4mBDPMMUKK2
+sgOxkpjENs9YRXCc/zVWqymYIMX2O/j68dM1v6VgnIm1waBf2exsj7obN7gcWkld
+4kDSu8u97z8djxLckJEgLqsx/iniPHpxc94EGZMvfde29vFz3FrqOz/YBWBr6G8R
+jIhP7RYFc8j3xIywjI/A9kWEkfSojD2cVHX93alwO5BuWqjeygyWjov3aoarYhSm
+AaBfnxJGoOLSNXLdAUPeRSMuBh3QjE9wyEF4461PuVSUo4JidrQWOhcgKdZxxDs7
+j8gzvN9co/tpoNoJZkFU+BmqO1XTI7vaMI2yllcJxd0MHEXOmRLwutDQlobZ++zN
+FS8t5od1BC9CdCrvKVy18UcNYldJoInpNwojaqSD7DfZulpDf7t+TKpXrKyc21Zn
+Vlkt0nl0PQANXlKzdZKkPGKfg74eLrNNMEK67jHIbnbpucqpLzhWa1wRwRl8NRfO
+tcQeC0Fx
+=4H9Z
+-----END PGP SIGNATURE-----

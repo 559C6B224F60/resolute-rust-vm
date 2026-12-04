@@ -1,0 +1,4 @@
+
+Relocation section '.rel.reset' at offset 0xb8 contains 1 entry:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000008  00000302 R_386_PC32             00000000   firmware_main

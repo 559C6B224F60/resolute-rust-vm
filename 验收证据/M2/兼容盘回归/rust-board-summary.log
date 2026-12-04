@@ -1,0 +1,7 @@
+bios.bin sha256: d98590469acebf5ce5adce7f539b9d6f2e6c7ccd14bba97d49a6364f77f00b18 (65536 bytes)
+resolute-kernel sha256: e641656b437660602ab80811ddc179fc7b5c7a84cbdae6451e7dc309faeee394 (5675296 bytes)
+resolute-rust.qcow2 sha256: 84bd258232fe805b0367f4963a096152f7d7aa7bcac452efe030c01e9d6ee4ac
+PASS rust-bios q35 48 MiB: boot1=0.80s boot2=0.90s, pure-dpkg + persist + e2fsck clean
+PASS rust-bios q35 32 MiB: boot1=1.16s boot2=0.87s, pure-dpkg + persist + e2fsck clean
+PASS rust-bios q35 24 MiB: boot1=0.59s boot2=0.66s, pure-dpkg + persist + e2fsck clean
+PROBE 20 MiB: floor reached (RuntimeError: first-serial.log (20 MiB): TIMEOUT: 'F')

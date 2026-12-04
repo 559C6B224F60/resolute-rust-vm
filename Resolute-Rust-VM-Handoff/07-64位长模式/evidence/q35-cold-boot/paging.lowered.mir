@@ -1,0 +1,215 @@
+--- |
+  ; ModuleID = '/workspace/scratch/922038185ff1/work/m05/paging.ll'
+  source_filename = "resolute_rom_paging.198473e59294d173-cgu.0"
+  target datalayout = "e-m:e-p:32:32-p270:32:32-p271:32:32-p272:64:64-i128:128-f64:32:64-f80:32-n8:16:32-S128"
+  target triple = "i386-unknown-none"
+  
+  ; Function Attrs: noredzone noreturn nounwind optsize
+  define dso_local void @prepare_tables() unnamed_addr #0 section ".paging" {
+  start:
+    store volatile i8 80, ptr inttoptr (i32 1284 to ptr), align 4
+    store volatile i64 0, ptr inttoptr (i32 1664 to ptr), align 128
+    store volatile i64 58434644969848831, ptr inttoptr (i32 1672 to ptr), align 8
+    store volatile i64 58425848876826623, ptr inttoptr (i32 1680 to ptr), align 16
+    store volatile i64 9176524045418496, ptr inttoptr (i32 1688 to ptr), align 8
+    store volatile i16 31, ptr inttoptr (i32 1696 to ptr), align 32
+    store volatile i16 1664, ptr inttoptr (i32 1698 to ptr), align 2
+    store volatile i16 0, ptr inttoptr (i32 1700 to ptr), align 4
+    br label %bb5.i
+  
+  bb5.i:                                            ; preds = %bb5.i, %start
+    %lsr.iv3 = phi i32 [ %lsr.iv.next4, %bb5.i ], [ 81920, %start ]
+    %0 = add i32 %lsr.iv3, -16384
+    %_0.i15.i = inttoptr i32 %0 to ptr
+    store volatile i64 0, ptr %_0.i15.i, align 8
+    %1 = add i32 %lsr.iv3, -12288
+    %_0.i16.i = inttoptr i32 %1 to ptr
+    store volatile i64 0, ptr %_0.i16.i, align 8
+    %2 = add i32 %lsr.iv3, -8192
+    %_0.i17.i = inttoptr i32 %2 to ptr
+    store volatile i64 0, ptr %_0.i17.i, align 8
+    %3 = add i32 %lsr.iv3, -4096
+    %_0.i18.i = inttoptr i32 %3 to ptr
+    store volatile i64 0, ptr %_0.i18.i, align 8
+    %_0.i19.i = inttoptr i32 %lsr.iv3 to ptr
+    store volatile i64 0, ptr %_0.i19.i, align 8
+    %lsr.iv.next4 = add nuw nsw i32 %lsr.iv3, 8
+    %exitcond.not = icmp eq i32 %lsr.iv.next4, 86016
+    br i1 %exitcond.not, label %bb6.i, label %bb5.i
+  
+  bb6.i:                                            ; preds = %bb5.i
+    store volatile i64 69635, ptr inttoptr (i32 65536 to ptr), align 65536
+    store volatile i64 73731, ptr inttoptr (i32 69632 to ptr), align 4096
+    store volatile i64 77827, ptr inttoptr (i32 69656 to ptr), align 8
+    store volatile i64 131, ptr inttoptr (i32 73728 to ptr), align 8192
+    store volatile i64 81923, ptr inttoptr (i32 81912 to ptr), align 8
+    br label %bb24.i
+  
+  bb24.i:                                           ; preds = %bb24.i, %bb6.i
+    %lsr.iv1 = phi i32 [ %lsr.iv.next2, %bb24.i ], [ -65535, %bb6.i ]
+    %lsr.iv = phi i32 [ %lsr.iv.next, %bb24.i ], [ 85888, %bb6.i ]
+    %_43.i = zext i32 %lsr.iv1 to i64
+    %_0.i.i = inttoptr i32 %lsr.iv to ptr
+    store volatile i64 %_43.i, ptr %_0.i.i, align 8
+    %lsr.iv.next = add nuw nsw i32 %lsr.iv, 8
+    %lsr.iv.next2 = add nsw i32 %lsr.iv1, 4096
+    %exitcond24.not = icmp eq i32 %lsr.iv.next, 86016
+    br i1 %exitcond24.not, label %_RNvCs2bPmHxsFHMd_19resolute_rom_paging12build_tables.exit, label %bb24.i
+  
+  _RNvCs2bPmHxsFHMd_19resolute_rom_paging12build_tables.exit: ; preds = %bb24.i
+    tail call void @resolute_paging_ready(i32 noundef -49408) #1
+    unreachable
+  }
+  
+  ; Function Attrs: noredzone noreturn nounwind optsize
+  declare dso_local void @resolute_paging_ready(i32 noundef) unnamed_addr #0
+  
+  attributes #0 = { noredzone noreturn nounwind optsize "target-cpu"="i386" "target-features"="-aes,-avx,-avx10.1,-avx10.2,-avx2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-f16c,-fma,-fma4,-gfni,-kl,-pclmul,-sha,-sha512,-sm3,-sm4,-sse,-sse2,-sse3,-sse4.1,-sse4.2,-sse4a,-ssse3,-vaes,-vpclmulqdq,-widekl,-xop,-aes,-avx,-avx10.1,-avx10.2,-avx2,-avx512bf16,-avx512bitalg,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-f16c,-fma,-fma4,-gfni,-kl,-pclmul,-sha,-sha512,-sm3,-sm4,-sse2,-sse3,-sse4.1,-sse4.2,-sse4a,-ssse3,-vaes,-vpclmulqdq,-widekl,-xop,+soft-float" }
+  attributes #1 = { noreturn nounwind }
+  
+  !llvm.ident = !{!0}
+  
+  !0 = !{!"rustc version 1.99.0-nightly (87e5904f5 2026-07-20)"}
+...
+---
+name:            prepare_tables
+alignment:       1
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+noPhis:          false
+isSSA:           true
+noVRegs:         false
+hasFakeUses:     false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHContTarget: false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: false
+registers:
+  - { id: 0, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 1, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 2, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 3, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 4, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 5, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 6, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 7, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 8, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 9, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 10, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 11, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 12, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 13, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 14, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 15, class: gr32, preferred-register: '', flags: [  ] }
+liveins:         []
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       0
+  offsetAdjustment: 0
+  maxAlignment:    4
+  adjustsStack:    false
+  hasCalls:        false
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 4294967295
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: false
+  localFrameSize:  0
+fixedStack:      []
+stack:           []
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  amxProgModel:    None
+body:             |
+  bb.0.start:
+    successors: %bb.1(0x80000000)
+  
+    MOV8mi $noreg, 1, $noreg, 1284, $noreg, 80 :: (volatile store (s8) into `ptr inttoptr (i32 1284 to ptr)`, align 4)
+    %7:gr32 = MOV32r0 implicit-def dead $eflags
+    MOV32mr $noreg, 1, $noreg, 1668, $noreg, %7 :: (volatile store (s32) into `ptr inttoptr (i32 1664 to ptr)` + 4, basealign 128)
+    MOV32mr $noreg, 1, $noreg, 1664, $noreg, %7 :: (volatile store (s32) into `ptr inttoptr (i32 1664 to ptr)`, align 128)
+    %8:gr32 = MOV32ri 65535
+    MOV32mr $noreg, 1, $noreg, 1672, $noreg, %8 :: (volatile store (s32) into `ptr inttoptr (i32 1672 to ptr)`, align 8)
+    MOV32mi $noreg, 1, $noreg, 1676, $noreg, 13605376 :: (volatile store (s32) into `ptr inttoptr (i32 1672 to ptr)` + 4, basealign 8)
+    MOV32mr $noreg, 1, $noreg, 1680, $noreg, %8 :: (volatile store (s32) into `ptr inttoptr (i32 1680 to ptr)`, align 16)
+    MOV32mi $noreg, 1, $noreg, 1684, $noreg, 13603328 :: (volatile store (s32) into `ptr inttoptr (i32 1680 to ptr)` + 4, basealign 16)
+    MOV32mr $noreg, 1, $noreg, 1688, $noreg, %7 :: (volatile store (s32) into `ptr inttoptr (i32 1688 to ptr)`, align 8)
+    MOV32mi $noreg, 1, $noreg, 1692, $noreg, 2136576 :: (volatile store (s32) into `ptr inttoptr (i32 1688 to ptr)` + 4, basealign 8)
+    MOV16mi $noreg, 1, $noreg, 1696, $noreg, 31 :: (volatile store (s16) into `ptr inttoptr (i32 1696 to ptr)`, align 32)
+    MOV16mi $noreg, 1, $noreg, 1698, $noreg, 1664 :: (volatile store (s16) into `ptr inttoptr (i32 1698 to ptr)`)
+    MOV16mi $noreg, 1, $noreg, 1700, $noreg, 0 :: (volatile store (s16) into `ptr inttoptr (i32 1700 to ptr)`, align 4)
+    %6:gr32 = MOV32ri 81920
+  
+  bb.1.bb5.i:
+    successors: %bb.2(0x00000800), %bb.1(0x7ffff800)
+  
+    %0:gr32 = PHI %6, %bb.0, %1, %bb.1
+    %9:gr32 = MOV32r0 implicit-def dead $eflags
+    MOV32mr %0, 1, $noreg, -16380, $noreg, %9 :: (volatile store (s32) into %ir._0.i15.i + 4, basealign 8)
+    MOV32mr %0, 1, $noreg, -16384, $noreg, %9 :: (volatile store (s32) into %ir._0.i15.i, align 8)
+    MOV32mr %0, 1, $noreg, -12284, $noreg, %9 :: (volatile store (s32) into %ir._0.i16.i + 4, basealign 8)
+    MOV32mr %0, 1, $noreg, -12288, $noreg, %9 :: (volatile store (s32) into %ir._0.i16.i, align 8)
+    MOV32mr %0, 1, $noreg, -8188, $noreg, %9 :: (volatile store (s32) into %ir._0.i17.i + 4, basealign 8)
+    MOV32mr %0, 1, $noreg, -8192, $noreg, %9 :: (volatile store (s32) into %ir._0.i17.i, align 8)
+    MOV32mr %0, 1, $noreg, -4092, $noreg, %9 :: (volatile store (s32) into %ir._0.i18.i + 4, basealign 8)
+    MOV32mr %0, 1, $noreg, -4096, $noreg, %9 :: (volatile store (s32) into %ir._0.i18.i, align 8)
+    MOV32mr %0, 1, $noreg, 4, $noreg, %9 :: (volatile store (s32) into %ir._0.i19.i + 4, basealign 8)
+    MOV32mr %0, 1, $noreg, 0, $noreg, %9 :: (volatile store (s32) into %ir._0.i19.i, align 8)
+    %1:gr32 = nuw nsw ADD32ri %0, 8, implicit-def dead $eflags
+    %10:gr32 = SUB32ri %1, 86016, implicit-def $eflags
+    JCC_1 %bb.1, 5, implicit $eflags
+    JMP_1 %bb.2
+  
+  bb.2.bb6.i:
+    successors: %bb.3(0x80000000)
+  
+    %13:gr32 = MOV32r0 implicit-def dead $eflags
+    MOV32mr $noreg, 1, $noreg, 65540, $noreg, %13 :: (volatile store (s32) into `ptr inttoptr (i32 65536 to ptr)` + 4, basealign 65536)
+    MOV32mi $noreg, 1, $noreg, 65536, $noreg, 69635 :: (volatile store (s32) into `ptr inttoptr (i32 65536 to ptr)`, align 65536)
+    MOV32mr $noreg, 1, $noreg, 69636, $noreg, %13 :: (volatile store (s32) into `ptr inttoptr (i32 69632 to ptr)` + 4, basealign 4096)
+    MOV32mi $noreg, 1, $noreg, 69632, $noreg, 73731 :: (volatile store (s32) into `ptr inttoptr (i32 69632 to ptr)`, align 4096)
+    MOV32mr $noreg, 1, $noreg, 69660, $noreg, %13 :: (volatile store (s32) into `ptr inttoptr (i32 69656 to ptr)` + 4, basealign 8)
+    MOV32mi $noreg, 1, $noreg, 69656, $noreg, 77827 :: (volatile store (s32) into `ptr inttoptr (i32 69656 to ptr)`, align 8)
+    MOV32mr $noreg, 1, $noreg, 73732, $noreg, %13 :: (volatile store (s32) into `ptr inttoptr (i32 73728 to ptr)` + 4, basealign 8192)
+    MOV32mi $noreg, 1, $noreg, 73728, $noreg, 131 :: (volatile store (s32) into `ptr inttoptr (i32 73728 to ptr)`, align 8192)
+    MOV32mr $noreg, 1, $noreg, 81916, $noreg, %13 :: (volatile store (s32) into `ptr inttoptr (i32 81912 to ptr)` + 4, basealign 8)
+    MOV32mi $noreg, 1, $noreg, 81912, $noreg, 81923 :: (volatile store (s32) into `ptr inttoptr (i32 81912 to ptr)`, align 8)
+    %12:gr32 = MOV32ri 85888
+    %11:gr32 = MOV32ri -65535
+  
+  bb.3.bb24.i:
+    successors: %bb.4(0x00000800), %bb.3(0x7ffff800)
+  
+    %2:gr32 = PHI %11, %bb.2, %5, %bb.3
+    %3:gr32 = PHI %12, %bb.2, %4, %bb.3
+    MOV32mr %3, 1, $noreg, 0, $noreg, %2 :: (volatile store (s32) into %ir._0.i.i, align 8)
+    MOV32mi %3, 1, $noreg, 4, $noreg, 0 :: (volatile store (s32) into %ir._0.i.i + 4, basealign 8)
+    %4:gr32 = nuw nsw ADD32ri %3, 8, implicit-def dead $eflags
+    %5:gr32 = nsw ADD32ri %2, 4096, implicit-def dead $eflags
+    %14:gr32 = SUB32ri %4, 86016, implicit-def $eflags
+    JCC_1 %bb.3, 5, implicit $eflags
+    JMP_1 %bb.4
+  
+  bb.4._RNvCs2bPmHxsFHMd_19resolute_rom_paging12build_tables.exit:
+    FARJMP32i -49408, 8
+...

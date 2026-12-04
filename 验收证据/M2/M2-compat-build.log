@@ -1,0 +1,847 @@
+   Compiling resolute-os-rt v0.9.0 (/work/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-nostd-core v1.0.0 (/work/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling resolute-apt v1.0.0 (/work/14-Rust核心系统重写/resolute-apt)
+    Finished `release` profile [optimized] target(s) in 3.85s
+   Compiling resolute-gpgv v1.0.0 (/work/14-Rust核心系统重写/resolute-gpgv)
+    Finished `release` profile [optimized] target(s) in 0.32s
+   Compiling resolute-sysbox v1.0.0 (/work/14-Rust核心系统重写/resolute-sysbox)
+    Finished `release` profile [optimized] target(s) in 1.17s
+   Compiling zeroize v1.9.2
+   Compiling subtle v2.6.1
+   Compiling typenum v1.20.1
+   Compiling rand_core v0.10.1
+   Compiling cmov v0.5.4
+   Compiling const-oid v0.10.3
+   Compiling cpubits v0.1.1
+   Compiling autocfg v1.5.1
+   Compiling ctutils v0.4.8
+   Compiling base64ct v1.8.3
+   Compiling cpufeatures v0.3.1
+   Compiling cfg-if v1.0.5
+   Compiling ff v0.14.0
+   Compiling pem-rfc7468 v1.0.0
+   Compiling proc-macro2 v1.0.107
+   Compiling num-traits v0.2.19
+   Compiling der v0.8.3
+   Compiling quote v1.0.47
+   Compiling hybrid-array v0.4.15
+   Compiling unicode-ident v1.0.27
+   Compiling group v0.14.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling crypto-bigint v0.7.11
+   Compiling inout v0.2.6
+   Compiling semver v1.0.28
+   Compiling base16ct v1.0.0
+   Compiling rustc_version v0.4.1
+   Compiling digest v0.11.3
+   Compiling spki v0.8.1
+   Compiling hmac v0.13.0
+   Compiling pkcs8 v0.11.0
+   Compiling signature v3.0.0
+   Compiling hkdf v0.13.0
+   Compiling sec1 v0.8.1
+   Compiling universal-hash v0.6.1
+   Compiling cipher v0.5.2
+   Compiling sha2 v0.11.3
+   Compiling syn v2.0.119
+   Compiling curve25519-dalek v5.1.0
+   Compiling rustls-pki-types v1.16.0
+   Compiling libc v0.2.191
+   Compiling polyval v0.7.3
+   Compiling aead v0.6.1
+   Compiling getrandom v0.4.3
+   Compiling untrusted v0.9.0
+   Compiling rustls v0.23.41
+   Compiling paste v1.0.15
+   Compiling rustls-webpki v0.103.17
+   Compiling primefield v0.14.0
+   Compiling elliptic-curve v0.14.3
+   Compiling wnaf v0.14.1
+   Compiling rfc6979 v0.6.0
+   Compiling crypto-primes v0.7.2
+   Compiling primeorder v0.14.0
+   Compiling ecdsa v0.17.0
+   Compiling ghash v0.6.0
+   Compiling chacha20 v0.10.2
+   Compiling ctr v0.10.1
+   Compiling aes v0.9.4
+   Compiling poly1305 v0.9.1
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling ed25519 v3.0.0
+   Compiling pkcs1 v0.8.0
+   Compiling once_cell v1.21.4
+   Compiling rsa v0.10.0
+   Compiling aes-gcm v0.11.1
+   Compiling chacha20poly1305 v0.11.0
+   Compiling p256 v0.14.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling x25519-dalek v3.0.0
+   Compiling p384 v0.14.0
+   Compiling webpki-roots v1.0.12
+   Compiling rustls-rustcrypto v0.1.0-pre.0
+   Compiling resolute-https v0.1.0 (/work/14-Rust核心系统重写/resolute-https)
+    Finished `release` profile [optimized] target(s) in 21.44s
+   Compiling hybrid-array v0.4.15
+   Compiling crc32fast v1.5.6
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling twox-hash v2.1.5
+   Compiling miniz_oxide v0.9.1
+   Compiling ruzstd v0.9.1
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling flate2 v1.1.11
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling lzma-rust2 v0.26.0
+   Compiling resolute-tar v1.0.0 (/work/14-Rust核心系统重写/resolute-tar)
+    Finished `release` profile [optimized] target(s) in 8.01s
+   Compiling libc v0.2.191
+   Compiling lzma-rust2 v0.26.0
+   Compiling resolute-dpkg v0.9.0 (/work/12-Rust包管理与用户态/resolute-dpkg)
+    Finished `release` profile [optimized] target(s) in 8.31s
+   Compiling resolute-dpkg-query v0.9.0 (/work/12-Rust包管理与用户态/resolute-dpkg-query)
+    Finished `release` profile [optimized] target(s) in 3.79s
+   Compiling resolute-vm-init v0.9.0 (/work/12-Rust包管理与用户态/vm-init)
+    Finished `release` profile [optimized] target(s) in 0.24s
+   Compiling resolute-rescue v0.9.0 (/work/12-Rust包管理与用户态/resolute-rescue)
+    Finished `release` profile [optimized] target(s) in 0.47s
+   Compiling resolute-corebox v0.9.0 (/work/12-Rust包管理与用户态/resolute-corebox)
+    Finished `release` profile [optimized] target(s) in 0.25s
+=== 1. Unpack v0.7 source tree and stage all x86 kernel patches ===
+patching file rebuild.sh
+patching file tools/build-packages.py
+patching file tools/direct-kernel.py
+patching file kernel/vdso/vdso.rs
+Hunk #1 succeeded at 6 (offset 1 line).
+patching file kernel/vdso/layout.ld
+=== 3. Integrate v1.0 Rust userspace, crypto, sysbox, tar, apt & prune redundant C bloat ===
+=== 4. Rebuild compatibility image ===
+/tmp/tmp.QLFXxip5xJ/build/ubuntu-base-26.04-base-amd64.tar.gz: OK
+/tmp/tmp.QLFXxip5xJ/build/hello_2.10-5build1_amd64.deb: OK
+kernel/asterinas-0.19.0.tar.gz: OK
+patching file src/wire/mod.rs
+patching file src/wire/ipv6.rs
+patching file kernel/core/src/net/socket/util/port_privilege.rs
+patching file kernel/core/src/fs/fs_impls/ext2/inode/block_manager/block_ptr_tree.rs
+patching file ostd/src/task/mod.rs
+patching file kernel/core/src/thread/task.rs
+patching file kernel/core/src/process/posix_thread/builder.rs
+patching file kernel/core/src/process/clone.rs
+patching file kernel/core/src/process/process/init_proc.rs
+patching file ostd/src/arch/x86/boot/multiboot/mod.rs
+patching file kernel/core/src/process/execve.rs
+patching file kernel/libs/ring-buffer/src/lib.rs
+patching file kernel/core/src/fs/pipe/common.rs
+patching file kernel/libs/comp-sys/component-macro/src/priority.rs
+patching file kernel/libs/comp-sys/component/src/lib.rs
+patching file kernel/core/src/fs/fs_impls/configfs/mod.rs
+patching file ostd/src/task/kernel_stack.rs
+Hunk #1 succeeded at 35 (offset 2 lines).
+Hunk #2 succeeded at 47 (offset 2 lines).
+Hunk #3 succeeded at 62 (offset 3 lines).
+patching file kernel/core/src/process/program_loader/mod.rs
+patching file kernel/core/src/syscall/execve.rs
+patching file kernel/core/src/process/program_loader/elf/load_elf.rs
+patching file kernel/core/src/process/process_vm/mod.rs
+patching file kernel/core/src/process/process_vm/init_stack/mod.rs
+patching file kernel/core/src/process/execve.rs
+patching file kernel/core/src/fs/vfs/fs_apis/inode.rs
+patching file kernel/core/src/fs/fs_impls/ext2/impl_for_vfs/inode.rs
+patching file kernel/core/src/fs/fs_impls/ext2/inode/mod.rs
+patching file kernel/core/src/vm/page_cache/mod.rs
+patching file kernel/core/src/syscall/fadvise64.rs
+patching file osdk/deps/frame-allocator/src/cache.rs
+Hunk #1 succeeded at 53 (offset 2 lines).
+patching file kernel/core/src/net/socket/ip/common.rs
+patching file ostd/src/arch/x86/boot/multiboot/mod.rs
+patching file ostd/src/arch/x86/boot/multiboot2/mod.rs
+patching file ostd/src/arch/x86/boot/pvh/mod.rs
+patching file kernel/core/comps/block/src/bio.rs
+     Locking 2 packages to latest compatible versions
+      Adding inherit-methods-macro v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/deps/inherit-methods-macro)
+      Adding smoltcp v0.11.0 (/tmp/tmp.QLFXxip5xJ/build/deps/smoltcp)
+   Compiling compiler_builtins v0.1.160 (/opt/rustup/toolchains/nightly-2026-07-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/opt/rustup/toolchains/nightly-2026-07-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling syn v1.0.109
+   Compiling zerocopy v0.8.54
+   Compiling autocfg v1.5.1
+   Compiling libc v0.2.186
+   Compiling getrandom v0.3.4
+   Compiling syn v2.0.118
+   Compiling cfg-if v1.0.4
+   Compiling zerocopy-derive v0.8.54
+   Compiling const_fn v0.4.12
+   Compiling ident_case v1.0.1
+   Compiling rustversion v1.0.23
+   Compiling thiserror v2.0.18
+   Compiling fnv v1.0.7
+   Compiling radium v0.7.0
+   Compiling strsim v0.10.0
+   Compiling darling_core v0.13.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling ptr_meta_derive v0.3.1
+   Compiling thiserror-impl v2.0.18
+   Compiling rand_core v0.9.5
+   Compiling rand_chacha v0.9.0
+   Compiling darling_macro v0.13.4
+   Compiling int-to-c-enum-derive v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/int-to-c-enum/derive)
+   Compiling num-traits v0.2.19
+   Compiling x86 v0.52.0
+   Compiling darling v0.13.4
+   Compiling rand v0.9.5
+   Compiling padding-struct v0.2.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/padding-struct)
+   Compiling ostd-pod-macros v0.4.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/ostd-pod/macros)
+   Compiling serde_core v1.0.228
+   Compiling inherit-methods-macro v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/deps/inherit-methods-macro)
+   Compiling serde v1.0.228
+   Compiling ostd-macros v0.19.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/ostd-macros)
+   Compiling either v1.16.0
+   Compiling itertools v0.10.5
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.17.1
+   Compiling indexmap v2.14.0
+   Compiling winnow v0.5.40
+   Compiling json v0.12.4
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling typeflags v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/typeflags)
+   Compiling aster-rights-proc v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/aster-rights-proc)
+   Compiling memoffset v0.9.1
+   Compiling toml_edit v0.19.15
+   Compiling paste v1.0.15
+   Compiling heapless v0.8.0
+   Compiling smoltcp v0.11.0 (/tmp/tmp.QLFXxip5xJ/build/deps/smoltcp)
+   Compiling ext-trait-proc_macros v1.0.1
+   Compiling version_check v0.9.5
+   Compiling macro_rules_attribute-proc_macro v0.1.3
+   Compiling ahash v0.8.12
+   Compiling nougat-proc_macros v0.2.4
+   Compiling owo-colors v4.3.0
+   Compiling lending-iterator-proc_macros v0.1.7
+   Compiling unicode-xid v0.2.6
+   Compiling const_format_proc_macros v0.2.34
+   Compiling short-vis-path v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/short-vis-path)
+   Compiling toml v0.7.8
+   Compiling atomic-integer-wrapper v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/atomic-integer-wrapper)
+   Compiling getset v0.1.7
+   Compiling component-macro v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/comp-sys/component-macro)
+   Compiling alloc v0.0.0 (/opt/rustup/toolchains/nightly-2026-07-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling bitflags v2.13.0
+   Compiling log v0.4.33
+   Compiling scopeguard v1.2.0
+   Compiling bitflags v1.3.2
+   Compiling lock_api v0.4.14
+   Compiling uguid v2.2.1
+   Compiling bit_field v0.10.3
+   Compiling spin v0.9.9
+   Compiling tap v1.0.1
+   Compiling lazy_static v1.5.0
+   Compiling wyz v0.5.1
+   Compiling raw-cpuid v10.7.0
+   Compiling funty v2.0.0
+   Compiling volatile v0.4.6
+   Compiling ptr_meta v0.3.1
+   Compiling multiboot2-common v0.3.0
+   Compiling bitvec v1.1.1
+   Compiling x86_64 v0.15.5
+   Compiling iced-x86 v1.21.0
+   Compiling uefi-raw v0.14.0
+   Compiling uefi-raw v0.12.0
+   Compiling smallvec v1.15.2
+   Compiling gimli v0.34.0
+   Compiling int-to-c-enum v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/int-to-c-enum)
+   Compiling unwinding v0.2.10
+   Compiling id-alloc v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/id-alloc)
+   Compiling ostd-pod v0.4.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/ostd-pod)
+   Compiling tdx-guest v0.5.0
+   Compiling multiboot2 v0.24.1
+   Compiling acpi v5.2.0
+   Compiling align_ext v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/align_ext)
+   Compiling volatile v0.6.1
+   Compiling gimli v0.28.1
+   Compiling linux-boot-params v0.19.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/linux-bzimage/boot-params)
+   Compiling ostd-test v0.19.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd/libs/ostd-test)
+   Compiling inventory v0.3.24
+   Compiling typeflags-util v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/typeflags-util)
+   Compiling component v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/comp-sys/component)
+   Compiling aster-rights v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/aster-rights)
+   Compiling intrusive-collections v0.9.7
+   Compiling byteorder v1.5.0
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling managed v0.8.0
+   Compiling io-util v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/io-util)
+   Compiling ext-trait v1.0.1
+   Compiling macro_rules_attribute v0.1.3
+   Compiling allocator-api2 v0.2.21
+   Compiling jhash v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/jhash)
+   Compiling takeable v0.2.2
+   Compiling ostd v0.19.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/ostd)
+   Compiling nougat v0.2.4
+   Compiling extension-traits v1.0.1
+   Compiling once_cell v1.21.4
+warning: unused import: `super::fragmentation::PacketAssemblerSet`
+  --> /tmp/tmp.QLFXxip5xJ/build/deps/smoltcp/src/iface/interface/mod.rs:35:5
+   |
+35 | use super::fragmentation::PacketAssemblerSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT`
+  --> /tmp/tmp.QLFXxip5xJ/build/deps/smoltcp/src/iface/interface/mod.rs:41:43
+   |
+41 | use crate::config::{IFACE_MAX_ADDR_COUNT, IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT};
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unnecessary qualification
+  --> ostd/src/arch/x86/boot/multiboot2/mod.rs:31:22
+   |
+31 | const MB2_LEN: u32 = core::mem::size_of::<Multiboot2Header>() as u32;
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: requested on the command line with `-W unused-qualifications`
+help: remove the unnecessary path segments
+   |
+31 - const MB2_LEN: u32 = core::mem::size_of::<Multiboot2Header>() as u32;
+31 + const MB2_LEN: u32 = size_of::<Multiboot2Header>() as u32;
+   |
+
+   Compiling never-say-never v6.6.666
+   Compiling konst_macro_rules v0.2.19
+   Compiling polonius-the-crab v0.2.1
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.16.1
+warning: unused variable: `frag`
+  --> /tmp/tmp.QLFXxip5xJ/build/deps/smoltcp/src/iface/interface/ipv4.rs:91:9
+   |
+91 |         frag: &'a mut FragmentsBuffer,
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_frag`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `repr`
+    --> /tmp/tmp.QLFXxip5xJ/build/deps/smoltcp/src/iface/interface/mod.rs:1202:26
+     |
+1202 |             IpRepr::Ipv4(repr) => {
+     |                          ^^^^ help: if this is intentional, prefix it with an underscore: `_repr`
+
+warning: methods `link_local_ipv6_address` and `mldv2_report_packet` are never used
+   --> /tmp/tmp.QLFXxip5xJ/build/deps/smoltcp/src/iface/interface/ipv6.rs:171:8
+    |
+ 21 | impl InterfaceInner {
+    | ------------------- methods in this implementation
+...
+171 |     fn link_local_ipv6_address(&self) -> Option<Ipv6Address> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+526 |     pub(super) fn mldv2_report_packet<'any>(
+    |                   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /tmp/tmp.QLFXxip5xJ/build/deps/smoltcp/src/storage/assembler.rs:330:22
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter {
+    |                      ^^^^^                          ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter<'_> {
+    |                                                                  ++++
+
+   Compiling lending-iterator v0.1.7
+   Compiling konst v0.2.20
+   Compiling time-core v0.1.9
+   Compiling powerfmt v0.2.0
+   Compiling deranged v0.5.8
+   Compiling adler2 v2.0.1
+warning: `smoltcp` (lib) generated 6 warnings (run `cargo fix --lib -p smoltcp` to apply 5 suggestions)
+   Compiling num-conv v0.2.2
+   Compiling font8x8 v0.2.7
+   Compiling zero v0.1.3
+   Compiling xmas-elf v0.10.0
+   Compiling time v0.3.53
+   Compiling miniz_oxide v0.8.9
+   Compiling osdk-heap-allocator v0.19.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/osdk/deps/heap-allocator)
+   Compiling aster-console v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/console)
+   Compiling aster-util v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/aster-util)
+   Compiling aster-softirq v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/softirq)
+   Compiling device-id v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/device-id)
+   Compiling dma-pool v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/dma-pool)
+   Compiling aster-pci v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/pci)
+   Compiling aster-block v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/block)
+   Compiling aster-bigtcp v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/aster-bigtcp)
+   Compiling aster-systree v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/systree)
+   Compiling aster-network v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/network)
+   Compiling aster-cmdline v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/cmdline)
+   Compiling aster-fuse v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/aster-fuse)
+   Compiling aster-input v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/input)
+   Compiling aster-device v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/device)
+   Compiling aster-nvme v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/nvme)
+   Compiling aster-virtio v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/virtio)
+   Compiling aster-time v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/time)
+   Compiling aster-logger v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/logger)
+   Compiling ring-buffer v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/ring-buffer)
+   Compiling osdk-frame-allocator v0.19.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/osdk/deps/frame-allocator)
+   Compiling aster-framebuffer v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core/comps/framebuffer)
+   Compiling xarray v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/xarray)
+   Compiling hashbrown v0.14.5
+warning: `ostd` (lib) generated 1 warning (run `cargo fix --lib -p ostd` to apply 1 suggestion)
+   Compiling const_format v0.2.36
+   Compiling cpio-decoder v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/cpio-decoder)
+   Compiling lru v0.16.4
+   Compiling logo-ascii-art v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/logo-ascii-art)
+   Compiling keyable-arc v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/keyable-arc)
+   Compiling sparse-id-alloc v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/libs/sparse-id-alloc)
+   Compiling aster-uart v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/comps/uart)
+   Compiling aster-core v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/core)
+   Compiling aster-drm v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/comps/drm)
+   Compiling aster-i8042 v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/comps/i8042)
+   Compiling aster-simpledrm v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel/comps/simpledrm)
+   Compiling asterinas v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/kernel)
+   Compiling resolute-boot v0.1.0 (/tmp/tmp.QLFXxip5xJ/build/asterinas/resolute-boot)
+    Finished `release` profile [optimized] target(s) in 2m 18s
+patching file yash-cli-3.8.0/Cargo.toml
+patching file yash-cli-3.8.0/Cargo.lock
+patching file patched/yash-env-0.17.3/src/lib.rs
+patching file patched/yash-env-0.17.3/src/fork.rs
+patching file patched/yash-env-0.17.3/src/variable/main.rs
+patching file patched/yash-semantics-0.21.0/src/command/simple_command/function.rs
+patching file yash-cli-3.8.0/src/startup.rs
+warning: Cargo.toml: unused manifest key `lints.cargo` (may be supported in a future version)
+
+consider passing `-Zcargo-lints` to enable this feature.
+warning: `yash-cli` (manifest) generated 1 warning
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling ident_case v1.0.1
+   Compiling libc v0.2.191
+   Compiling fnv v1.0.7
+   Compiling thiserror v2.0.21
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling bitflags v2.13.2
+   Compiling linux-raw-sys v0.12.1
+   Compiling cfg-if v1.0.5
+   Compiling unicode-xid v0.2.6
+   Compiling heck v0.5.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling either v1.19.0
+   Compiling once_cell v1.21.4
+   Compiling unicode-width v0.2.3
+   Compiling pin-project-lite v0.2.17
+   Compiling futures-core v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling fastrand v2.5.0
+   Compiling slab v0.4.12
+   Compiling anstyle v1.0.14
+   Compiling unix_str v1.0.0
+   Compiling unix_path v1.0.1
+   Compiling tempfile v3.27.0
+   Compiling annotate-snippets v0.12.18
+   Compiling darling_core v0.21.3
+   Compiling thiserror-impl v2.0.21
+   Compiling strum_macros v0.28.0
+   Compiling derive_more-impl v2.1.1
+   Compiling futures-macro v0.3.34
+   Compiling darling_macro v0.21.3
+   Compiling darling v0.21.3
+   Compiling futures-util v0.3.34
+   Compiling enumset_derive v0.15.1
+   Compiling derive_more v2.1.1
+   Compiling itertools v0.15.0
+   Compiling enumset v1.1.15
+   Compiling strum v0.28.0
+   Compiling errno v0.3.15
+   Compiling memchr v2.8.3
+   Compiling yash-quote v1.1.1
+   Compiling dyn-clone v1.0.20
+   Compiling regex-syntax v0.8.12
+   Compiling aho-corasick v1.1.5
+   Compiling yash-arith v0.3.0
+   Compiling yash-env v0.17.3 (/tmp/tmp.QLFXxip5xJ/build/image/yash-src/patched/yash-env-0.17.3)
+warning: use of deprecated type alias `libc::time_t`: This type is changed to 64-bit in musl 1.2.0, we'll follow that change in the future release. See #1848 for more info.
+   --> /tmp/tmp.QLFXxip5xJ/build/image/yash-src/patched/yash-env-0.17.3/src/system/real.rs:166:65
+    |
+166 |     let seconds = duration.as_secs().try_into().unwrap_or(libc::time_t::MAX);
+    |                                                                 ^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+   Compiling regex-automata v0.4.19
+   Compiling regex v1.13.2
+   Compiling yash-syntax v0.25.0
+   Compiling yash-fnmatch v1.1.2
+   Compiling yash-builtin v0.26.2
+warning: `yash-env` (lib) generated 1 warning
+   Compiling yash-semantics v0.21.0 (/tmp/tmp.QLFXxip5xJ/build/image/yash-src/patched/yash-semantics-0.21.0)
+   Compiling yash-prompt v0.16.0
+   Compiling yash-cli v3.8.0 (/tmp/tmp.QLFXxip5xJ/build/image/yash-src/yash-cli-3.8.0)
+    Finished `release` profile [optimized] target(s) in 31.78s
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling crc32fast v1.5.6
+   Compiling const-oid v0.10.3
+   Compiling cpufeatures v0.3.1
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.9.1
+   Compiling twox-hash v2.1.5
+   Compiling ruzstd v0.9.1
+   Compiling flate2 v1.1.11
+   Compiling hybrid-array v0.4.15
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling lzma-rust2 v0.26.0
+   Compiling resolute-deb-stream v0.2.0 (/tmp/tmp.QLFXxip5xJ/build/image/deb-src)
+    Finished `release` profile [optimized] target(s) in 4.92s
+Adding 'local diversion of /usr/bin/sh to /usr/bin/sh.distrib'
+Adding 'local diversion of /usr/bin/dpkg-deb to /usr/lib/resolute/dpkg-deb.distrib'
+Adding 'local diversion of /usr/bin/dpkg-query to /usr/lib/resolute/dpkg-query.distrib'
+Adding 'local diversion of /usr/bin/gpgv to /usr/lib/resolute/gpgv.distrib'
+Adding 'local diversion of /usr/bin/dpkg-divert to /usr/lib/resolute/dpkg-divert.distrib'
+Removed libapt-pkg7.0 after checking installed package dependencies and ELF DT_NEEDED
+Removed liblz4-1 after checking installed package dependencies and ELF DT_NEEDED
+Removed libseccomp2 after checking installed package dependencies and ELF DT_NEEDED
+Removed libstdc++6 after checking installed package dependencies and ELF DT_NEEDED
+Installed Rust APT at the four default entry points
+dpkg-deb: building package 'libdebconfclient0' in '/tmp/tmp.QLFXxip5xJ/build/image/packages/libdebconfclient0_0.280ubuntu1+resolute1_amd64.deb'.
+   Compiling twox-hash v2.1.5
+   Compiling resolute-xxhash-abi v0.7.0 (/tmp/tmp37k_hl7d/build/xxhash.MLMCN8)
+    Finished `release` profile [optimized] target(s) in 1.35s
+dpkg-deb: building package 'libxxhash0' in '/tmp/tmp.QLFXxip5xJ/build/image/packages/libxxhash0_0.8.3-2build1+resolute1_amd64.deb'.
+dpkg-deb: building package 'resolute-dpkg-version' in '/tmp/tmp.QLFXxip5xJ/build/image/packages/resolute-dpkg-version_0.5_amd64.deb'.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7480 files and directories currently installed.)
+Preparing to unpack /tmp/resolute-0.deb ...
+Unpacking libdebconfclient0:amd64 (0.280ubuntu1+resolute1) over (0.280ubuntu1) ...
+Selecting previously unselected package resolute-dpkg-version.
+Preparing to unpack /tmp/resolute-1.deb ...
+Adding 'local diversion of /usr/bin/dpkg to /usr/lib/resolute/dpkg.distrib'
+Unpacking resolute-dpkg-version (0.5) ...
+Preparing to unpack /tmp/resolute-2.deb ...
+Unpacking libxxhash0:amd64 (0.8.3-2build1+resolute1) over (0.8.3-2build1) ...
+Setting up libdebconfclient0:amd64 (0.280ubuntu1+resolute1) ...
+Setting up resolute-dpkg-version (0.5) ...
+Setting up libxxhash0:amd64 (0.8.3-2build1+resolute1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2) ...
+New disk and direct-boot kernel in /tmp/tmp.QLFXxip5xJ/build/image
+=== 5. Verify vDSO symbols & Multiboot headers ===
+  [ 1] .multiboot_header PROGBITS         ffffffff81000000  00001000
+  [ 2] .multiboot2_[...] PROGBITS         ffffffff81000010  00001010
+=== 6. Assemble deliverable resolute-v10-x86_64 ===
+patching file checks/acceptance.py
+=== 7. Run full 14-scenario acceptance suite + UEFI + stack + pkg-parity + 48/32/24 MiB ===
+Signed local repository: Rust APT verified the signature and package hash, installed and removed Hello, and rejected the modified signature and index.
+PASS signed_apt (9.2s); qcow2 overlay clean
+PASS UEFI handoff at 64 MiB
+PASS UEFI handoff at 96 MiB
+PASS UEFI handoff at 256 MiB
+Rust UEFI: tested command line, persistence, package installation and 2 vCPUs.
+PASS rust_uefi (11.2s); qcow2 overlay clean
+64 MiB: packaged Rust DSO loaded by Ubuntu update-passwd; protocol and formatted callbacks passed; Rust version operations independent of native dpkg.
+PASS package_runtime (5.4s); qcow2 overlay clean
+Local package removal restored original dpkg byte-for-byte; reinstall restored Rust binary and diversion.
+PASS remove_reinstall (5.8s); qcow2 overlay clean
+Asterinas 0.19.0 / Resolute VM v0.9
+AT_EXECFN: /usr/local/bin/vm-status
+PRETTY_NAME="Ubuntu 26.04 LTS"
+MemTotal:	26660 kB
+MemAvailable:	17500 kB
+32 MiB: shell, pipeline and file persistence after clean shutdown.
+PASS minimal (5.2s); qcow2 overlay clean
+48 MiB: orphan reaped, signal triggered recovery, deliberate exit 127 shut down cleanly.
+PASS supervision (5.7s); qcow2 overlay clean
+low getcpu returned cpu=0 node=0
+VDSO-PASS baseline=false clocks=8 reads=1024 aliases=5
+fast getcpu returned cpu=1 node=0
+VDSO-PASS baseline=false clocks=8 reads=1024 aliases=5
+PASS kernel_abi (9.2s); qcow2 overlay clean
+48 MiB: missing primary shell, recovery console, then restored Rust login.
+PASS recovery (6.7s); qcow2 overlay clean
+96 MiB: synced data survived forced termination; pending dpkg package configured, audit empty.
+PASS interruption (6.2s); qcow2 overlay clean
+Scratch ext2 full: existing data retained, writes resumed, offline e2fsck clean.
+PASS storage (3.6s); qcow2 overlay clean
+64 MiB: APT installed official Hello through Rust, then Hello ran after reboot.
+PASS low_install (3.8s); qcow2 overlay clean
+Fast: two visible CPUs; concurrent workers matched the known digest.
+PASS fast (3.8s); qcow2 overlay clean
+UEFI: UID 65534 denied on mode 0600; APT rejected wrong hash, accepted the correct hash; truncated archive rejected.
+PASS boundaries (6.5s); qcow2 overlay clean
+resolute-deb-stream: data.tar (Xz)
+Stock dpkg reinstalled and configured. Dispatcher preserved; subsequent APT installation passed.
+PASS reinstall (8.9s); qcow2 overlay clean
+PASS EFI loader read back exactly; the loader rejected the corrupted ELF before kernel handoff.
+   Compiling compiler_builtins v0.1.160 (/opt/rustup/toolchains/nightly-2026-07-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/opt/rustup/toolchains/nightly-2026-07-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling unicode-ident v1.0.24
+   Compiling syn v1.0.109
+   Compiling zerocopy v0.8.54
+   Compiling libc v0.2.186
+   Compiling autocfg v1.5.1
+   Compiling getrandom v0.3.4
+   Compiling syn v2.0.118
+   Compiling cfg-if v1.0.4
+   Compiling thiserror v2.0.18
+   Compiling strsim v0.10.0
+   Compiling zerocopy-derive v0.8.54
+   Compiling radium v0.7.0
+   Compiling ident_case v1.0.1
+   Compiling rustversion v1.0.23
+   Compiling fnv v1.0.7
+   Compiling const_fn v0.4.12
+   Compiling ppv-lite86 v0.2.21
+   Compiling darling_core v0.13.4
+   Compiling thiserror-impl v2.0.18
+   Compiling ptr_meta_derive v0.3.1
+   Compiling rand_core v0.9.5
+   Compiling rand_chacha v0.9.0
+   Compiling int-to-c-enum-derive v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/int-to-c-enum/derive)
+   Compiling num-traits v0.2.19
+   Compiling x86 v0.52.0
+   Compiling rand v0.9.5
+   Compiling padding-struct v0.2.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/padding-struct)
+   Compiling darling_macro v0.13.4
+   Compiling ostd-pod-macros v0.4.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/ostd-pod/macros)
+   Compiling darling v0.13.4
+   Compiling serde_core v1.0.228
+   Compiling ostd-macros v0.19.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/ostd-macros)
+   Compiling inherit-methods-macro v0.1.0 (/tmp/tmp.E8ja8KLjUm/deps/inherit-methods-macro)
+   Compiling serde v1.0.228
+   Compiling either v1.16.0
+   Compiling hashbrown v0.17.1
+   Compiling itertools v0.10.5
+   Compiling equivalent v1.0.2
+   Compiling indexmap v2.14.0
+   Compiling winnow v0.5.40
+   Compiling json v0.12.4
+   Compiling typeflags v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/typeflags)
+   Compiling aster-rights-proc v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/aster-rights-proc)
+   Compiling memoffset v0.9.1
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling toml_edit v0.19.15
+   Compiling paste v1.0.15
+   Compiling heapless v0.8.0
+   Compiling smoltcp v0.11.0 (/tmp/tmp.E8ja8KLjUm/deps/smoltcp)
+   Compiling ext-trait-proc_macros v1.0.1
+   Compiling macro_rules_attribute-proc_macro v0.1.3
+   Compiling version_check v0.9.5
+   Compiling nougat-proc_macros v0.2.4
+   Compiling ahash v0.8.12
+   Compiling owo-colors v4.3.0
+   Compiling lending-iterator-proc_macros v0.1.7
+   Compiling unicode-xid v0.2.6
+   Compiling const_format_proc_macros v0.2.34
+   Compiling short-vis-path v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/short-vis-path)
+   Compiling toml v0.7.8
+   Compiling getset v0.1.7
+   Compiling atomic-integer-wrapper v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/atomic-integer-wrapper)
+   Compiling component-macro v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/comp-sys/component-macro)
+   Compiling alloc v0.0.0 (/opt/rustup/toolchains/nightly-2026-07-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling bitflags v2.13.0
+   Compiling log v0.4.33
+   Compiling bitflags v1.3.2
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling uguid v2.2.1
+   Compiling bit_field v0.10.3
+   Compiling spin v0.9.9
+   Compiling tap v1.0.1
+   Compiling lazy_static v1.5.0
+   Compiling wyz v0.5.1
+   Compiling raw-cpuid v10.7.0
+   Compiling volatile v0.4.6
+   Compiling funty v2.0.0
+   Compiling ptr_meta v0.3.1
+   Compiling multiboot2-common v0.3.0
+   Compiling bitvec v1.1.1
+   Compiling x86_64 v0.15.5
+   Compiling iced-x86 v1.21.0
+   Compiling uefi-raw v0.12.0
+   Compiling uefi-raw v0.14.0
+   Compiling gimli v0.34.0
+   Compiling smallvec v1.15.2
+   Compiling int-to-c-enum v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/int-to-c-enum)
+   Compiling multiboot2 v0.24.1
+   Compiling tdx-guest v0.5.0
+   Compiling unwinding v0.2.10
+   Compiling ostd-pod v0.4.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/ostd-pod)
+   Compiling id-alloc v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/id-alloc)
+   Compiling acpi v5.2.0
+   Compiling ostd-test v0.19.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/ostd-test)
+   Compiling gimli v0.28.1
+   Compiling linux-boot-params v0.19.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/linux-bzimage/boot-params)
+   Compiling align_ext v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd/libs/align_ext)
+   Compiling volatile v0.6.1
+   Compiling inventory v0.3.24
+   Compiling component v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/comp-sys/component)
+   Compiling typeflags-util v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/typeflags-util)
+   Compiling aster-rights v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/aster-rights)
+   Compiling intrusive-collections v0.9.7
+   Compiling byteorder v1.5.0
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling managed v0.8.0
+   Compiling io-util v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/io-util)
+   Compiling macro_rules_attribute v0.1.3
+   Compiling ostd v0.19.0 (/tmp/tmp.E8ja8KLjUm/asterinas/ostd)
+   Compiling takeable v0.2.2
+   Compiling allocator-api2 v0.2.21
+   Compiling ext-trait v1.0.1
+   Compiling jhash v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/jhash)
+   Compiling extension-traits v1.0.1
+warning: unused import: `super::fragmentation::PacketAssemblerSet`
+  --> /tmp/tmp.E8ja8KLjUm/deps/smoltcp/src/iface/interface/mod.rs:35:5
+   |
+35 | use super::fragmentation::PacketAssemblerSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT`
+  --> /tmp/tmp.E8ja8KLjUm/deps/smoltcp/src/iface/interface/mod.rs:41:43
+   |
+41 | use crate::config::{IFACE_MAX_ADDR_COUNT, IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT};
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unnecessary qualification
+  --> ostd/src/arch/x86/boot/multiboot2/mod.rs:31:22
+   |
+31 | const MB2_LEN: u32 = core::mem::size_of::<Multiboot2Header>() as u32;
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: requested on the command line with `-W unused-qualifications`
+help: remove the unnecessary path segments
+   |
+31 - const MB2_LEN: u32 = core::mem::size_of::<Multiboot2Header>() as u32;
+31 + const MB2_LEN: u32 = size_of::<Multiboot2Header>() as u32;
+   |
+
+   Compiling nougat v0.2.4
+   Compiling never-say-never v6.6.666
+   Compiling once_cell v1.21.4
+   Compiling konst_macro_rules v0.2.19
+   Compiling foldhash v0.2.0
+   Compiling polonius-the-crab v0.2.1
+warning: unused variable: `frag`
+  --> /tmp/tmp.E8ja8KLjUm/deps/smoltcp/src/iface/interface/ipv4.rs:91:9
+   |
+91 |         frag: &'a mut FragmentsBuffer,
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_frag`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `repr`
+    --> /tmp/tmp.E8ja8KLjUm/deps/smoltcp/src/iface/interface/mod.rs:1202:26
+     |
+1202 |             IpRepr::Ipv4(repr) => {
+     |                          ^^^^ help: if this is intentional, prefix it with an underscore: `_repr`
+
+warning: methods `link_local_ipv6_address` and `mldv2_report_packet` are never used
+   --> /tmp/tmp.E8ja8KLjUm/deps/smoltcp/src/iface/interface/ipv6.rs:171:8
+    |
+ 21 | impl InterfaceInner {
+    | ------------------- methods in this implementation
+...
+171 |     fn link_local_ipv6_address(&self) -> Option<Ipv6Address> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+526 |     pub(super) fn mldv2_report_packet<'any>(
+    |                   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /tmp/tmp.E8ja8KLjUm/deps/smoltcp/src/storage/assembler.rs:330:22
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter {
+    |                      ^^^^^                          ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter<'_> {
+    |                                                                  ++++
+
+   Compiling hashbrown v0.16.1
+   Compiling lending-iterator v0.1.7
+   Compiling konst v0.2.20
+   Compiling adler2 v2.0.1
+   Compiling font8x8 v0.2.7
+   Compiling deranged v0.5.8
+   Compiling osdk-heap-allocator v0.19.0 (/tmp/tmp.E8ja8KLjUm/asterinas/osdk/deps/heap-allocator)
+   Compiling aster-console v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/console)
+warning: `smoltcp` (lib) generated 6 warnings (run `cargo fix --lib -p smoltcp` to apply 5 suggestions)
+   Compiling aster-util v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/aster-util)
+   Compiling aster-pci v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/pci)
+   Compiling aster-softirq v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/softirq)
+   Compiling dma-pool v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/dma-pool)
+   Compiling device-id v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/device-id)
+   Compiling aster-block v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/block)
+   Compiling aster-bigtcp v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/aster-bigtcp)
+   Compiling aster-systree v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/systree)
+   Compiling aster-network v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/network)
+   Compiling aster-input v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/input)
+   Compiling aster-cmdline v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/cmdline)
+   Compiling aster-fuse v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/aster-fuse)
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling zero v0.1.3
+   Compiling powerfmt v0.2.0
+   Compiling time v0.3.53
+   Compiling xmas-elf v0.10.0
+   Compiling aster-virtio v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/virtio)
+   Compiling aster-nvme v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/nvme)
+   Compiling aster-device v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/device)
+warning: `ostd` (lib) generated 1 warning (run `cargo fix --lib -p ostd` to apply 1 suggestion)
+   Compiling aster-time v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/time)
+   Compiling aster-logger v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/logger)
+   Compiling aster-framebuffer v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core/comps/framebuffer)
+   Compiling ring-buffer v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/ring-buffer)
+   Compiling xarray v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/xarray)
+   Compiling osdk-frame-allocator v0.19.0 (/tmp/tmp.E8ja8KLjUm/asterinas/osdk/deps/frame-allocator)
+   Compiling miniz_oxide v0.8.9
+   Compiling hashbrown v0.14.5
+   Compiling const_format v0.2.36
+   Compiling cpio-decoder v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/cpio-decoder)
+   Compiling lru v0.16.4
+   Compiling sparse-id-alloc v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/sparse-id-alloc)
+   Compiling logo-ascii-art v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/logo-ascii-art)
+   Compiling keyable-arc v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/libs/keyable-arc)
+   Compiling aster-core v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/core)
+   Compiling aster-uart v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/comps/uart)
+   Compiling aster-drm v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/comps/drm)
+   Compiling aster-i8042 v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/comps/i8042)
+   Compiling aster-simpledrm v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel/comps/simpledrm)
+   Compiling asterinas v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/kernel)
+   Compiling resolute-boot v0.1.0 (/tmp/tmp.E8ja8KLjUm/asterinas/resolute-boot)
+    Finished `release` profile [optimized] target(s) in 1m 17s
+PASS: process ENOMEM, thread ENOMEM, parent_tid preserved, process and thread retry succeeded
+PASS 3390 version comparisons: status and both output streams matched.
+PASS 8 debconf sessions: stock and Rust command bytes, reply data, return codes and fd 3 routing matched.
+PASS rust-bios q35 48 MiB: boot1=0.80s boot2=0.90s, pure-dpkg + persist + e2fsck clean
+PASS rust-bios q35 32 MiB: boot1=1.16s boot2=0.87s, pure-dpkg + persist + e2fsck clean
+PASS rust-bios q35 24 MiB: boot1=0.59s boot2=0.66s, pure-dpkg + persist + e2fsck clean
+PROBE 20 MiB: floor reached (RuntimeError: first-serial.log (20 MiB): TIMEOUT: 'F')
+X86-64 UBUNTU-COMPATIBLE BUILD & VERIFICATION PASSED: /work/resolute-ubuntu-x86_64-m2

@@ -1,0 +1,132 @@
+ARM64 boot: 0.32s at 32 MiB
+$ apt-get --version
+apt-get --version
+resolute-apt 1.0.0 (zero-libc pure Rust)
+
+$ rm -f /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources && test ! -e /etc/apt/sources.list.d/ubuntu.sources
+rm -f /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources && test ! -e /etc/apt/sources.list.d/ubuntu.sources
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:35511/check.asc /tmp/qa.asc
+127.0.0.1 - - [04/Dec/2026 04:45:21] "GET /check.asc HTTP/1.1" 200 -
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:35511/check.asc /tmp/qa.asc
+
+$ fetch http://10.0.2.2:35511/check.asc /tmp/qa-fetch.asc
+127.0.0.1 - - [04/Dec/2026 04:45:22] "GET /check.asc HTTP/1.1" 200 -
+fetch http://10.0.2.2:35511/check.asc /tmp/qa-fetch.asc
+
+$ cmp /tmp/qa.asc /tmp/qa-fetch.asc
+cmp /tmp/qa.asc /tmp/qa-fetch.asc
+
+$ echo 'deb [signed-by=/tmp/qa.asc] http://10.0.2.2:35511 check main' > /etc/apt/sources.list
+echo 'deb [signed-by=/tmp/qa.asc] http://10.0.2.2:35511 check main' > /etc/apt/sources.list
+
+$ apt-get update
+127.0.0.1 - - [04/Dec/2026 04:45:22] "GET /dists/check/InRelease HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:45:22] "GET /dists/check/main/binary-arm64/Packages.gz HTTP/1.1" 200 -
+apt-get update
+[GNUPG:] GOODSIG 7af5088316cfec9e
+Reading package lists... Done
+
+$ apt-get search '^rv-client$'
+apt-get search '^rv-client$'
+rv-client - Rust APT QA fixture rv-client
+
+$ apt-cache show rv-client
+apt-cache show rv-client
+Package: rv-client
+Version: 1
+Architecture: all
+Depends: rv-virtual (>= 3)
+Filename: pool/check/rv-client_1_all.deb
+SHA256: 858affad11c03c9276e1efe999d4689d22f44f60d70b35db3f15194552923105
+Description: Rust APT QA fixture rv-client
+Size: 630
+
+
+$ apt-get -s install rv-client
+apt-get -s install rv-client
+Inst rv-provider (1)
+Inst rv-client (1)
+
+$ apt-get -y install rv-client && rv-client
+127.0.0.1 - - [04/Dec/2026 04:45:23] "GET /pool/check/rv-provider_1_all.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:45:23] "GET /pool/check/rv-client_1_all.deb HTTP/1.1" 200 -
+apt-get -y install rv-client && rv-client
+Unpacking rv-provider (1) ...
+Setting up rv-provider (1) ...
+Unpacking rv-client (1) ...
+Setting up rv-client (1) ...
+rv-client-1
+
+$ apt-get -s install rv-conflict
+apt-get -s install rv-conflict
+E: Unable to resolve package or dependencies: rv-conflict
+
+$ apt-get -s install rv-breaks
+apt-get -s install rv-breaks
+E: Unable to resolve package or dependencies: rv-breaks
+
+$ apt-get -s remove rv-provider
+apt-get -s remove rv-provider
+E: Removal is blocked by installed dependencies or protected packages
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:35511/check-next.asc /tmp/qa-next.asc
+127.0.0.1 - - [04/Dec/2026 04:45:24] "GET /check-next.asc HTTP/1.1" 200 -
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:35511/check-next.asc /tmp/qa-next.asc
+
+$ : > /etc/apt/sources.list
+: > /etc/apt/sources.list
+
+$ printf 'Types: deb\nURIs: http://10.0.2.2:35511\nSuites: check-next\nComponents: main\nSigned-By: /tmp/qa-next.asc\n' > /etc/apt/sources.list.d/qa.sources
+printf 'Types: deb\nURIs: http://10.0.2.2:35511\nSuites: check-next\nComponents: main\nSigned-By: /tmp/qa-next.asc\n' > /etc/apt/sources.list.d/qa.sources
+
+$ apt-get update
+127.0.0.1 - - [04/Dec/2026 04:45:24] "GET /dists/check-next/InRelease HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 04:45:24] "GET /dists/check-next/main/binary-arm64/Packages.gz HTTP/1.1" 200 -
+apt-get update
+[GNUPG:] GOODSIG 92c8165760d8d13d
+Reading package lists... Done
+
+$ apt-get -s upgrade
+apt-get -s upgrade
+Inst rv-client (2)
+
+$ apt-get -y upgrade && rv-client
+127.0.0.1 - - [04/Dec/2026 04:45:25] "GET /pool/check-next/rv-client_2_all.deb HTTP/1.1" 200 -
+apt-get -y upgrade && rv-client
+Unpacking rv-client (2) ...
+Setting up rv-client (2) ...
+rv-client-2
+
+$ apt-get -s remove rv-client && rv-client
+apt-get -s remove rv-client && rv-client
+Remv rv-client
+rv-client-2
+
+$ apt-get -y remove rv-client
+apt-get -y remove rv-client
+Removing rv-client (2) ...
+
+$ apt-get -s autoremove && rv-provider
+apt-get -s autoremove && rv-provider
+Remv rv-provider
+rv-provider-1
+
+$ apt-get -y autoremove
+apt-get -y autoremove
+Removing rv-provider (1) ...
+
+$ apt-get clean && test ! -e /var/cache/apt/archives/rv-client_2_all.deb
+apt-get clean && test ! -e /var/cache/apt/archives/rv-client_2_all.deb
+
+$ test ! -e /usr/bin/rv-provider && test ! -e /usr/bin/rv-client
+test ! -e /usr/bin/rv-provider && test ! -e /usr/bin/rv-client
+
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE-ARM64: 6413/131072 files (0.1% non-contiguous), 31711/524288 blocks
+PASS Rust APT commands, both source formats, versioned Provides, Conflicts and Breaks, upgrade and autoremove

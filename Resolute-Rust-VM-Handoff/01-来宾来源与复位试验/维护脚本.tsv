@@ -1,0 +1,80 @@
+来宾路径	已登记包	源码包候选	包版本	语言或解释器	SHA-256	Ubuntu Base 同路径文件	未知项	下一验证方式
+/var/lib/dpkg/info/apt.postinst	apt	apt	3.2.0	shell #! /bin/sh	42329c319507c0b04878f1b771a45e587527019724ba86951546f70a12f5baaf	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/apt.postrm	apt	apt	3.2.0	shell #! /bin/sh	c4f30af8b6fbd513562a73981af238a7f6f0f5f387d0ed1b8d0726afdebd6550	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/apt.preinst	apt	apt	3.2.0	shell #!/bin/sh	925531f5373e6baf657e15cd2a69aaf3892d73e99bd58217187299c36838dd7d	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/apt.prerm	apt	apt	3.2.0	shell #!/bin/sh	0f021f7172a7cf58d23f00d16e1bff9c39d4d756f1c497bd95318bd6157bf345	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/base-files.postinst	base-files	base-files	14ubuntu6	shell #!/bin/sh	5500c0543a81d8cbef5560edbca7ccfe1e0b071d0ace692c11044efe7fff9597	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/base-files.postrm	base-files	base-files	14ubuntu6	shell #!/bin/sh	847adc044551a5cb191047dd7c18862d8f65098cfb228adf056e2c5d5c2bd30a	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/base-files.preinst	base-files	base-files	14ubuntu6	shell #!/bin/sh	a885666480a47ab391c94ccf2a0b5f99d77e0373064ad192a05fddd8b680a0f7	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/base-files.prerm	base-files	base-files	14ubuntu6	shell #!/bin/sh	ed0b257371f550dc63ed24e3c0865dc1ca9cbecccd0222c3205e4f5b03b92974	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/base-passwd.postinst	base-passwd	base-passwd	3.6.8	shell #! /bin/sh	1cff0ea9b8dd12bcb4f6da505bdbd225c905df423f89f4a1be871667ab40c7c6	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/base-passwd.postrm	base-passwd	base-passwd	3.6.8	shell #!/bin/sh	421906eb0026aa3e019bdad1e4b0c54f7a0e73d6c408a0a68b2654a15ad64f17	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/base-passwd.preinst	base-passwd	base-passwd	3.6.8	shell #! /bin/sh	47f6f8ee55faa32f7ff23337772c05bfcc7c01aa0804e1ffeffd71ebff0e21b9	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/bash.postinst	bash	bash	5.3-2ubuntu1	shell #! /bin/bash	72dfde3dbe58a2eb3766ac52a485626b27213cd9b6fa7b14705cde793620343d	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/bash.postrm	bash	bash	5.3-2ubuntu1	shell #!/bin/sh	f40f9128f406d3ef9f426d9615ca8d58f783ae3e42a60bd39944d2b90ecc250a	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/bash.prerm	bash	bash	5.3-2ubuntu1	shell #! /bin/bash	8d4c0e961f582ca7821cd5b81c8ba304a90f2ddfd6efd963f58cf6020eb2198a	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/coreutils-from-uutils.postinst	coreutils-from-uutils	coreutils-from	0.0.0~ubuntu25	shell #!/bin/sh	5d7a6ee98b02e4ba603257a5312528c51ac555a1af2d5d20b7b59eb90a914ce3	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/coreutils-from-uutils.preinst	coreutils-from-uutils	coreutils-from	0.0.0~ubuntu25	shell #!/bin/sh	aa919c470212c81d41974a194292538743169c5286730d3702d9cb8f8170240f	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/coreutils-from-uutils.prerm	coreutils-from-uutils	coreutils-from	0.0.0~ubuntu25	shell #!/bin/sh	b447013742fcf5716619cdb7bcef5741578b2b53bbb466d468e555a8b729272a	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/dash.postinst	dash	dash	0.5.12-12ubuntu3	shell #!/bin/dash	56ec60cc7e5a78ee7c552092eba18991d468981404646d6f0711c5f8b3bf0535	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/dash.postrm	dash	dash	0.5.12-12ubuntu3	shell #!/bin/sh	122384158b74ddb95d745ffcff83ba256c017b6e1fce556a749b8e330c14fe29	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/dash.preinst	dash	dash	0.5.12-12ubuntu3	shell #!/bin/sh	07dfa54d9a3f59a86e1e04705ceaa2596a05fc00a08bb964792dc8e8dc517108	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/dash.prerm	dash	dash	0.5.12-12ubuntu3	shell #!/bin/dash	11de3854a4e92fc8033b6589d368392ae34c89c96f5b45d90af1a676fa737db2	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/debconf.config	debconf	debconf	1.5.92	shell #!/bin/sh	e91259e40c51b1dfb94d9a49eb58d6808096f291bc238c9da1e901f55639106d	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/debconf.postinst	debconf	debconf	1.5.92	shell #!/bin/sh	5a2e9dd3174db7116b8baca7479df372bc898a04cf9136ebefca3c98de959f3c	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/debianutils.postinst	debianutils	debianutils	5.23.2build1	shell #! /bin/sh	d15926d4a2130c02b368e2a609fbeb563455355e717007937e36893f88668eff	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/debianutils.postrm	debianutils	debianutils	5.23.2build1	shell #! /bin/sh	a36e7b7df91bdd67023323d8a7194ed18765dc4ff86fead0702de9e75db0330f	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/debianutils.prerm	debianutils	debianutils	5.23.2build1	shell #!/bin/sh	abe587408235bf70e018ab0002a822bb7d50bbbd365ac44cbf874bae8647e796	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/dpkg.postinst	dpkg	dpkg	1.23.7ubuntu1	shell #!/bin/sh	dbbb3a7bd4c11c52d763d1840e41fcf9c67501e356682bd2371f617d1740bbb0	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/dpkg.postrm	dpkg	dpkg	1.23.7ubuntu1	shell #!/bin/sh	764b8bff5ba4ad60b0f11aa3d6f5a163a6054b7c6f8866210b08c98795b9213d	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/dpkg.prerm	dpkg	dpkg	1.23.7ubuntu1	shell #!/bin/sh	1275eb4dac8e1fb3e66f1293462e27ce4c96f86228fd7884107abf120cf08f2b	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/e2fsprogs.postinst	e2fsprogs	e2fsprogs	1.47.2-3ubuntu4	shell #!/bin/sh	c4493dbd9231f1ec8e03e039bd70c45e782797180c7744d906591f0b8b7268b9	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/e2fsprogs.postrm	e2fsprogs	e2fsprogs	1.47.2-3ubuntu4	shell #!/bin/sh	466c328ac6120837840bd41962c81c4f90d16e3309160cc79ad04bc2c57b7d5f	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/e2fsprogs.preinst	e2fsprogs	e2fsprogs	1.47.2-3ubuntu4	shell #!/bin/sh	0ac4873d936cbf6ea2c958b686aa5097f82306e1bd50fa6eff1b95337664dac1	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/e2fsprogs.prerm	e2fsprogs	e2fsprogs	1.47.2-3ubuntu4	shell #!/bin/sh	3c435501226244dedc8d9314b78c7d506648f67de6dba549724465557b3d16df	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/gzip.postinst	gzip	gzip	1.14-1~exp2ubuntu1	shell #!/bin/sh	cddcb049fa57988f1be16035569af310a7f9cb6bc401dd9c732ee01d956f97d8	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/gzip.preinst	gzip	gzip	1.14-1~exp2ubuntu1	shell #!/bin/sh	09dbf6d394e92c0c694fd8c17cfcbc198af5072f605dc006205a172293fa977d	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/init-system-helpers.postinst	init-system-helpers	init-system-helpers	1.69	shell #!/bin/sh	22b1db010859db57c9bbc2ff275774375204043884a79f9b55368b21a7d46006	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libc-bin.postinst	libc-bin	glibc	2.43-2ubuntu2	shell #!/bin/sh	3daa7e3ffd429c1d77287f0fc840a490a607697906d2303452f70578647ce0d4	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libc6:amd64.postinst	libc6:amd64	glibc	2.43-2ubuntu2	shell #!/bin/sh	8fb7461442c71dd57ceed3968ad74c2a31b78834099c48678679fa3898fa3562	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libc6:amd64.postrm	libc6:amd64	glibc	2.43-2ubuntu2	shell #! /bin/sh	d3d22a75de58ecde513bbb81d8bb265bfef9b88c945d9d6d8a839a6c62d1c6a3	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libc6:amd64.preinst	libc6:amd64	glibc	2.43-2ubuntu2	shell #!/bin/sh	b023c160d13e40691b4f685be9a336e8989c0601af83624011b168c01b2a9708	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libext2fs2t64:amd64.postrm	libext2fs2t64:amd64	e2fsprogs	1.47.2-3ubuntu4	shell #!/bin/sh	08b8474bea1df5e1799acd8293993d3d06678e56657824eba90a37a52d3e94f1	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libext2fs2t64:amd64.preinst	libext2fs2t64:amd64	e2fsprogs	1.47.2-3ubuntu4	shell #!/bin/sh	d4f15fdebd561ca78379311cbb12a4fbffcda2286c7b6da3e96652d927619061	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libgcrypt20:amd64.postinst	libgcrypt20:amd64	libgcrypt20	1.12.0-2	shell #!/bin/sh	b8ccd8524c389b644c072df2e66b376ec243c8c9159b9b6be66136f94be9a687	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam-modules-bin.postinst	libpam-modules-bin	pam	1.7.0-5ubuntu3	shell #!/bin/sh	169c8c851386e4baed4789d82f141bf2ce6af9a8348de75bb5f033096a1b3556	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam-modules-bin.postrm	libpam-modules-bin	pam	1.7.0-5ubuntu3	shell #!/bin/sh	ea0fa2f3cd11bbcdd6479c4c903d6fe6a1a5fe63deec403b3481dfb8523b21a8	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam-modules-bin.prerm	libpam-modules-bin	pam	1.7.0-5ubuntu3	shell #!/bin/sh	a21f59ea002ef4e57c59c5c375b19f198cb36443c14722c306a159730e9421c7	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam-modules:amd64.postinst	libpam-modules:amd64	pam	1.7.0-5ubuntu3	shell #!/bin/sh -e	0e4676feb0d8282e04672e0e53c848df28a0b3bed47dbbb07544982d669683ad	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam-modules:amd64.postrm	libpam-modules:amd64	pam	1.7.0-5ubuntu3	shell #!/bin/sh	39d8fb04b06d9f1517e20b74da227e25cd30cc98bd6c4756cdb75c714daa59d3	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam-modules:amd64.preinst	libpam-modules:amd64	pam	1.7.0-5ubuntu3	shell #!/bin/sh	87c5a9bcde481ad65bb699df2693b69756622e6d0a6592b2f2d5d881b97e0580	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam-runtime.postinst	libpam-runtime	pam	1.7.0-5ubuntu3	shell #!/bin/sh -e	df5d1ba9ea9787e230eee0a0a8feaee02265cc30485b6bd9f6828bbedb4eb401	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam-runtime.postrm	libpam-runtime	pam	1.7.0-5ubuntu3	shell #!/bin/sh -e	94b4366ece8329b5b7bbfeaa67c5cf120ee4281ba4e33bb750d2fbcc6c02b810	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam-runtime.prerm	libpam-runtime	pam	1.7.0-5ubuntu3	shell #!/bin/sh	bc0642a144204182b6a437947679bdbe86c62febc44700aec5a27a4d43a49727	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam0g:amd64.postinst	libpam0g:amd64	pam	1.7.0-5ubuntu3	shell #!/bin/sh	94a66b3d2f60b2e09a5bd49a1d42f37ce01dcb73d6b119f7f69f739355b937ec	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libpam0g:amd64.postrm	libpam0g:amd64	pam	1.7.0-5ubuntu3	shell #!/bin/sh	39d8fb04b06d9f1517e20b74da227e25cd30cc98bd6c4756cdb75c714daa59d3	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libselinux1:amd64.postinst	libselinux1:amd64	libselinux	3.9-4build1	shell #!/bin/sh	3d2c8f1038c99bc8171b3e5be98b31016a8d665bddf50316aab53951671cff40	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/libstdc++6:amd64.prerm	libstdc++6:amd64	gcc-16	16-20260322-1ubuntu1	shell #! /bin/sh	be4d3d37ee6abd9f99c8eddd0c20e012aaffbdd984fbbc3ed6322adbd32a93f2	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/login.defs.postinst	login.defs	shadow	1:4.17.4-2ubuntu3	shell #!/bin/sh	b6a6ee46fff116770120ec86c39a1c2bdf3485699d4213c47596327d57a65d0a	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/login.postinst	login	util-linux (2.41.3-3ubuntu2)	1:4.16.0-2+really2.41.3-3ubuntu2	shell #!/bin/sh	787f628298838c4785b93224d7eac396d031b933e6068279e8c13f4b28f31159	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/login.postrm	login	util-linux (2.41.3-3ubuntu2)	1:4.16.0-2+really2.41.3-3ubuntu2	shell #!/bin/sh	787f628298838c4785b93224d7eac396d031b933e6068279e8c13f4b28f31159	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/login.preinst	login	util-linux (2.41.3-3ubuntu2)	1:4.16.0-2+really2.41.3-3ubuntu2	shell #!/bin/sh	787f628298838c4785b93224d7eac396d031b933e6068279e8c13f4b28f31159	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/login.prerm	login	util-linux (2.41.3-3ubuntu2)	1:4.16.0-2+really2.41.3-3ubuntu2	shell #!/bin/sh	787f628298838c4785b93224d7eac396d031b933e6068279e8c13f4b28f31159	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/mawk.postinst	mawk	mawk	1.3.4.20260129-1	shell #!/bin/sh	f478cb7f6f92657757da32217dc74100878cec03fc80310acf01e3c194027c11	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/mawk.prerm	mawk	mawk	1.3.4.20260129-1	shell #!/bin/sh	b3b9b947c46275d3f8e3ed137fc513ac253544481fa2dc93ef5d6ec0a66d0afe	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/passwd.postinst	passwd	shadow	1:4.17.4-2ubuntu3	shell #!/bin/sh	245ea8509ba8e1074919c15813aba19e6f8c09ef373e7d40c20671809311a9bc	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/passwd.postrm	passwd	shadow	1:4.17.4-2ubuntu3	shell #!/bin/sh	ef0d01c4fb4da98d601da32c1aadb785a4dec2c7ceaa9a9ead8b03c43cddc578	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/passwd.preinst	passwd	shadow	1:4.17.4-2ubuntu3	shell #!/bin/sh	ef0d01c4fb4da98d601da32c1aadb785a4dec2c7ceaa9a9ead8b03c43cddc578	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/passwd.prerm	passwd	shadow	1:4.17.4-2ubuntu3	shell #!/bin/sh	ef0d01c4fb4da98d601da32c1aadb785a4dec2c7ceaa9a9ead8b03c43cddc578	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/procps.postinst	procps	procps	2:4.0.4-9ubuntu1	shell #!/bin/sh	3dbc0b33e45028e59dca33a1f29e41cba3aebe369b6d67a2e26c40ef8ce383b8	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/procps.postrm	procps	procps	2:4.0.4-9ubuntu1	shell #!/bin/sh	f72e0b637fbf7191446f69b5f4d6787c9636483da994c70bbc78e0cbe43110d5	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/procps.preinst	procps	procps	2:4.0.4-9ubuntu1	shell #!/bin/sh	621c41ba2797d191c46686725bb413d386788cbcc7b77d10a2ece48022d7e84c	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/procps.prerm	procps	procps	2:4.0.4-9ubuntu1	shell #!/bin/sh	52a7aacd7cbef25d5144c7505de1379dffe21ecaf2089a43d7d99aeb8a5d6356	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/resolute-dpkg-version.postrm	resolute-dpkg-version	resolute-dpkg-version	0.5	shell #!/bin/sh	423d05de16347c58df6b9e9cd811d67a1690b71fa9d84190d21952ef0cc068cd	原 tar 同路径无普通文件	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/resolute-dpkg-version.preinst	resolute-dpkg-version	resolute-dpkg-version	0.5	shell #!/bin/sh	233cc985358fee200e3bebdb9e85727ac311345e77a1c75f14fbbd6bfef95209	原 tar 同路径无普通文件	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/tar.postinst	tar	tar	1.35+dfsg-4	shell #!/bin/sh	4eed7466e8f44c6b480002d80becc0d998c462b759c0118e285170a93f4b3dca	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/tar.prerm	tar	tar	1.35+dfsg-4	shell #!/bin/sh	ac38127301ae33cfbe4706b7e7577e9922eadb27a1c6865837b1a798fd0cc72f	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/ubuntu-keyring.postinst	ubuntu-keyring	ubuntu-keyring	2023.11.28.1build1	shell #!/bin/sh	f8b4ee5b67b880b7f278a8b2c5d5cc4c5d7db6eb98a7a79651ba70e0ad92564c	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/util-linux.postinst	util-linux	util-linux	2.41.3-3ubuntu2	shell #!/bin/sh	31f01940fe6aa22a9b35b54029eb5e4dd4ea5146dd2bacdb495d0d37eb210fc9	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/util-linux.postrm	util-linux	util-linux	2.41.3-3ubuntu2	shell #!/bin/sh	e9c345acc1bd177cbf48f9d87aaa6b7411a62c947c35f9e6ef75402a070dd6f4	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程
+/var/lib/dpkg/info/util-linux.prerm	util-linux	util-linux	2.41.3-3ubuntu2	shell #!/bin/sh	a4306b771b0ef43a5cf65fea5cbb03a30e6090858f58ad8c58aed6750afc87ff	字节相同	执行条件、间接命令和源包生成过程待核查	比对来源脚本并跟踪触发及子进程

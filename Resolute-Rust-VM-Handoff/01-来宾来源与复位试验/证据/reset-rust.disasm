@@ -1,0 +1,10 @@
+
+target/target/release/deps/reset_probe-703330a220595025.o:     file format elf32-i386
+
+
+Disassembly of section .reset:
+
+00000000 <reset>:
+   0:	c6 06 00 05 52       	movb   $0x52,0x500
+   5:	c6 06 f8 03 58       	movb   $0x58,0x3f8
+   a:	eb fe                	jmp    a <reset+0xa>

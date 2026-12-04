@@ -1,0 +1,13 @@
+path	size_bytes	pt_interp	unstripped_undef_syms	libc_syms	file_desc
+/usr/bin/apt-get	65904	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/bin/corebox	20848	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg	119160	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg-query	119160	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/bin/gpgv	20848	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sh	33136	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sysbox	82288	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/local/bin/resolute-corebox	20848	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/local/sbin/resolute-rescue	33136	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/local/sbin/vm-init	8552	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/usr/sbin/init	8552	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+/var/cache/apt/archives/hello-resolute.deb:/usr/bin/hello	640	none	none	none	ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped

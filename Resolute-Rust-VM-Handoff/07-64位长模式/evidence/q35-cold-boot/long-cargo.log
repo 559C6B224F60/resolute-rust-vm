@@ -1,0 +1,4 @@
+   Compiling compiler_builtins v0.1.160 (/workspace/scratch/922038185ff1/work/rust/toolchain/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/workspace/scratch/922038185ff1/work/rust/toolchain/lib/rustlib/src/rust/library/core)
+   Compiling resolute-rom-long v0.1.0 (/workspace/scratch/922038185ff1/work/x86/Resolute-Rust-VM-Handoff/07-64位长模式/guest/long)
+    Finished `release` profile [optimized] target(s) in 13.79s

@@ -1,0 +1,6 @@
+Resolute-Rust-VM-Handoff/resolute-v10-x86_64/resolute-kernel: OK
+Resolute-Rust-VM-Handoff/resolute-v10-x86_64/resolute-rust.qcow2: OK
+Resolute-Rust-VM-Handoff/resolute-pure-rust-x86_64/resolute-kernel: OK
+Resolute-Rust-VM-Handoff/resolute-pure-rust-x86_64/resolute-pure-rust.qcow2: OK
+Resolute-Rust-VM-Handoff/resolute-v10-arm64/resolute-arm64-v02.rom: OK
+Resolute-Rust-VM-Handoff/resolute-v10-arm64/rootfs.ext2: OK

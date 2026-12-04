@@ -1,0 +1,24 @@
+8 MiB $ printf 'nameserver 10.0.2.2\n' > /etc/resolv.conf
+8 MiB $ fetch http://mirror.resolute.test:44785/test.txt /tmp/dns-test SHA256:e14b346ec3ea4edc3f9389a90e00abdd190649f53f4d6f315792f51c9206b100
+Received guest DNS query for mirror.resolute.test
+8 MiB $ cat /tmp/dns-test
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE: 129/4096 files (0.0% non-contiguous), 465/4096 blocks
+PASS ARM64 8 MiB: IPv4 DNS and hash-verified HTTP fetch
+16 MiB $ printf 'nameserver 10.0.2.2\n' > /etc/resolv.conf
+16 MiB $ fetch http://mirror.resolute.test:44785/test.txt /tmp/dns-test SHA256:e14b346ec3ea4edc3f9389a90e00abdd190649f53f4d6f315792f51c9206b100
+Received guest DNS query for mirror.resolute.test
+16 MiB $ cat /tmp/dns-test
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE: 129/4096 files (0.0% non-contiguous), 465/4096 blocks
+PASS ARM64 16 MiB: IPv4 DNS and hash-verified HTTP fetch

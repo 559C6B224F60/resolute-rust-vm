@@ -1,0 +1,11 @@
+64 MiB: packaged Rust DSO loaded by Ubuntu update-passwd; protocol and formatted callbacks passed; Rust version operations independent of native dpkg.
+PASS package_runtime (17.6s); qcow2 overlay clean
+Local package removal restored original dpkg byte-for-byte; reinstall restored Rust binary and diversion.
+PASS remove_reinstall (18.0s); qcow2 overlay clean
+Asterinas 0.19.0 / Resolute VM v0.9
+AT_EXECFN: /usr/local/bin/vm-status
+PRETTY_NAME="Ubuntu 26.04 LTS"
+MemTotal:	26680 kB
+MemAvailable:	17580 kB
+32 MiB: shell, pipeline and file persistence after clean shutdown.
+PASS minimal (12.5s); qcow2 overlay clean

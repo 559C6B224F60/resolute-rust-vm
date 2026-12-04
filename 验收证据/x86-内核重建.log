@@ -1,0 +1,198 @@
+patching file tools/direct-kernel.py
+patching file kernel/core/src/net/socket/ip/common.rs
+warning: unstable feature specified for `-Ctarget-feature`: `ermsb`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: `int-to-c-enum` (lib) generated 1 warning
+warning: `ostd-pod` (lib) generated 1 warning (1 duplicate)
+warning: `id-alloc` (lib) generated 1 warning (1 duplicate)
+warning: `align_ext` (lib) generated 1 warning (1 duplicate)
+warning: `ostd-test` (lib) generated 1 warning (1 duplicate)
+warning: `linux-boot-params` (lib) generated 1 warning (1 duplicate)
+warning: unnecessary qualification
+  --> ostd/src/arch/x86/boot/multiboot2/mod.rs:31:22
+   |
+31 | const MB2_LEN: u32 = core::mem::size_of::<Multiboot2Header>() as u32;
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: requested on the command line with `-W unused-qualifications`
+help: remove the unnecessary path segments
+   |
+31 - const MB2_LEN: u32 = core::mem::size_of::<Multiboot2Header>() as u32;
+31 + const MB2_LEN: u32 = size_of::<Multiboot2Header>() as u32;
+   |
+
+warning: `ostd` (lib) generated 2 warnings (1 duplicate) (run `cargo fix --lib -p ostd` to apply 1 suggestion)
+warning: `typeflags-util` (lib) generated 1 warning (1 duplicate)
+warning: `osdk-heap-allocator` (lib) generated 1 warning (1 duplicate)
+warning: `aster-rights` (lib) generated 1 warning (1 duplicate)
+warning: `aster-util` (lib) generated 1 warning (1 duplicate)
+warning: `device-id` (lib) generated 1 warning (1 duplicate)
+warning: `component` (lib) generated 1 warning (1 duplicate)
+warning: unused import: `super::fragmentation::PacketAssemblerSet`
+  --> /qa/kernel/work/deps/smoltcp/src/iface/interface/mod.rs:35:5
+   |
+35 | use super::fragmentation::PacketAssemblerSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT`
+  --> /qa/kernel/work/deps/smoltcp/src/iface/interface/mod.rs:41:43
+   |
+41 | use crate::config::{IFACE_MAX_ADDR_COUNT, IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT};
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `frag`
+  --> /qa/kernel/work/deps/smoltcp/src/iface/interface/ipv4.rs:91:9
+   |
+91 |         frag: &'a mut FragmentsBuffer,
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_frag`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `repr`
+    --> /qa/kernel/work/deps/smoltcp/src/iface/interface/mod.rs:1202:26
+     |
+1202 |             IpRepr::Ipv4(repr) => {
+     |                          ^^^^ help: if this is intentional, prefix it with an underscore: `_repr`
+
+warning: methods `link_local_ipv6_address` and `mldv2_report_packet` are never used
+   --> /qa/kernel/work/deps/smoltcp/src/iface/interface/ipv6.rs:171:8
+    |
+ 21 | impl InterfaceInner {
+    | ------------------- methods in this implementation
+...
+171 |     fn link_local_ipv6_address(&self) -> Option<Ipv6Address> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+526 |     pub(super) fn mldv2_report_packet<'any>(
+    |                   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /qa/kernel/work/deps/smoltcp/src/storage/assembler.rs:330:22
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter {
+    |                      ^^^^^                          ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter<'_> {
+    |                                                                  ++++
+
+warning: `aster-softirq` (lib) generated 1 warning (1 duplicate)
+warning: `smoltcp` (lib) generated 7 warnings (1 duplicate) (run `cargo fix --lib -p smoltcp` to apply 5 suggestions)
+warning: `aster-console` (lib) generated 1 warning (1 duplicate)
+warning: `dma-pool` (lib) generated 1 warning (1 duplicate)
+warning: `io-util` (lib) generated 1 warning (1 duplicate)
+warning: `jhash` (lib) generated 1 warning (1 duplicate)
+warning: `aster-bigtcp` (lib) generated 1 warning (1 duplicate)
+warning: `aster-block` (lib) generated 1 warning (1 duplicate)
+warning: `aster-pci` (lib) generated 1 warning (1 duplicate)
+warning: `aster-network` (lib) generated 1 warning (1 duplicate)
+warning: `aster-systree` (lib) generated 1 warning (1 duplicate)
+warning: `aster-input` (lib) generated 1 warning (1 duplicate)
+warning: `aster-cmdline` (lib) generated 1 warning (1 duplicate)
+warning: `aster-fuse` (lib) generated 1 warning (1 duplicate)
+warning: `aster-framebuffer` (lib) generated 1 warning (1 duplicate)
+warning: `aster-device` (lib) generated 1 warning (1 duplicate)
+warning: `aster-virtio` (lib) generated 1 warning (1 duplicate)
+warning: `aster-logger` (lib) generated 1 warning (1 duplicate)
+warning: `cpio-decoder` (lib) generated 1 warning (1 duplicate)
+warning: `aster-nvme` (lib) generated 1 warning (1 duplicate)
+warning: `aster-time` (lib) generated 1 warning (1 duplicate)
+warning: `osdk-frame-allocator` (lib) generated 1 warning (1 duplicate)
+warning: `ring-buffer` (lib) generated 1 warning (1 duplicate)
+warning: `xarray` (lib) generated 1 warning (1 duplicate)
+warning: `logo-ascii-art` (lib) generated 1 warning (1 duplicate)
+warning: `keyable-arc` (lib) generated 1 warning (1 duplicate)
+warning: `sparse-id-alloc` (lib) generated 1 warning (1 duplicate)
+warning: `aster-uart` (lib) generated 1 warning (1 duplicate)
+   Compiling aster-core v0.1.0 (/qa/kernel/work/asterinas/kernel/core)
+warning: the item `PAGE_SIZE` is imported redundantly
+  --> kernel/core/src/fs/fs_impls/ext2/impl_for_vfs/inode.rs:12:5
+   |
+12 | use ostd::mm::PAGE_SIZE;
+   |     ^^^^^^^^^^^^^^^^^^^
+...
+33 |     prelude::*,
+   |     ---------- the item `PAGE_SIZE` is already imported here
+   |
+   = note: requested on the command line with `-W redundant-imports`
+
+warning: unnecessary qualification
+   --> kernel/core/src/process/process_vm/init_stack/mod.rs:177:18
+    |
+177 |         execfn: &core::ffi::CStr,
+    |                  ^^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W unused-qualifications`
+help: remove the unnecessary path segments
+    |
+177 -         execfn: &core::ffi::CStr,
+177 +         execfn: &CStr,
+    |
+
+warning: unnecessary qualification
+   --> kernel/core/src/process/process_vm/init_stack/mod.rs:257:33
+    |
+257 |     fn write(mut self, execfn: &core::ffi::CStr) -> Result<(Range<Vaddr>, Range<Vaddr>, Range<Vaddr>)> {
+    |                                 ^^^^^^^^^^^^^^^
+    |
+help: remove the unnecessary path segments
+    |
+257 -     fn write(mut self, execfn: &core::ffi::CStr) -> Result<(Range<Vaddr>, Range<Vaddr>, Range<Vaddr>)> {
+257 +     fn write(mut self, execfn: &CStr) -> Result<(Range<Vaddr>, Range<Vaddr>, Range<Vaddr>)> {
+    |
+
+warning: unnecessary qualification
+   --> kernel/core/src/process/process_vm/mod.rs:141:18
+    |
+141 |         execfn: &core::ffi::CStr,
+    |                  ^^^^^^^^^^^^^^^
+    |
+help: remove the unnecessary path segments
+    |
+141 -         execfn: &core::ffi::CStr,
+141 +         execfn: &CStr,
+    |
+
+warning: unnecessary qualification
+  --> kernel/core/src/process/program_loader/elf/load_elf.rs:60:14
+   |
+60 |     execfn: &core::ffi::CStr,
+   |              ^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+60 -     execfn: &core::ffi::CStr,
+60 +     execfn: &CStr,
+   |
+
+warning: function `register_subsystem` is never used
+  --> kernel/core/src/fs/fs_impls/configfs/mod.rs:30:15
+   |
+30 | pub(crate) fn register_subsystem(subsystem: Arc<dyn SysBranchNode>) -> Result<()> {
+   |               ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling aster-drm v0.1.0 (/qa/kernel/work/asterinas/kernel/comps/drm)
+   Compiling aster-i8042 v0.1.0 (/qa/kernel/work/asterinas/kernel/comps/i8042)
+warning: `aster-i8042` (lib) generated 1 warning (1 duplicate)
+   Compiling aster-simpledrm v0.1.0 (/qa/kernel/work/asterinas/kernel/comps/simpledrm)
+   Compiling asterinas v0.1.0 (/qa/kernel/work/asterinas/kernel)
+warning: `aster-simpledrm` (lib) generated 1 warning (1 duplicate)
+warning: `asterinas` (lib) generated 1 warning (1 duplicate)
+warning: `aster-drm` (lib) generated 1 warning (1 duplicate)
+warning: `aster-core` (lib) generated 7 warnings (1 duplicate) (run `cargo fix --lib -p aster-core` to apply 4 suggestions)
+   Compiling resolute-boot v0.1.0 (/qa/kernel/work/asterinas/resolute-boot)
+warning: `resolute-boot` (bin "resolute-boot") generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 1m 12s

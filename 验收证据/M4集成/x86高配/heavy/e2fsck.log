@@ -1,0 +1,10 @@
+first_lba=133120 count=4194304 rc=0
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE: 6090/131072 files (0.2% non-contiguous), 50488/524288 blocks
+
+e2fsck 1.47.2 (1-Jan-2025)
+

@@ -1,0 +1,125 @@
+   Compiling heapless v0.8.0
+   Compiling byteorder v1.5.0
+   Compiling smoltcp v0.11.0 (/tmp/resolute-arm64-v02-sk977bg6/smoltcp)
+   Compiling stable_deref_trait v1.2.1
+   Compiling bitflags v1.3.2
+   Compiling managed v0.8.0
+   Compiling hash32 v0.3.1
+   Compiling cfg-if v1.0.5
+warning: unused import: `super::fragmentation::PacketAssemblerSet`
+  --> smoltcp/src/iface/interface/mod.rs:35:5
+   |
+35 | use super::fragmentation::PacketAssemblerSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT`
+  --> smoltcp/src/iface/interface/mod.rs:41:43
+   |
+41 | use crate::config::{IFACE_MAX_ADDR_COUNT, IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT};
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `frag`
+  --> smoltcp/src/iface/interface/ipv4.rs:91:9
+   |
+91 |         frag: &'a mut FragmentsBuffer,
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_frag`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `fragmenter`
+   --> smoltcp/src/iface/interface/mod.rs:971:9
+    |
+971 |         fragmenter: &mut Fragmenter,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fragmenter`
+
+warning: unreachable pattern
+    --> smoltcp/src/iface/interface/mod.rs:1168:13
+     |
+1162 |             Medium::Ethernet => {
+     |             ---------------- matches all the relevant values
+...
+1168 |             _ => (EthernetAddress([0; 6]), tx_token),
+     |             ^ no value can reach this
+     |
+     = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+    --> smoltcp/src/iface/interface/mod.rs:1165:21
+     |
+1164 |                     (HardwareAddress::Ethernet(addr), tx_token) => (addr, tx_token),
+     |                     ------------------------------------------- matches all the relevant values
+1165 |                     (_, _) => unreachable!(),
+     |                     ^^^^^^ no value can reach this
+
+warning: unused variable: `repr`
+    --> smoltcp/src/iface/interface/mod.rs:1202:26
+     |
+1202 |             IpRepr::Ipv4(repr) => {
+     |                          ^^^^ help: if this is intentional, prefix it with an underscore: `_repr`
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> smoltcp/src/storage/assembler.rs:330:22
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter {
+    |                      ^^^^^                          ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter<'_> {
+    |                                                                  ++++
+
+warning: `smoltcp` (lib) generated 8 warnings (run `cargo fix --lib -p smoltcp` to apply 6 suggestions)
+   Compiling resolute-arm64-kernel v0.3.0 (/tmp/resolute-arm64-v02-sk977bg6)
+warning: function `rd64` is never used
+  --> src/hal.rs:17:8
+   |
+17 | pub fn rd64(addr: u64) -> u64 {
+   |        ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `resolute-arm64-kernel` (bin "resolute-arm64-kernel") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 3.70s
+ARM64 ROM built: /qa/m3-map-probe.ZUEV32/kernel/resolute-arm64-v02.rom (72776 bytes, kernel 68680 bytes, sha256 1b20fbe6d329aff0edc3216037c6a67b9c4357aaf4534741cf6ccc346cf3d1be)
+16 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:42055/test-key.asc /etc/apt/test.asc SHA256:ca4eb46ddf45959851cabc311afebd1e9e0de36d3c5efcc4fdaa5423d4ff137b
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:42055/bad check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:42055/bad-index check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://10.0.2.2:42055/repo check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ /usr/lib/apt/apt-helper download-file http://10.0.2.2:42055/repo/dists/check/InRelease /tmp/InRelease
+16 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+16 MiB $ apt-get install -y hello-xz hello-zstd
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get install -y hello-stream
+Traceback (most recent call last):
+  File "/work/13-ARM64内核与EL0用户态/verify_arm64_net.py", line 118, in <module>
+    verify(
+    ~~~~~~^
+        os.getenv("QEMU_SYSTEM_AARCH64", "qemu-system-aarch64"), args.rom, args.disk,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args.evidence, args.timeout, args.wide_window, args.ram or (8, 16),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/13-ARM64内核与EL0用户态/verify_arm64_net.py", line 91, in verify
+    t1 = boot(qemu, rom, disk, memory, evidence / f"net-{memory}-boot1.log", initial, timeout)
+  File "/work/13-ARM64内核与EL0用户态/verify_arm64_net.py", line 37, in boot
+    run_cmd(vm, command, rc, marker)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/14-Rust核心系统重写/verify_pure_rust_apt.py", line 157, in run_cmd
+    raise RuntimeError(f"cmd={cmd!r} rc={rc} (want {want_rc}) marker={marker!r}\n{out}")
+RuntimeError: cmd='apt-get install -y hello-stream' rc=125 (want 0) marker='Setting up hello-stream'
+apt-get install -y hello-stream
+Unpacking hello-stream (2.10-1) ...
+mmap virtual range fragmented; requested pages=321, free physical pages=2569
+resolute-dpkg-pure: panic
+

@@ -1,0 +1,105 @@
+$ rm -f /var/cache/apt/archives/hello-resolute*.deb (rc=0)
+rm -f /var/cache/apt/archives/hello-resolute*.deb
+
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:40441/test-key.asc /etc/apt/trusted.gpg.d/test.asc (rc=0)
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:40441/test-key.asc /etc/apt/trusted.gpg.d/test.asc
+
+
+$ echo 'deb [signed-by=/etc/apt/trusted.gpg.d/test.asc] http://10.0.2.2:40441/bad check main' > /etc/apt/sources.list (rc=0)
+echo 'deb [signed-by=/etc/apt/trusted.gpg.d/test.asc] http://10.0.2.2:40441/bad check main' > /etc/apt/sources.list
+
+
+$ apt-get update (rc=100)
+apt-get update
+E: The repository is not signed / BADSIG (invalid signature)
+E: Unable to update package lists
+
+
+$ echo 'deb [signed-by=/etc/apt/trusted.gpg.d/test.asc] http://10.0.2.2:40441/bad-index check main' > /etc/apt/sources.list (rc=0)
+echo 'deb [signed-by=/etc/apt/trusted.gpg.d/test.asc] http://10.0.2.2:40441/bad-index check main' > /etc/apt/sources.list
+
+
+$ apt-get update (rc=100)
+apt-get update
+[GNUPG:] GOODSIG d8e5b13e623524d0
+E: Failed to fetch Packages  Hash Sum mismatch
+E: Unable to update index for main
+E: Unable to update package lists
+
+
+$ echo 'deb [signed-by=/etc/apt/trusted.gpg.d/test.asc] http://10.0.2.2:40441/repo check main' > /etc/apt/sources.list (rc=0)
+echo 'deb [signed-by=/etc/apt/trusted.gpg.d/test.asc] http://10.0.2.2:40441/repo check main' > /etc/apt/sources.list
+
+
+$ apt-get update (rc=0)
+apt-get update
+[GNUPG:] GOODSIG d8e5b13e623524d0
+Reading package lists... Done
+
+
+$ apt-get install -y hello-xz hello-zstd (rc=0)
+apt-get install -y hello-xz hello-zstd
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+Unpacking hello-xz (2.10-1) ...
+Setting up hello-xz (2.10-1) ...
+Unpacking hello-zstd (2.10-1) ...
+Setting up hello-zstd (2.10-1) ...
+
+
+$ apt-get install -y hello-stream (rc=0)
+apt-get install -y hello-stream
+Unpacking hello-stream (2.10-1) ...
+Setting up hello-stream (2.10-1) ...
+
+
+$ sha256sum /usr/share/hello-stream/data (rc=0)
+sha256sum /usr/share/hello-stream/data
+649b90127d74d6d2dfe4f1a143769625e57c8aa4097478cb8762e15a66029435  /usr/share/hello-stream/data
+
+
+$ hello && hello-xz && hello-zstd (rc=0)
+hello && hello-xz && hello-zstd
+Hello, world!
+Hello, world!
+Hello, world!
+
+
+$ apt-cache policy hello-resolute (rc=0)
+apt-cache policy hello-resolute
+hello-resolute:
+  Installed: 2.10-1
+  Candidate: 2.10-1
+
+
+$ echo 'alpha beta' | sed 's/beta/gamma/' | grep gamma (rc=0)
+echo 'alpha beta' | sed 's/beta/gamma/' | grep gamma
+alpha gamma
+
+
+$ sha256sum /usr/bin/hello (rc=0)
+sha256sum /usr/bin/hello
+e08428af4138d0c2547c7cee3ae2622613183490ac65794e43ee9cd318089e33  /usr/bin/hello
+
+
+$ [reboot] hello
+hello && hello-xz && hello-zstd
+Hello, world!
+Hello, world!
+Hello, world!
+
+
+$ [reboot] sha256sum /usr/share/hello-stream/data
+sha256sum /usr/share/hello-stream/data
+649b90127d74d6d2dfe4f1a143769625e57c8aa4097478cb8762e15a66029435  /usr/share/hello-stream/data
+
+
+$ e2fsck -fn
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE: 131/32768 files (0.0% non-contiguous), 2490/131072 blocks
+

@@ -1,0 +1,6 @@
+IRQ statistics for isa-i8259:
+ 0: 973
+ 4: 1
+IRQ statistics for ioapic:
+ 0: 973
+ 4: 1

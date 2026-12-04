@@ -1,0 +1,17 @@
+Asterinas 0.19.0 / Resolute VM v0.9
+AT_EXECFN: /usr/local/bin/vm-status
+PRETTY_NAME="Ubuntu 26.04 LTS"
+MemTotal:	26680 kB
+MemAvailable:	17580 kB
+32 MiB: shell, pipeline and file persistence after clean shutdown.
+PASS minimal (14.0s); qcow2 overlay clean
+48 MiB: orphan reaped, signal triggered recovery, deliberate exit 127 shut down cleanly.
+PASS supervision (14.2s); qcow2 overlay clean
+48 MiB: missing primary shell, recovery console, then restored Rust login.
+PASS recovery (20.1s); qcow2 overlay clean
+low getcpu returned cpu=0 node=0
+VDSO-PASS baseline=false clocks=8 reads=1024 aliases=5
+fast getcpu returned cpu=0 node=0
+VDSO-PASS baseline=false clocks=8 reads=1024 aliases=5
+PASS kernel_abi (32.5s); qcow2 overlay clean
+PASS EFI loader read back exactly; the loader rejected the corrupted ELF before kernel handoff.

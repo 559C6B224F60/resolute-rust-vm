@@ -1,0 +1,3 @@
+PASS pure-rust q35 24 MiB: boot1=0.54s boot2=1.08s, dpkg -i/-P + persist + e2fsck clean
+PASS pure-rust q35 16 MiB: boot1=0.79s boot2=0.56s, dpkg -i/-P + persist + e2fsck clean
+PROBE 12 MiB: floor reached (RuntimeError: boot1.log (12 MiB): EOF: 'echo pure-rust | wc -c\r\r\n')

@@ -1,0 +1,42 @@
+LLVM 19.1.7 host machine verifier and x86 encoder, representative IR.
+The port, serial and halt instruction templates were extracted from compiler/lower_long.rs.
+M04 reset and real-mode objects plus checked fixture objects linked without unresolved symbols or relocations.
+The ROM packer produced a 65,536-byte host fixture. This fixture was not booted.
+Synthetic QMP protocol accepted the expected D and E cases and rejected a nonzero DMA status despite serial D.
+No Rust build or QEMU guest execution was performed.
+
+
+Disassembly of section .dma:
+
+ffff3200 <probe_dma>:
+ffff3200:	xor    %eax,%eax
+ffff3202:	mov    %eax,0x19100
+ffff3207:	movl   $0xa000000,0x19000
+ffff3211:	movl   $0x4000000,0x19004
+ffff321b:	mov    %eax,0x19008
+ffff3220:	movl   $0x910100,0x1900c
+ffff322a:	mov    $0x514,%dx
+ffff322e:	mov    $0x0,%eax
+ffff3233:	out    %eax,(%dx)
+ffff3234:	mov    $0x518,%dx
+ffff3238:	mov    $0x900100,%eax
+ffff323d:	out    %eax,(%dx)
+ffff323e:	mov    $0xfffe7960,%eax
+ffff3243:	cmpl   $0x0,0x19000
+ffff324a:	je     ffff3251 <probe_dma+0x51>
+ffff324c:	inc    %eax
+ffff324d:	jne    ffff3243 <probe_dma+0x43>
+ffff324f:	jmp    ffff326c <probe_dma+0x6c>
+ffff3251:	mov    0x19100,%eax
+ffff3256:	cmp    $0x554d4551,%eax
+ffff325b:	jne    ffff326c <probe_dma+0x6c>
+ffff325d:	movb   $0x44,0x50c
+ffff3264:	mov    $0x3f8,%dx
+ffff3268:	mov    $0x44,%al
+ffff326a:	jmp    ffff3279 <probe_dma+0x79>
+ffff326c:	movb   $0x45,0x50c
+ffff3273:	mov    $0x3f8,%dx
+ffff3277:	mov    $0x45,%al
+ffff3279:	out    %al,(%dx)
+ffff327a:	hlt
+ffff327b:	jmp    ffff327a <probe_dma+0x7a>

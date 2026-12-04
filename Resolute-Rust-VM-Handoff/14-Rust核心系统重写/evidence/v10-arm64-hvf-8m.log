@@ -1,0 +1,33 @@
+$ dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+resolute# 
+
+$ hello
+hello
+Hello, world!
+resolute# 
+
+$ for x in a b; do echo loop:$x; done
+for x in a b; do echo loop:$x; done
+loop:a
+loop:b
+resolute# 
+
+$ echo 'alpha beta' | sed 's/beta/gamma/' | grep gamma
+echo 'alpha beta' | sed 's/beta/gamma/' | grep gamma
+alpha gamma
+resolute# 
+
+$ sha256sum /usr/bin/hello
+sha256sum /usr/bin/hello
+3dff6e04725779258cb6e697ce5e78737c72c775a8e525d2b6692637e7edd1f4  /usr/bin/hello
+resolute# 
+
+$ hello
+hello
+Hello, world!
+resolute# 
+
+PASS macOS Apple Silicon HVF 8 MiB: boot1=0.06s boot2=0.05s (dpkg -i, hello, for loop, sed/grep, sha256sum, reboot persist)

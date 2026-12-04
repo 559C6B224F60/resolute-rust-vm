@@ -1,0 +1,7 @@
+Asterinas 0.19.0 / Resolute VM
+AT_EXECFN: /usr/local/bin/vm-status
+PRETTY_NAME="Ubuntu 26.04 LTS"
+MemTotal:	26644 kB
+MemAvailable:	12200 kB
+32 MiB: shell, pipeline and file persistence after clean shutdown.
+PASS minimal (7.2s); qcow2 overlay clean

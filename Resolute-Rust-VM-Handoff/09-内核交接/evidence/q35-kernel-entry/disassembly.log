@@ -1,0 +1,1323 @@
+
+/workspace/scratch/922038185ff1/work/x86-loader/rom.elf:     file format elf32-i386
+
+
+Disassembly of section .loader:
+
+ffff3200 <load_kernel>:
+ffff3200:	55                   	push   %ebp
+ffff3201:	89 e5                	mov    %esp,%ebp
+ffff3203:	53                   	push   %ebx
+ffff3204:	57                   	push   %edi
+ffff3205:	56                   	push   %esi
+ffff3206:	83 e4 f0             	and    $0xfffffff0,%esp
+ffff3209:	81 ec 90 00 00 00    	sub    $0x90,%esp
+ffff320f:	68 00 70 00 00       	push   $0x7000
+ffff3214:	6a 00                	push   $0x0
+ffff3216:	68 00 90 01 00       	push   $0x19000
+ffff321b:	e8 97 10 00 00       	call   ffff42b7 <memset>
+ffff3220:	83 c4 0c             	add    $0xc,%esp
+ffff3223:	31 c9                	xor    %ecx,%ecx
+ffff3225:	ba 04 00 00 00       	mov    $0x4,%edx
+ffff322a:	68 00 91 01 00       	push   $0x19100
+ffff322f:	e8 fc 03 00 00       	call   ffff3630 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer>
+ffff3234:	83 c4 04             	add    $0x4,%esp
+ffff3237:	85 c0                	test   %eax,%eax
+ffff3239:	0f 85 96 00 00 00    	jne    ffff32d5 <load_kernel+0xd5>
+ffff323f:	a1 00 91 01 00       	mov    0x19100,%eax
+ffff3244:	3d 51 45 4d 55       	cmp    $0x554d4551,%eax
+ffff3249:	0f 85 86 00 00 00    	jne    ffff32d5 <load_kernel+0xd5>
+ffff324f:	b9 19 00 00 00       	mov    $0x19,%ecx
+ffff3254:	ba 04 00 00 00       	mov    $0x4,%edx
+ffff3259:	68 00 b0 01 00       	push   $0x1b000
+ffff325e:	e8 cd 03 00 00       	call   ffff3630 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer>
+ffff3263:	83 c4 04             	add    $0x4,%esp
+ffff3266:	85 c0                	test   %eax,%eax
+ffff3268:	75 6b                	jne    ffff32d5 <load_kernel+0xd5>
+ffff326a:	8b 3d 00 b0 01 00    	mov    0x1b000,%edi
+ffff3270:	0f cf                	bswap  %edi
+ffff3272:	81 ff 00 00 00 04    	cmp    $0x4000000,%edi
+ffff3278:	0f 92 c0             	setb   %al
+ffff327b:	c1 e7 06             	shl    $0x6,%edi
+ffff327e:	8d 77 04             	lea    0x4(%edi),%esi
+ffff3281:	81 fe 05 40 00 00    	cmp    $0x4005,%esi
+ffff3287:	0f 92 c1             	setb   %cl
+ffff328a:	20 c1                	and    %al,%cl
+ffff328c:	80 f9 01             	cmp    $0x1,%cl
+ffff328f:	75 44                	jne    ffff32d5 <load_kernel+0xd5>
+ffff3291:	b9 19 00 00 00       	mov    $0x19,%ecx
+ffff3296:	89 f2                	mov    %esi,%edx
+ffff3298:	68 00 b0 01 00       	push   $0x1b000
+ffff329d:	e8 8e 03 00 00       	call   ffff3630 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer>
+ffff32a2:	83 c4 04             	add    $0x4,%esp
+ffff32a5:	85 c0                	test   %eax,%eax
+ffff32a7:	75 2c                	jne    ffff32d5 <load_kernel+0xd5>
+ffff32a9:	a1 00 b0 01 00       	mov    0x1b000,%eax
+ffff32ae:	0f c8                	bswap  %eax
+ffff32b0:	3d 00 00 00 04       	cmp    $0x4000000,%eax
+ffff32b5:	0f 92 c1             	setb   %cl
+ffff32b8:	c1 e0 06             	shl    $0x6,%eax
+ffff32bb:	39 f8                	cmp    %edi,%eax
+ffff32bd:	0f 94 c0             	sete   %al
+ffff32c0:	20 c8                	and    %cl,%al
+ffff32c2:	3c 01                	cmp    $0x1,%al
+ffff32c4:	75 0f                	jne    ffff32d5 <load_kernel+0xd5>
+ffff32c6:	31 c0                	xor    %eax,%eax
+ffff32c8:	89 44 24 24          	mov    %eax,0x24(%esp)
+ffff32cc:	89 44 24 34          	mov    %eax,0x34(%esp)
+ffff32d0:	83 fe 44             	cmp    $0x44,%esi
+ffff32d3:	73 05                	jae    ffff32da <load_kernel+0xda>
+ffff32d5:	e8 1a 10 00 00       	call   ffff42f4 <load_failure>
+ffff32da:	b9 04 b0 01 00       	mov    $0x1b004,%ecx
+ffff32df:	b8 0c b0 01 00       	mov    $0x1b00c,%eax
+ffff32e4:	89 ce                	mov    %ecx,%esi
+ffff32e6:	83 c1 40             	add    $0x40,%ecx
+ffff32e9:	83 c7 c0             	add    $0xffffffc0,%edi
+ffff32ec:	31 d2                	xor    %edx,%edx
+ffff32ee:	80 3c 10 00          	cmpb   $0x0,(%eax,%edx,1)
+ffff32f2:	74 08                	je     ffff32fc <load_kernel+0xfc>
+ffff32f4:	42                   	inc    %edx
+ffff32f5:	83 fa 38             	cmp    $0x38,%edx
+ffff32f8:	75 f4                	jne    ffff32ee <load_kernel+0xee>
+ffff32fa:	eb d9                	jmp    ffff32d5 <load_kernel+0xd5>
+ffff32fc:	83 fa 08             	cmp    $0x8,%edx
+ffff32ff:	0f 84 dc 00 00 00    	je     ffff33e1 <load_kernel+0x1e1>
+ffff3305:	83 fa 13             	cmp    $0x13,%edx
+ffff3308:	0f 85 88 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff330e:	80 7e 08 6f          	cmpb   $0x6f,0x8(%esi)
+ffff3312:	0f 85 7e 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3318:	80 7e 09 70          	cmpb   $0x70,0x9(%esi)
+ffff331c:	0f 85 74 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3322:	80 7e 0a 74          	cmpb   $0x74,0xa(%esi)
+ffff3326:	0f 85 6a 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff332c:	80 7e 0b 2f          	cmpb   $0x2f,0xb(%esi)
+ffff3330:	0f 85 60 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3336:	80 7e 0c 72          	cmpb   $0x72,0xc(%esi)
+ffff333a:	0f 85 56 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3340:	80 7e 0d 65          	cmpb   $0x65,0xd(%esi)
+ffff3344:	0f 85 4c 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff334a:	80 7e 0e 73          	cmpb   $0x73,0xe(%esi)
+ffff334e:	0f 85 42 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3354:	80 7e 0f 6f          	cmpb   $0x6f,0xf(%esi)
+ffff3358:	0f 85 38 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff335e:	80 7e 10 6c          	cmpb   $0x6c,0x10(%esi)
+ffff3362:	0f 85 2e 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3368:	80 7e 11 75          	cmpb   $0x75,0x11(%esi)
+ffff336c:	0f 85 24 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3372:	80 7e 12 74          	cmpb   $0x74,0x12(%esi)
+ffff3376:	0f 85 1a 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff337c:	80 7e 13 65          	cmpb   $0x65,0x13(%esi)
+ffff3380:	0f 85 10 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3386:	80 7e 14 2f          	cmpb   $0x2f,0x14(%esi)
+ffff338a:	0f 85 06 01 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3390:	80 7e 15 6b          	cmpb   $0x6b,0x15(%esi)
+ffff3394:	0f 85 fc 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff339a:	80 7e 16 65          	cmpb   $0x65,0x16(%esi)
+ffff339e:	0f 85 f2 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff33a4:	80 7e 17 72          	cmpb   $0x72,0x17(%esi)
+ffff33a8:	0f 85 e8 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff33ae:	80 7e 18 6e          	cmpb   $0x6e,0x18(%esi)
+ffff33b2:	0f 85 de 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff33b8:	80 7e 19 65          	cmpb   $0x65,0x19(%esi)
+ffff33bc:	0f 85 d4 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff33c2:	80 7e 1a 6c          	cmpb   $0x6c,0x1a(%esi)
+ffff33c6:	8d 54 24 30          	lea    0x30(%esp),%edx
+ffff33ca:	89 54 24 0c          	mov    %edx,0xc(%esp)
+ffff33ce:	8d 54 24 1c          	lea    0x1c(%esp),%edx
+ffff33d2:	89 54 24 10          	mov    %edx,0x10(%esp)
+ffff33d6:	8d 54 24 24          	lea    0x24(%esp),%edx
+ffff33da:	74 5d                	je     ffff3439 <load_kernel+0x239>
+ffff33dc:	e9 b5 00 00 00       	jmp    ffff3496 <load_kernel+0x296>
+ffff33e1:	80 7e 08 65          	cmpb   $0x65,0x8(%esi)
+ffff33e5:	0f 85 ab 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff33eb:	80 7e 09 74          	cmpb   $0x74,0x9(%esi)
+ffff33ef:	0f 85 a1 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff33f5:	80 7e 0a 63          	cmpb   $0x63,0xa(%esi)
+ffff33f9:	0f 85 97 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff33ff:	80 7e 0b 2f          	cmpb   $0x2f,0xb(%esi)
+ffff3403:	0f 85 8d 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3409:	80 7e 0c 65          	cmpb   $0x65,0xc(%esi)
+ffff340d:	0f 85 83 00 00 00    	jne    ffff3496 <load_kernel+0x296>
+ffff3413:	80 7e 0d 38          	cmpb   $0x38,0xd(%esi)
+ffff3417:	75 7d                	jne    ffff3496 <load_kernel+0x296>
+ffff3419:	80 7e 0e 32          	cmpb   $0x32,0xe(%esi)
+ffff341d:	75 77                	jne    ffff3496 <load_kernel+0x296>
+ffff341f:	80 7e 0f 30          	cmpb   $0x30,0xf(%esi)
+ffff3423:	8d 54 24 60          	lea    0x60(%esp),%edx
+ffff3427:	89 54 24 0c          	mov    %edx,0xc(%esp)
+ffff342b:	8d 54 24 20          	lea    0x20(%esp),%edx
+ffff342f:	89 54 24 10          	mov    %edx,0x10(%esp)
+ffff3433:	8d 54 24 34          	lea    0x34(%esp),%edx
+ffff3437:	75 5d                	jne    ffff3496 <load_kernel+0x296>
+ffff3439:	8b 1e                	mov    (%esi),%ebx
+ffff343b:	89 5c 24 18          	mov    %ebx,0x18(%esp)
+ffff343f:	85 db                	test   %ebx,%ebx
+ffff3441:	0f 84 8e fe ff ff    	je     ffff32d5 <load_kernel+0xd5>
+ffff3447:	0f b7 5e 04          	movzwl 0x4(%esi),%ebx
+ffff344b:	66 c1 c3 08          	rol    $0x8,%bx
+ffff344f:	89 54 24 14          	mov    %edx,0x14(%esp)
+ffff3453:	8d 53 e0             	lea    -0x20(%ebx),%edx
+ffff3456:	0f b7 d2             	movzwl %dx,%edx
+ffff3459:	81 fa e0 3f 00 00    	cmp    $0x3fe0,%edx
+ffff345f:	8b 54 24 14          	mov    0x14(%esp),%edx
+ffff3463:	0f 83 6c fe ff ff    	jae    ffff32d5 <load_kernel+0xd5>
+ffff3469:	66 83 7e 06 00       	cmpw   $0x0,0x6(%esi)
+ffff346e:	0f 85 61 fe ff ff    	jne    ffff32d5 <load_kernel+0xd5>
+ffff3474:	8b 74 24 18          	mov    0x18(%esp),%esi
+ffff3478:	0f ce                	bswap  %esi
+ffff347a:	83 3a 00             	cmpl   $0x0,(%edx)
+ffff347d:	c7 02 01 00 00 00    	movl   $0x1,(%edx)
+ffff3483:	8b 54 24 0c          	mov    0xc(%esp),%edx
+ffff3487:	89 32                	mov    %esi,(%edx)
+ffff3489:	8b 54 24 10          	mov    0x10(%esp),%edx
+ffff348d:	66 89 1a             	mov    %bx,(%edx)
+ffff3490:	0f 85 3f fe ff ff    	jne    ffff32d5 <load_kernel+0xd5>
+ffff3496:	83 c0 40             	add    $0x40,%eax
+ffff3499:	85 ff                	test   %edi,%edi
+ffff349b:	0f 85 43 fe ff ff    	jne    ffff32e4 <load_kernel+0xe4>
+ffff34a1:	83 7c 24 24 01       	cmpl   $0x1,0x24(%esp)
+ffff34a6:	0f 85 29 fe ff ff    	jne    ffff32d5 <load_kernel+0xd5>
+ffff34ac:	83 7c 24 34 01       	cmpl   $0x1,0x34(%esp)
+ffff34b1:	0f 85 1e fe ff ff    	jne    ffff32d5 <load_kernel+0xd5>
+ffff34b7:	0f b7 74 24 1c       	movzwl 0x1c(%esp),%esi
+ffff34bc:	0f b7 4c 24 20       	movzwl 0x20(%esp),%ecx
+ffff34c1:	66 39 ce             	cmp    %cx,%si
+ffff34c4:	0f 84 0b fe ff ff    	je     ffff32d5 <load_kernel+0xd5>
+ffff34ca:	8b 7c 24 30          	mov    0x30(%esp),%edi
+ffff34ce:	8b 5c 24 60          	mov    0x60(%esp),%ebx
+ffff34d2:	83 ff 20             	cmp    $0x20,%edi
+ffff34d5:	0f 92 c0             	setb   %al
+ffff34d8:	81 fb 01 10 00 00    	cmp    $0x1001,%ebx
+ffff34de:	0f 93 c2             	setae  %dl
+ffff34e1:	08 c2                	or     %al,%dl
+ffff34e3:	0f 85 ec fd ff ff    	jne    ffff32d5 <load_kernel+0xd5>
+ffff34e9:	89 da                	mov    %ebx,%edx
+ffff34eb:	68 00 a0 01 00       	push   $0x1a000
+ffff34f0:	e8 3b 01 00 00       	call   ffff3630 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer>
+ffff34f5:	83 c4 04             	add    $0x4,%esp
+ffff34f8:	85 c0                	test   %eax,%eax
+ffff34fa:	0f 85 d5 fd ff ff    	jne    ffff32d5 <load_kernel+0xd5>
+ffff3500:	89 f1                	mov    %esi,%ecx
+ffff3502:	ba 20 00 00 00       	mov    $0x20,%edx
+ffff3507:	68 00 91 01 00       	push   $0x19100
+ffff350c:	e8 1f 01 00 00       	call   ffff3630 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer>
+ffff3511:	83 c4 04             	add    $0x4,%esp
+ffff3514:	85 c0                	test   %eax,%eax
+ffff3516:	0f 85 b9 fd ff ff    	jne    ffff32d5 <load_kernel+0xd5>
+ffff351c:	a1 00 91 01 00       	mov    0x19100,%eax
+ffff3521:	89 44 24 0c          	mov    %eax,0xc(%esp)
+ffff3525:	a1 04 91 01 00       	mov    0x19104,%eax
+ffff352a:	89 44 24 10          	mov    %eax,0x10(%esp)
+ffff352e:	a1 08 91 01 00       	mov    0x19108,%eax
+ffff3533:	89 44 24 14          	mov    %eax,0x14(%esp)
+ffff3537:	a1 0c 91 01 00       	mov    0x1910c,%eax
+ffff353c:	89 44 24 18          	mov    %eax,0x18(%esp)
+ffff3540:	a1 10 91 01 00       	mov    0x19110,%eax
+ffff3545:	89 44 24 2c          	mov    %eax,0x2c(%esp)
+ffff3549:	a1 14 91 01 00       	mov    0x19114,%eax
+ffff354e:	89 44 24 28          	mov    %eax,0x28(%esp)
+ffff3552:	8b 0d 18 91 01 00    	mov    0x19118,%ecx
+ffff3558:	a1 1c 91 01 00       	mov    0x1911c,%eax
+ffff355d:	8d 54 24 60          	lea    0x60(%esp),%edx
+ffff3561:	89 42 1c             	mov    %eax,0x1c(%edx)
+ffff3564:	89 4a 18             	mov    %ecx,0x18(%edx)
+ffff3567:	8b 44 24 28          	mov    0x28(%esp),%eax
+ffff356b:	89 42 14             	mov    %eax,0x14(%edx)
+ffff356e:	8b 44 24 2c          	mov    0x2c(%esp),%eax
+ffff3572:	89 42 10             	mov    %eax,0x10(%edx)
+ffff3575:	8b 44 24 18          	mov    0x18(%esp),%eax
+ffff3579:	89 42 0c             	mov    %eax,0xc(%edx)
+ffff357c:	8b 44 24 14          	mov    0x14(%esp),%eax
+ffff3580:	89 42 08             	mov    %eax,0x8(%edx)
+ffff3583:	8b 44 24 10          	mov    0x10(%esp),%eax
+ffff3587:	89 42 04             	mov    %eax,0x4(%edx)
+ffff358a:	8b 44 24 0c          	mov    0xc(%esp),%eax
+ffff358e:	89 02                	mov    %eax,(%edx)
+ffff3590:	8d 4c 24 34          	lea    0x34(%esp),%ecx
+ffff3594:	53                   	push   %ebx
+ffff3595:	57                   	push   %edi
+ffff3596:	e8 05 01 00 00       	call   ffff36a0 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan>
+ffff359b:	83 c4 08             	add    $0x8,%esp
+ffff359e:	8d 44 24 34          	lea    0x34(%esp),%eax
+ffff35a2:	83 38 01             	cmpl   $0x1,(%eax)
+ffff35a5:	0f 84 2a fd ff ff    	je     ffff32d5 <load_kernel+0xd5>
+ffff35ab:	8b 5c 24 3c          	mov    0x3c(%esp),%ebx
+ffff35af:	8b 44 24 38          	mov    0x38(%esp),%eax
+ffff35b3:	89 44 24 0c          	mov    %eax,0xc(%esp)
+ffff35b7:	8b 44 24 40          	mov    0x40(%esp),%eax
+ffff35bb:	89 44 24 14          	mov    %eax,0x14(%esp)
+ffff35bf:	8b 44 24 44          	mov    0x44(%esp),%eax
+ffff35c3:	89 44 24 10          	mov    %eax,0x10(%esp)
+ffff35c7:	89 f1                	mov    %esi,%ecx
+ffff35c9:	89 fa                	mov    %edi,%edx
+ffff35cb:	ff 74 24 0c          	push   0xc(%esp)
+ffff35cf:	e8 5c 00 00 00       	call   ffff3630 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer>
+ffff35d4:	83 c4 04             	add    $0x4,%esp
+ffff35d7:	85 c0                	test   %eax,%eax
+ffff35d9:	0f 85 f6 fc ff ff    	jne    ffff32d5 <load_kernel+0xd5>
+ffff35df:	8d 7c 24 3c          	lea    0x3c(%esp),%edi
+ffff35e3:	8d 74 24 60          	lea    0x60(%esp),%esi
+ffff35e7:	b9 08 00 00 00       	mov    $0x8,%ecx
+ffff35ec:	f3 a5                	rep movsl %ds:(%esi),%es:(%edi)
+ffff35ee:	31 c0                	xor    %eax,%eax
+ffff35f0:	8b 54 24 0c          	mov    0xc(%esp),%edx
+ffff35f4:	83 f8 20             	cmp    $0x20,%eax
+ffff35f7:	74 12                	je     ffff360b <load_kernel+0x40b>
+ffff35f9:	8a 0c 02             	mov    (%edx,%eax,1),%cl
+ffff35fc:	3a 4c 04 3c          	cmp    0x3c(%esp,%eax,1),%cl
+ffff3600:	8d 40 01             	lea    0x1(%eax),%eax
+ffff3603:	0f 85 cc fc ff ff    	jne    ffff32d5 <load_kernel+0xd5>
+ffff3609:	eb e9                	jmp    ffff35f4 <load_kernel+0x3f4>
+ffff360b:	8b 44 24 14          	mov    0x14(%esp),%eax
+ffff360f:	39 c3                	cmp    %eax,%ebx
+ffff3611:	73 08                	jae    ffff361b <load_kernel+0x41b>
+ffff3613:	c6 03 00             	movb   $0x0,(%ebx)
+ffff3616:	43                   	inc    %ebx
+ffff3617:	39 d8                	cmp    %ebx,%eax
+ffff3619:	75 f8                	jne    ffff3613 <load_kernel+0x413>
+ffff361b:	8b 44 24 10          	mov    0x10(%esp),%eax
+ffff361f:	a3 00 92 01 00       	mov    %eax,0x19200
+ffff3624:	c6 05 ff 8f 01 00 4b 	movb   $0x4b,0x18fff
+ffff362b:	e8 a4 0c 00 00       	call   ffff42d4 <enter_kernel>
+
+ffff3630 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer>:
+ffff3630:	57                   	push   %edi
+ffff3631:	56                   	push   %esi
+ffff3632:	8b 74 24 0c          	mov    0xc(%esp),%esi
+ffff3636:	89 d7                	mov    %edx,%edi
+ffff3638:	f7 df                	neg    %edi
+ffff363a:	b8 03 40 ff ff       	mov    $0xffff4003,%eax
+ffff363f:	39 fe                	cmp    %edi,%esi
+ffff3641:	73 55                	jae    ffff3698 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer+0x68>
+ffff3643:	c1 e1 10             	shl    $0x10,%ecx
+ffff3646:	83 c9 0a             	or     $0xa,%ecx
+ffff3649:	0f c9                	bswap  %ecx
+ffff364b:	89 0d 00 90 01 00    	mov    %ecx,0x19000
+ffff3651:	0f ca                	bswap  %edx
+ffff3653:	89 15 04 90 01 00    	mov    %edx,0x19004
+ffff3659:	c7 05 08 90 01 00 00 	movl   $0x0,0x19008
+ffff3660:	00 00 00 
+ffff3663:	0f ce                	bswap  %esi
+ffff3665:	89 35 0c 90 01 00    	mov    %esi,0x1900c
+ffff366b:	e8 4c 0c 00 00       	call   ffff42bc <fwcfg_kick>
+ffff3670:	b8 a1 86 01 00       	mov    $0x186a1,%eax
+ffff3675:	48                   	dec    %eax
+ffff3676:	74 17                	je     ffff368f <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer+0x5f>
+ffff3678:	8b 0d 00 90 01 00    	mov    0x19000,%ecx
+ffff367e:	85 c9                	test   %ecx,%ecx
+ffff3680:	74 14                	je     ffff3696 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer+0x66>
+ffff3682:	0f ba e1 18          	bt     $0x18,%ecx
+ffff3686:	73 ed                	jae    ffff3675 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer+0x45>
+ffff3688:	b8 f3 3f ff ff       	mov    $0xffff3ff3,%eax
+ffff368d:	eb 09                	jmp    ffff3698 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer+0x68>
+ffff368f:	b8 e1 3f ff ff       	mov    $0xffff3fe1,%eax
+ffff3694:	eb 02                	jmp    ffff3698 <_RNvCsceiaSCaNhMR_21resolute_guest_loader8transfer+0x68>
+ffff3696:	31 c0                	xor    %eax,%eax
+ffff3698:	5e                   	pop    %esi
+ffff3699:	5f                   	pop    %edi
+ffff369a:	c3                   	ret
+
+ffff369b <_RNvCslvFH3iBraEs_7___rustc17rust_begin_unwind>:
+ffff369b:	e8 54 0c 00 00       	call   ffff42f4 <load_failure>
+
+ffff36a0 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan>:
+ffff36a0:	55                   	push   %ebp
+ffff36a1:	53                   	push   %ebx
+ffff36a2:	57                   	push   %edi
+ffff36a3:	56                   	push   %esi
+ffff36a4:	81 ec 04 01 00 00    	sub    $0x104,%esp
+ffff36aa:	89 cd                	mov    %ecx,%ebp
+ffff36ac:	81 3a 02 b0 ad 1b    	cmpl   $0x1badb002,(%edx)
+ffff36b2:	b8 27 00 00 00       	mov    $0x27,%eax
+ffff36b7:	b9 43 40 ff ff       	mov    $0xffff4043,%ecx
+ffff36bc:	0f 85 84 00 00 00    	jne    ffff3746 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xa6>
+ffff36c2:	81 7a 04 03 00 01 00 	cmpl   $0x10003,0x4(%edx)
+ffff36c9:	75 7b                	jne    ffff3746 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xa6>
+ffff36cb:	81 7a 08 fb 4f 51 e4 	cmpl   $0xe4514ffb,0x8(%edx)
+ffff36d2:	75 72                	jne    ffff3746 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xa6>
+ffff36d4:	8b 5a 0c             	mov    0xc(%edx),%ebx
+ffff36d7:	8b 42 10             	mov    0x10(%edx),%eax
+ffff36da:	39 d8                	cmp    %ebx,%eax
+ffff36dc:	0f 95 c1             	setne  %cl
+ffff36df:	3d 00 00 10 00       	cmp    $0x100000,%eax
+ffff36e4:	0f 92 c0             	setb   %al
+ffff36e7:	08 c8                	or     %cl,%al
+ffff36e9:	b8 29 00 00 00       	mov    $0x29,%eax
+ffff36ee:	b9 1a 40 ff ff       	mov    $0xffff401a,%ecx
+ffff36f3:	75 51                	jne    ffff3746 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xa6>
+ffff36f5:	8b 7a 14             	mov    0x14(%edx),%edi
+ffff36f8:	8b b4 24 18 01 00 00 	mov    0x118(%esp),%esi
+ffff36ff:	01 de                	add    %ebx,%esi
+ffff3701:	89 5c 24 30          	mov    %ebx,0x30(%esp)
+ffff3705:	39 de                	cmp    %ebx,%esi
+ffff3707:	0f 92 c3             	setb   %bl
+ffff370a:	39 fe                	cmp    %edi,%esi
+ffff370c:	0f 95 c7             	setne  %bh
+ffff370f:	08 df                	or     %bl,%bh
+ffff3711:	75 33                	jne    ffff3746 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xa6>
+ffff3713:	89 fe                	mov    %edi,%esi
+ffff3715:	8b 7a 18             	mov    0x18(%edx),%edi
+ffff3718:	39 fe                	cmp    %edi,%esi
+ffff371a:	0f 97 c3             	seta   %bl
+ffff371d:	89 7c 24 50          	mov    %edi,0x50(%esp)
+ffff3721:	81 ff 00 00 00 10    	cmp    $0x10000000,%edi
+ffff3727:	0f 93 c7             	setae  %bh
+ffff372a:	08 df                	or     %bl,%bh
+ffff372c:	75 18                	jne    ffff3746 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xa6>
+ffff372e:	8b 5a 1c             	mov    0x1c(%edx),%ebx
+ffff3731:	8b 54 24 30          	mov    0x30(%esp),%edx
+ffff3735:	83 c2 20             	add    $0x20,%edx
+ffff3738:	39 d3                	cmp    %edx,%ebx
+ffff373a:	0f 93 c2             	setae  %dl
+ffff373d:	39 f3                	cmp    %esi,%ebx
+ffff373f:	0f 92 c6             	setb   %dh
+ffff3742:	84 f2                	test   %dh,%dl
+ffff3744:	75 18                	jne    ffff375e <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xbe>
+ffff3746:	89 4d 04             	mov    %ecx,0x4(%ebp)
+ffff3749:	89 45 08             	mov    %eax,0x8(%ebp)
+ffff374c:	c7 45 00 01 00 00 00 	movl   $0x1,0x0(%ebp)
+ffff3753:	81 c4 04 01 00 00    	add    $0x104,%esp
+ffff3759:	5e                   	pop    %esi
+ffff375a:	5f                   	pop    %edi
+ffff375b:	5b                   	pop    %ebx
+ffff375c:	5d                   	pop    %ebp
+ffff375d:	c3                   	ret
+ffff375e:	8b 8c 24 1c 01 00 00 	mov    0x11c(%esp),%ecx
+ffff3765:	69 c1 cd cc cc cc    	imul   $0xcccccccd,%ecx,%eax
+ffff376b:	c1 c8 02             	ror    $0x2,%eax
+ffff376e:	3d cd cc cc 0c       	cmp    $0xccccccd,%eax
+ffff3773:	0f 92 c0             	setb   %al
+ffff3776:	89 4c 24 3c          	mov    %ecx,0x3c(%esp)
+ffff377a:	81 c1 a4 f2 ff ff    	add    $0xfffff2a4,%ecx
+ffff3780:	81 f9 a5 f2 ff ff    	cmp    $0xfffff2a5,%ecx
+ffff3786:	0f 93 c1             	setae  %cl
+ffff3789:	84 c8                	test   %cl,%al
+ffff378b:	75 10                	jne    ffff379d <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xfd>
+ffff378d:	c7 45 04 86 41 ff ff 	movl   $0xffff4186,0x4(%ebp)
+ffff3794:	c7 45 08 20 00 00 00 	movl   $0x20,0x8(%ebp)
+ffff379b:	eb af                	jmp    ffff374c <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xac>
+ffff379d:	e8 37 07 00 00       	call   ffff3ed9 <_RNvNtNtCs2E2LQGM9C6u_4core5slice6memchr14memchr_aligned>
+ffff37a2:	85 c0                	test   %eax,%eax
+ffff37a4:	74 10                	je     ffff37b6 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x116>
+ffff37a6:	c7 45 04 63 41 ff ff 	movl   $0xffff4163,0x4(%ebp)
+ffff37ad:	c7 45 08 23 00 00 00 	movl   $0x23,0x8(%ebp)
+ffff37b4:	eb 96                	jmp    ffff374c <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xac>
+ffff37b6:	c7 44 24 38 00 a0 01 	movl   $0x1a000,0x38(%esp)
+ffff37bd:	00 
+ffff37be:	31 c0                	xor    %eax,%eax
+ffff37c0:	c7 44 24 08 00 00 00 	movl   $0x0,0x8(%esp)
+ffff37c7:	00 
+ffff37c8:	8b 8c 24 1c 01 00 00 	mov    0x11c(%esp),%ecx
+ffff37cf:	89 4c 24 4c          	mov    %ecx,0x4c(%esp)
+ffff37d3:	c7 44 24 18 00 00 00 	movl   $0x0,0x18(%esp)
+ffff37da:	00 
+ffff37db:	c7 44 24 34 00 00 00 	movl   $0x0,0x34(%esp)
+ffff37e2:	00 
+ffff37e3:	c7 44 24 40 00 00 00 	movl   $0x0,0x40(%esp)
+ffff37ea:	00 
+ffff37eb:	c7 44 24 44 00 00 00 	movl   $0x0,0x44(%esp)
+ffff37f2:	00 
+ffff37f3:	c7 44 24 48 00 00 00 	movl   $0x0,0x48(%esp)
+ffff37fa:	00 
+ffff37fb:	89 6c 24 2c          	mov    %ebp,0x2c(%esp)
+ffff37ff:	89 74 24 58          	mov    %esi,0x58(%esp)
+ffff3803:	89 5c 24 54          	mov    %ebx,0x54(%esp)
+ffff3807:	b9 02 00 00 00       	mov    $0x2,%ecx
+ffff380c:	83 7c 24 4c 14       	cmpl   $0x14,0x4c(%esp)
+ffff3811:	73 0a                	jae    ffff381d <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x17d>
+ffff3813:	89 44 24 28          	mov    %eax,0x28(%esp)
+ffff3817:	8d 54 24 60          	lea    0x60(%esp),%edx
+ffff381b:	eb 67                	jmp    ffff3884 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x1e4>
+ffff381d:	8b 4c 24 38          	mov    0x38(%esp),%ecx
+ffff3821:	8b 71 0c             	mov    0xc(%ecx),%esi
+ffff3824:	8b 51 08             	mov    0x8(%ecx),%edx
+ffff3827:	8b 49 10             	mov    0x10(%ecx),%ecx
+ffff382a:	c7 44 24 08 00 00 00 	movl   $0x0,0x8(%esp)
+ffff3831:	00 
+ffff3832:	89 54 24 04          	mov    %edx,0x4(%esp)
+ffff3836:	89 34 24             	mov    %esi,(%esp)
+ffff3839:	09 f2                	or     %esi,%edx
+ffff383b:	74 28                	je     ffff3865 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x1c5>
+ffff383d:	85 c9                	test   %ecx,%ecx
+ffff383f:	74 24                	je     ffff3865 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x1c5>
+ffff3841:	8b 54 24 38          	mov    0x38(%esp),%edx
+ffff3845:	8b 3a                	mov    (%edx),%edi
+ffff3847:	8b 72 04             	mov    0x4(%edx),%esi
+ffff384a:	89 7c 24 0c          	mov    %edi,0xc(%esp)
+ffff384e:	01 7c 24 04          	add    %edi,0x4(%esp)
+ffff3852:	11 34 24             	adc    %esi,(%esp)
+ffff3855:	ba 00 00 00 00       	mov    $0x0,%edx
+ffff385a:	72 0b                	jb     ffff3867 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x1c7>
+ffff385c:	89 74 24 08          	mov    %esi,0x8(%esp)
+ffff3860:	31 d2                	xor    %edx,%edx
+ffff3862:	42                   	inc    %edx
+ffff3863:	eb 02                	jmp    ffff3867 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x1c7>
+ffff3865:	31 d2                	xor    %edx,%edx
+ffff3867:	83 44 24 38 14       	addl   $0x14,0x38(%esp)
+ffff386c:	83 44 24 4c ec       	addl   $0xffffffec,0x4c(%esp)
+ffff3871:	8d 70 01             	lea    0x1(%eax),%esi
+ffff3874:	89 74 24 28          	mov    %esi,0x28(%esp)
+ffff3878:	89 54 24 60          	mov    %edx,0x60(%esp)
+ffff387c:	8d 54 24 5c          	lea    0x5c(%esp),%edx
+ffff3880:	89 44 24 1c          	mov    %eax,0x1c(%esp)
+ffff3884:	89 0a                	mov    %ecx,(%edx)
+ffff3886:	8b 44 24 60          	mov    0x60(%esp),%eax
+ffff388a:	83 f8 02             	cmp    $0x2,%eax
+ffff388d:	0f 84 c4 01 00 00    	je     ffff3a57 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x3b7>
+ffff3893:	a8 01                	test   $0x1,%al
+ffff3895:	0f 84 04 02 00 00    	je     ffff3a9f <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x3ff>
+ffff389b:	8b 7c 24 5c          	mov    0x5c(%esp),%edi
+ffff389f:	83 7c 24 1c 00       	cmpl   $0x0,0x1c(%esp)
+ffff38a4:	0f 84 ae 00 00 00    	je     ffff3958 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x2b8>
+ffff38aa:	8b 44 24 1c          	mov    0x1c(%esp),%eax
+ffff38ae:	8d 48 ff             	lea    -0x1(%eax),%ecx
+ffff38b1:	ba 00 a0 01 00       	mov    $0x1a000,%edx
+ffff38b6:	8b 9c 24 1c 01 00 00 	mov    0x11c(%esp),%ebx
+ffff38bd:	89 7c 24 10          	mov    %edi,0x10(%esp)
+ffff38c1:	83 eb 14             	sub    $0x14,%ebx
+ffff38c4:	0f 82 8e 00 00 00    	jb     ffff3958 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x2b8>
+ffff38ca:	89 4c 24 24          	mov    %ecx,0x24(%esp)
+ffff38ce:	8b 72 0c             	mov    0xc(%edx),%esi
+ffff38d1:	8b 7a 08             	mov    0x8(%edx),%edi
+ffff38d4:	31 c0                	xor    %eax,%eax
+ffff38d6:	89 f9                	mov    %edi,%ecx
+ffff38d8:	09 f1                	or     %esi,%ecx
+ffff38da:	74 4a                	je     ffff3926 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x286>
+ffff38dc:	c6 44 24 14 02       	movb   $0x2,0x14(%esp)
+ffff38e1:	83 7a 10 00          	cmpl   $0x0,0x10(%edx)
+ffff38e5:	74 4a                	je     ffff3931 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x291>
+ffff38e7:	8b 2a                	mov    (%edx),%ebp
+ffff38e9:	8b 4a 04             	mov    0x4(%edx),%ecx
+ffff38ec:	01 ef                	add    %ebp,%edi
+ffff38ee:	11 ce                	adc    %ecx,%esi
+ffff38f0:	31 c0                	xor    %eax,%eax
+ffff38f2:	89 6c 24 20          	mov    %ebp,0x20(%esp)
+ffff38f6:	39 ef                	cmp    %ebp,%edi
+ffff38f8:	89 f5                	mov    %esi,%ebp
+ffff38fa:	19 cd                	sbb    %ecx,%ebp
+ffff38fc:	72 2f                	jb     ffff392d <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x28d>
+ffff38fe:	39 7c 24 0c          	cmp    %edi,0xc(%esp)
+ffff3902:	8b 7c 24 08          	mov    0x8(%esp),%edi
+ffff3906:	19 f7                	sbb    %esi,%edi
+ffff3908:	8b 6c 24 2c          	mov    0x2c(%esp),%ebp
+ffff390c:	73 23                	jae    ffff3931 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x291>
+ffff390e:	8b 44 24 20          	mov    0x20(%esp),%eax
+ffff3912:	3b 44 24 04          	cmp    0x4(%esp),%eax
+ffff3916:	1b 0c 24             	sbb    (%esp),%ecx
+ffff3919:	0f 92 c0             	setb   %al
+ffff391c:	b1 02                	mov    $0x2,%cl
+ffff391e:	28 c1                	sub    %al,%cl
+ffff3920:	88 4c 24 14          	mov    %cl,0x14(%esp)
+ffff3924:	eb 0b                	jmp    ffff3931 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x291>
+ffff3926:	c6 44 24 14 02       	movb   $0x2,0x14(%esp)
+ffff392b:	eb 04                	jmp    ffff3931 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x291>
+ffff392d:	8b 6c 24 2c          	mov    0x2c(%esp),%ebp
+ffff3931:	8b 4c 24 24          	mov    0x24(%esp),%ecx
+ffff3935:	83 e9 01             	sub    $0x1,%ecx
+ffff3938:	8b 7c 24 10          	mov    0x10(%esp),%edi
+ffff393c:	72 04                	jb     ffff3942 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x2a2>
+ffff393e:	8a 44 24 14          	mov    0x14(%esp),%al
+ffff3942:	83 c2 14             	add    $0x14,%edx
+ffff3945:	3c 02                	cmp    $0x2,%al
+ffff3947:	0f 84 74 ff ff ff    	je     ffff38c1 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x221>
+ffff394d:	0f b6 c0             	movzbl %al,%eax
+ffff3950:	85 c0                	test   %eax,%eax
+ffff3952:	0f 85 f0 00 00 00    	jne    ffff3a48 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x3a8>
+ffff3958:	ba ff fb 09 00       	mov    $0x9fbff,%edx
+ffff395d:	8b 74 24 0c          	mov    0xc(%esp),%esi
+ffff3961:	39 f2                	cmp    %esi,%edx
+ffff3963:	b8 00 00 00 00       	mov    $0x0,%eax
+ffff3968:	8b 5c 24 08          	mov    0x8(%esp),%ebx
+ffff396c:	19 d8                	sbb    %ebx,%eax
+ffff396e:	0f 92 c0             	setb   %al
+ffff3971:	83 ff 01             	cmp    $0x1,%edi
+ffff3974:	0f 94 c1             	sete   %cl
+ffff3977:	08 c1                	or     %al,%cl
+ffff3979:	80 f9 01             	cmp    $0x1,%cl
+ffff397c:	0f 85 2c 01 00 00    	jne    ffff3aae <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x40e>
+ffff3982:	89 f8                	mov    %edi,%eax
+ffff3984:	83 f0 01             	xor    $0x1,%eax
+ffff3987:	89 f1                	mov    %esi,%ecx
+ffff3989:	09 d9                	or     %ebx,%ecx
+ffff398b:	3b 54 24 04          	cmp    0x4(%esp),%edx
+ffff398f:	ba 00 00 00 00       	mov    $0x0,%edx
+ffff3994:	1b 14 24             	sbb    (%esp),%edx
+ffff3997:	0f 92 c2             	setb   %dl
+ffff399a:	09 c1                	or     %eax,%ecx
+ffff399c:	0f 94 c1             	sete   %cl
+ffff399f:	20 d1                	and    %dl,%cl
+ffff39a1:	83 f7 01             	xor    $0x1,%edi
+ffff39a4:	75 77                	jne    ffff3a1d <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x37d>
+ffff39a6:	81 fe 01 00 10 00    	cmp    $0x100001,%esi
+ffff39ac:	89 d8                	mov    %ebx,%eax
+ffff39ae:	ba 00 00 00 00       	mov    $0x0,%edx
+ffff39b3:	19 d0                	sbb    %edx,%eax
+ffff39b5:	0f 92 c5             	setb   %ch
+ffff39b8:	b8 00 00 10 00       	mov    $0x100000,%eax
+ffff39bd:	8b 54 24 04          	mov    0x4(%esp),%edx
+ffff39c1:	39 d0                	cmp    %edx,%eax
+ffff39c3:	b8 00 00 00 00       	mov    $0x0,%eax
+ffff39c8:	8b 34 24             	mov    (%esp),%esi
+ffff39cb:	19 f0                	sbb    %esi,%eax
+ffff39cd:	89 d0                	mov    %edx,%eax
+ffff39cf:	89 f2                	mov    %esi,%edx
+ffff39d1:	0f 92 c3             	setb   %bl
+ffff39d4:	05 00 00 f0 ff       	add    $0xfff00000,%eax
+ffff39d9:	83 d2 ff             	adc    $0xffffffff,%edx
+ffff39dc:	84 dd                	test   %bl,%ch
+ffff39de:	74 0f                	je     ffff39ef <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x34f>
+ffff39e0:	0f ac d0 0a          	shrd   $0xa,%edx,%eax
+ffff39e4:	c1 ea 0a             	shr    $0xa,%edx
+ffff39e7:	89 54 24 44          	mov    %edx,0x44(%esp)
+ffff39eb:	89 44 24 40          	mov    %eax,0x40(%esp)
+ffff39ef:	8b 44 24 30          	mov    0x30(%esp),%eax
+ffff39f3:	3b 44 24 0c          	cmp    0xc(%esp),%eax
+ffff39f7:	b8 00 00 00 00       	mov    $0x0,%eax
+ffff39fc:	1b 44 24 08          	sbb    0x8(%esp),%eax
+ffff3a00:	72 1b                	jb     ffff3a1d <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x37d>
+ffff3a02:	8b 44 24 04          	mov    0x4(%esp),%eax
+ffff3a06:	3b 44 24 50          	cmp    0x50(%esp),%eax
+ffff3a0a:	8b 04 24             	mov    (%esp),%eax
+ffff3a0d:	83 d8 00             	sbb    $0x0,%eax
+ffff3a10:	0f 93 c0             	setae  %al
+ffff3a13:	8b 54 24 34          	mov    0x34(%esp),%edx
+ffff3a17:	08 c2                	or     %al,%dl
+ffff3a19:	89 54 24 34          	mov    %edx,0x34(%esp)
+ffff3a1d:	8b 44 24 18          	mov    0x18(%esp),%eax
+ffff3a21:	8b 54 24 28          	mov    0x28(%esp),%edx
+ffff3a25:	08 c8                	or     %cl,%al
+ffff3a27:	89 44 24 18          	mov    %eax,0x18(%esp)
+ffff3a2b:	b8 00 00 10 00       	mov    $0x100000,%eax
+ffff3a30:	3b 44 24 04          	cmp    0x4(%esp),%eax
+ffff3a34:	b8 00 00 00 00       	mov    $0x0,%eax
+ffff3a39:	1b 04 24             	sbb    (%esp),%eax
+ffff3a3c:	83 54 24 48 00       	adcl   $0x0,0x48(%esp)
+ffff3a41:	89 d0                	mov    %edx,%eax
+ffff3a43:	e9 bf fd ff ff       	jmp    ffff3807 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x167>
+ffff3a48:	b8 1f 00 00 00       	mov    $0x1f,%eax
+ffff3a4d:	b9 44 41 ff ff       	mov    $0xffff4144,%ecx
+ffff3a52:	e9 ef fc ff ff       	jmp    ffff3746 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xa6>
+ffff3a57:	8b 44 24 18          	mov    0x18(%esp),%eax
+ffff3a5b:	22 44 24 34          	and    0x34(%esp),%al
+ffff3a5f:	a8 01                	test   $0x1,%al
+ffff3a61:	8b 4c 24 48          	mov    0x48(%esp),%ecx
+ffff3a65:	74 56                	je     ffff3abd <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x41d>
+ffff3a67:	c1 e1 03             	shl    $0x3,%ecx
+ffff3a6a:	8d 94 49 d8 00 00 00 	lea    0xd8(%ecx,%ecx,2),%edx
+ffff3a71:	8d 84 49 38 01 00 00 	lea    0x138(%ecx,%ecx,2),%eax
+ffff3a78:	39 d0                	cmp    %edx,%eax
+ffff3a7a:	8d bc 49 39 01 00 00 	lea    0x139(%ecx,%ecx,2),%edi
+ffff3a81:	b8 1f 00 00 00       	mov    $0x1f,%eax
+ffff3a86:	72 02                	jb     ffff3a8a <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x3ea>
+ffff3a88:	89 f8                	mov    %edi,%eax
+ffff3a8a:	73 44                	jae    ffff3ad0 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x430>
+ffff3a8c:	c7 45 04 9f 40 ff ff 	movl   $0xffff409f,0x4(%ebp)
+ffff3a93:	c7 45 08 1f 00 00 00 	movl   $0x1f,0x8(%ebp)
+ffff3a9a:	e9 ad fc ff ff       	jmp    ffff374c <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xac>
+ffff3a9f:	b8 13 00 00 00       	mov    $0x13,%eax
+ffff3aa4:	b9 fe 40 ff ff       	mov    $0xffff40fe,%ecx
+ffff3aa9:	e9 98 fc ff ff       	jmp    ffff3746 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xa6>
+ffff3aae:	b8 33 00 00 00       	mov    $0x33,%eax
+ffff3ab3:	b9 11 41 ff ff       	mov    $0xffff4111,%ecx
+ffff3ab8:	e9 89 fc ff ff       	jmp    ffff3746 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xa6>
+ffff3abd:	c7 45 04 6a 40 ff ff 	movl   $0xffff406a,0x4(%ebp)
+ffff3ac4:	c7 45 08 35 00 00 00 	movl   $0x35,0x8(%ebp)
+ffff3acb:	e9 7c fc ff ff       	jmp    ffff374c <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xac>
+ffff3ad0:	81 ff ef 0f 00 00    	cmp    $0xfef,%edi
+ffff3ad6:	76 13                	jbe    ffff3aeb <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x44b>
+ffff3ad8:	c7 45 04 cf 40 ff ff 	movl   $0xffff40cf,0x4(%ebp)
+ffff3adf:	c7 45 08 2f 00 00 00 	movl   $0x2f,0x8(%ebp)
+ffff3ae6:	e9 61 fc ff ff       	jmp    ffff374c <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xac>
+ffff3aeb:	89 54 24 20          	mov    %edx,0x20(%esp)
+ffff3aef:	89 44 24 10          	mov    %eax,0x10(%esp)
+ffff3af3:	83 7c 24 44 00       	cmpl   $0x0,0x44(%esp)
+ffff3af8:	0f 85 d4 00 00 00    	jne    ffff3bd2 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x532>
+ffff3afe:	8d 2c 49             	lea    (%ecx,%ecx,2),%ebp
+ffff3b01:	8d 5c 49 60          	lea    0x60(%ecx,%ecx,2),%ebx
+ffff3b05:	31 f6                	xor    %esi,%esi
+ffff3b07:	68 00 10 00 00       	push   $0x1000
+ffff3b0c:	56                   	push   %esi
+ffff3b0d:	68 00 80 01 00       	push   $0x18000
+ffff3b12:	e8 a0 07 00 00       	call   ffff42b7 <memset>
+ffff3b17:	83 c4 0c             	add    $0xc,%esp
+ffff3b1a:	81 c5 d8 80 01 00    	add    $0x180d8,%ebp
+ffff3b20:	81 cf 00 80 01 00    	or     $0x18000,%edi
+ffff3b26:	c7 44 24 64 07 00 00 	movl   $0x7,0x64(%esp)
+ffff3b2d:	00 
+ffff3b2e:	89 74 24 68          	mov    %esi,0x68(%esp)
+ffff3b32:	c7 44 24 6c 45 02 00 	movl   $0x245,0x6c(%esp)
+ffff3b39:	00 
+ffff3b3a:	c7 44 24 70 04 00 00 	movl   $0x4,0x70(%esp)
+ffff3b41:	00 
+ffff3b42:	c7 44 24 74 7f 02 00 	movl   $0x27f,0x74(%esp)
+ffff3b49:	00 
+ffff3b4a:	c7 44 24 78 08 00 00 	movl   $0x8,0x78(%esp)
+ffff3b51:	00 
+ffff3b52:	8b 44 24 40          	mov    0x40(%esp),%eax
+ffff3b56:	89 44 24 7c          	mov    %eax,0x7c(%esp)
+ffff3b5a:	c7 84 24 80 00 00 00 	movl   $0x10,0x80(%esp)
+ffff3b61:	10 00 00 00 
+ffff3b65:	89 ac 24 84 00 00 00 	mov    %ebp,0x84(%esp)
+ffff3b6c:	c7 84 24 88 00 00 00 	movl   $0x2c,0x88(%esp)
+ffff3b73:	2c 00 00 00 
+ffff3b77:	89 9c 24 8c 00 00 00 	mov    %ebx,0x8c(%esp)
+ffff3b7e:	c7 84 24 90 00 00 00 	movl   $0x30,0x90(%esp)
+ffff3b85:	30 00 00 00 
+ffff3b89:	c7 84 24 94 00 00 00 	movl   $0x18078,0x94(%esp)
+ffff3b90:	78 80 01 00 
+ffff3b94:	c7 84 24 98 00 00 00 	movl   $0x40,0x98(%esp)
+ffff3b9b:	40 00 00 00 
+ffff3b9f:	89 bc 24 9c 00 00 00 	mov    %edi,0x9c(%esp)
+ffff3ba6:	b8 f9 ff ff ff       	mov    $0xfffffff9,%eax
+ffff3bab:	85 c0                	test   %eax,%eax
+ffff3bad:	74 40                	je     ffff3bef <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x54f>
+ffff3baf:	8b 8c c4 a0 00 00 00 	mov    0xa0(%esp,%eax,8),%ecx
+ffff3bb6:	81 f9 fd 0f 00 00    	cmp    $0xffd,%ecx
+ffff3bbc:	0f 83 e1 02 00 00    	jae    ffff3ea3 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x803>
+ffff3bc2:	8b 94 c4 a4 00 00 00 	mov    0xa4(%esp,%eax,8),%edx
+ffff3bc9:	89 91 00 80 01 00    	mov    %edx,0x18000(%ecx)
+ffff3bcf:	40                   	inc    %eax
+ffff3bd0:	eb d9                	jmp    ffff3bab <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x50b>
+ffff3bd2:	8b 44 24 2c          	mov    0x2c(%esp),%eax
+ffff3bd6:	c7 40 04 5a 3f ff ff 	movl   $0xffff3f5a,0x4(%eax)
+ffff3bdd:	c7 40 08 27 00 00 00 	movl   $0x27,0x8(%eax)
+ffff3be4:	c7 00 01 00 00 00    	movl   $0x1,(%eax)
+ffff3bea:	e9 64 fb ff ff       	jmp    ffff3753 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xb3>
+ffff3bef:	8b bc 24 1c 01 00 00 	mov    0x11c(%esp),%edi
+ffff3bf6:	8d 87 00 a0 01 00    	lea    0x1a000(%edi),%eax
+ffff3bfc:	31 c9                	xor    %ecx,%ecx
+ffff3bfe:	41                   	inc    %ecx
+ffff3bff:	8d 5c 24 6c          	lea    0x6c(%esp),%ebx
+ffff3c03:	89 4b f4             	mov    %ecx,-0xc(%ebx)
+ffff3c06:	31 ed                	xor    %ebp,%ebp
+ffff3c08:	89 6b f8             	mov    %ebp,-0x8(%ebx)
+ffff3c0b:	c7 43 fc 04 00 00 00 	movl   $0x4,-0x4(%ebx)
+ffff3c12:	89 6b 04             	mov    %ebp,0x4(%ebx)
+ffff3c15:	89 2b                	mov    %ebp,(%ebx)
+ffff3c17:	89 6b 0c             	mov    %ebp,0xc(%ebx)
+ffff3c1a:	ba 00 80 01 00       	mov    $0x18000,%edx
+ffff3c1f:	89 53 08             	mov    %edx,0x8(%ebx)
+ffff3c22:	89 4b 10             	mov    %ecx,0x10(%ebx)
+ffff3c25:	89 6b 18             	mov    %ebp,0x18(%ebx)
+ffff3c28:	89 53 14             	mov    %edx,0x14(%ebx)
+ffff3c2b:	89 6b 20             	mov    %ebp,0x20(%ebx)
+ffff3c2e:	ba 00 90 01 00       	mov    $0x19000,%edx
+ffff3c33:	89 53 1c             	mov    %edx,0x1c(%ebx)
+ffff3c36:	be 02 00 00 00       	mov    $0x2,%esi
+ffff3c3b:	89 73 24             	mov    %esi,0x24(%ebx)
+ffff3c3e:	89 6b 2c             	mov    %ebp,0x2c(%ebx)
+ffff3c41:	89 53 28             	mov    %edx,0x28(%ebx)
+ffff3c44:	89 6b 34             	mov    %ebp,0x34(%ebx)
+ffff3c47:	ba 00 fc 09 00       	mov    $0x9fc00,%edx
+ffff3c4c:	89 53 30             	mov    %edx,0x30(%ebx)
+ffff3c4f:	89 4b 38             	mov    %ecx,0x38(%ebx)
+ffff3c52:	89 6b 40             	mov    %ebp,0x40(%ebx)
+ffff3c55:	89 53 3c             	mov    %edx,0x3c(%ebx)
+ffff3c58:	89 6b 48             	mov    %ebp,0x48(%ebx)
+ffff3c5b:	c7 43 44 00 00 10 00 	movl   $0x100000,0x44(%ebx)
+ffff3c62:	89 73 4c             	mov    %esi,0x4c(%ebx)
+ffff3c65:	89 73 50             	mov    %esi,0x50(%ebx)
+ffff3c68:	89 73 68             	mov    %esi,0x68(%ebx)
+ffff3c6b:	b9 00 a0 01 00       	mov    $0x1a000,%ecx
+ffff3c70:	c7 44 24 24 00 a0 01 	movl   $0x1a000,0x24(%esp)
+ffff3c77:	00 
+ffff3c78:	89 8b 80 00 00 00    	mov    %ecx,0x80(%ebx)
+ffff3c7e:	89 bb 84 00 00 00    	mov    %edi,0x84(%ebx)
+ffff3c84:	89 83 88 00 00 00    	mov    %eax,0x88(%ebx)
+ffff3c8a:	89 ab 8c 00 00 00    	mov    %ebp,0x8c(%ebx)
+ffff3c90:	c7 83 90 00 00 00 14 	movl   $0x14,0x90(%ebx)
+ffff3c97:	00 00 00 
+ffff3c9a:	c7 44 24 1c 00 00 00 	movl   $0x0,0x1c(%esp)
+ffff3ca1:	00 
+ffff3ca2:	89 ab 94 00 00 00    	mov    %ebp,0x94(%ebx)
+ffff3ca8:	b0 01                	mov    $0x1,%al
+ffff3caa:	89 44 24 08          	mov    %eax,0x8(%esp)
+ffff3cae:	c7 44 24 0c 00 00 00 	movl   $0x0,0xc(%esp)
+ffff3cb5:	00 
+ffff3cb6:	f6 44 24 08 01       	testb  $0x1,0x8(%esp)
+ffff3cbb:	74 13                	je     ffff3cd0 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x630>
+ffff3cbd:	83 7c 24 0c 04       	cmpl   $0x4,0xc(%esp)
+ffff3cc2:	0f 85 83 00 00 00    	jne    ffff3d4b <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x6ab>
+ffff3cc8:	c7 44 24 60 00 00 00 	movl   $0x0,0x60(%esp)
+ffff3ccf:	00 
+ffff3cd0:	8b 5c 24 24          	mov    0x24(%esp),%ebx
+ffff3cd4:	85 db                	test   %ebx,%ebx
+ffff3cd6:	8b 7c 24 3c          	mov    0x3c(%esp),%edi
+ffff3cda:	0f 84 37 01 00 00    	je     ffff3e17 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x777>
+ffff3ce0:	83 ff 14             	cmp    $0x14,%edi
+ffff3ce3:	0f 82 2e 01 00 00    	jb     ffff3e17 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x777>
+ffff3ce9:	83 c3 14             	add    $0x14,%ebx
+ffff3cec:	83 c7 ec             	add    $0xffffffec,%edi
+ffff3cef:	8b 4b f4             	mov    -0xc(%ebx),%ecx
+ffff3cf2:	8b 43 f8             	mov    -0x8(%ebx),%eax
+ffff3cf5:	89 ce                	mov    %ecx,%esi
+ffff3cf7:	09 c6                	or     %eax,%esi
+ffff3cf9:	74 43                	je     ffff3d3e <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x69e>
+ffff3cfb:	8b 73 fc             	mov    -0x4(%ebx),%esi
+ffff3cfe:	89 74 24 14          	mov    %esi,0x14(%esp)
+ffff3d02:	85 f6                	test   %esi,%esi
+ffff3d04:	74 38                	je     ffff3d3e <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x69e>
+ffff3d06:	8b 53 ec             	mov    -0x14(%ebx),%edx
+ffff3d09:	8b 6b f0             	mov    -0x10(%ebx),%ebp
+ffff3d0c:	01 d1                	add    %edx,%ecx
+ffff3d0e:	11 e8                	adc    %ebp,%eax
+ffff3d10:	39 d1                	cmp    %edx,%ecx
+ffff3d12:	89 c6                	mov    %eax,%esi
+ffff3d14:	19 ee                	sbb    %ebp,%esi
+ffff3d16:	89 7c 24 3c          	mov    %edi,0x3c(%esp)
+ffff3d1a:	89 5c 24 24          	mov    %ebx,0x24(%esp)
+ffff3d1e:	0f 93 c3             	setae  %bl
+ffff3d21:	be 00 00 10 00       	mov    $0x100000,%esi
+ffff3d26:	39 ce                	cmp    %ecx,%esi
+ffff3d28:	be 00 00 00 00       	mov    $0x0,%esi
+ffff3d2d:	19 c6                	sbb    %eax,%esi
+ffff3d2f:	0f 92 c7             	setb   %bh
+ffff3d32:	84 fb                	test   %bh,%bl
+ffff3d34:	8b 5c 24 24          	mov    0x24(%esp),%ebx
+ffff3d38:	8b 7c 24 3c          	mov    0x3c(%esp),%edi
+ffff3d3c:	75 49                	jne    ffff3d87 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x6e7>
+ffff3d3e:	83 c3 14             	add    $0x14,%ebx
+ffff3d41:	83 ff 14             	cmp    $0x14,%edi
+ffff3d44:	73 a6                	jae    ffff3cec <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x64c>
+ffff3d46:	e9 cc 00 00 00       	jmp    ffff3e17 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x777>
+ffff3d4b:	8b 44 24 0c          	mov    0xc(%esp),%eax
+ffff3d4f:	8d 34 80             	lea    (%eax,%eax,4),%esi
+ffff3d52:	8d 78 01             	lea    0x1(%eax),%edi
+ffff3d55:	89 7c 24 64          	mov    %edi,0x64(%esp)
+ffff3d59:	8d 5c 24 6c          	lea    0x6c(%esp),%ebx
+ffff3d5d:	8b 04 b3             	mov    (%ebx,%esi,4),%eax
+ffff3d60:	89 04 24             	mov    %eax,(%esp)
+ffff3d63:	8b 44 b3 04          	mov    0x4(%ebx,%esi,4),%eax
+ffff3d67:	89 44 24 04          	mov    %eax,0x4(%esp)
+ffff3d6b:	8b 44 b3 0c          	mov    0xc(%ebx,%esi,4),%eax
+ffff3d6f:	8b 4c b3 08          	mov    0x8(%ebx,%esi,4),%ecx
+ffff3d73:	8b 74 b3 10          	mov    0x10(%ebx,%esi,4),%esi
+ffff3d77:	89 74 24 14          	mov    %esi,0x14(%esp)
+ffff3d7b:	b2 01                	mov    $0x1,%dl
+ffff3d7d:	89 54 24 08          	mov    %edx,0x8(%esp)
+ffff3d81:	89 7c 24 0c          	mov    %edi,0xc(%esp)
+ffff3d85:	eb 26                	jmp    ffff3dad <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x70d>
+ffff3d87:	89 6c 24 04          	mov    %ebp,0x4(%esp)
+ffff3d8b:	81 fa 01 00 10 00    	cmp    $0x100001,%edx
+ffff3d91:	89 14 24             	mov    %edx,(%esp)
+ffff3d94:	73 05                	jae    ffff3d9b <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x6fb>
+ffff3d96:	ba 00 00 10 00       	mov    $0x100000,%edx
+ffff3d9b:	83 7c 24 04 00       	cmpl   $0x0,0x4(%esp)
+ffff3da0:	75 03                	jne    ffff3da5 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x705>
+ffff3da2:	89 14 24             	mov    %edx,(%esp)
+ffff3da5:	c7 44 24 08 00 00 00 	movl   $0x0,0x8(%esp)
+ffff3dac:	00 
+ffff3dad:	8b 5c 24 1c          	mov    0x1c(%esp),%ebx
+ffff3db1:	8d 73 01             	lea    0x1(%ebx),%esi
+ffff3db4:	89 b4 24 00 01 00 00 	mov    %esi,0x100(%esp)
+ffff3dbb:	8d 3c dd 00 00 00 00 	lea    0x0(,%ebx,8),%edi
+ffff3dc2:	c7 84 7f 78 80 01 00 	movl   $0x14,0x18078(%edi,%edi,2)
+ffff3dc9:	14 00 00 00 
+ffff3dcd:	8b 6c 24 04          	mov    0x4(%esp),%ebp
+ffff3dd1:	89 ac 7f 80 80 01 00 	mov    %ebp,0x18080(%edi,%edi,2)
+ffff3dd8:	8b 14 24             	mov    (%esp),%edx
+ffff3ddb:	89 94 7f 7c 80 01 00 	mov    %edx,0x1807c(%edi,%edi,2)
+ffff3de2:	81 fb a5 00 00 00    	cmp    $0xa5,%ebx
+ffff3de8:	0f 84 d2 00 00 00    	je     ffff3ec0 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x820>
+ffff3dee:	8d 3c 7f             	lea    (%edi,%edi,2),%edi
+ffff3df1:	2b 0c 24             	sub    (%esp),%ecx
+ffff3df4:	1b 44 24 04          	sbb    0x4(%esp),%eax
+ffff3df8:	89 8f 84 80 01 00    	mov    %ecx,0x18084(%edi)
+ffff3dfe:	89 87 88 80 01 00    	mov    %eax,0x18088(%edi)
+ffff3e04:	8b 44 24 14          	mov    0x14(%esp),%eax
+ffff3e08:	89 87 8c 80 01 00    	mov    %eax,0x1808c(%edi)
+ffff3e0e:	89 74 24 1c          	mov    %esi,0x1c(%esp)
+ffff3e12:	e9 9f fe ff ff       	jmp    ffff3cb6 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x616>
+ffff3e17:	8b 44 24 10          	mov    0x10(%esp),%eax
+ffff3e1b:	8d 50 ff             	lea    -0x1(%eax),%edx
+ffff3e1e:	3d 01 10 00 00       	cmp    $0x1001,%eax
+ffff3e23:	0f 87 82 00 00 00    	ja     ffff3eab <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x80b>
+ffff3e29:	89 d1                	mov    %edx,%ecx
+ffff3e2b:	2b 4c 24 20          	sub    0x20(%esp),%ecx
+ffff3e2f:	72 7a                	jb     ffff3eab <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x80b>
+ffff3e31:	83 f9 60             	cmp    $0x60,%ecx
+ffff3e34:	0f 85 95 00 00 00    	jne    ffff3ecf <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x82f>
+ffff3e3a:	8b 44 24 20          	mov    0x20(%esp),%eax
+ffff3e3e:	8d 80 00 80 01 00    	lea    0x18000(%eax),%eax
+ffff3e44:	6a 60                	push   $0x60
+ffff3e46:	68 81 3f ff ff       	push   $0xffff3f81
+ffff3e4b:	50                   	push   %eax
+ffff3e4c:	e8 61 04 00 00       	call   ffff42b2 <memcpy>
+ffff3e51:	83 c4 0c             	add    $0xc,%esp
+ffff3e54:	81 7c 24 10 f0 0f 00 	cmpl   $0xff0,0x10(%esp)
+ffff3e5b:	00 
+ffff3e5c:	73 56                	jae    ffff3eb4 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0x814>
+ffff3e5e:	8b 44 24 10          	mov    0x10(%esp),%eax
+ffff3e62:	8d 80 00 80 01 00    	lea    0x18000(%eax),%eax
+ffff3e68:	6a 11                	push   $0x11
+ffff3e6a:	68 be 40 ff ff       	push   $0xffff40be
+ffff3e6f:	50                   	push   %eax
+ffff3e70:	e8 3d 04 00 00       	call   ffff42b2 <memcpy>
+ffff3e75:	83 c4 0c             	add    $0xc,%esp
+ffff3e78:	8b 44 24 2c          	mov    0x2c(%esp),%eax
+ffff3e7c:	8b 4c 24 30          	mov    0x30(%esp),%ecx
+ffff3e80:	89 48 04             	mov    %ecx,0x4(%eax)
+ffff3e83:	8b 4c 24 58          	mov    0x58(%esp),%ecx
+ffff3e87:	89 48 08             	mov    %ecx,0x8(%eax)
+ffff3e8a:	8b 4c 24 50          	mov    0x50(%esp),%ecx
+ffff3e8e:	89 48 0c             	mov    %ecx,0xc(%eax)
+ffff3e91:	8b 4c 24 54          	mov    0x54(%esp),%ecx
+ffff3e95:	89 48 10             	mov    %ecx,0x10(%eax)
+ffff3e98:	c7 00 00 00 00 00    	movl   $0x0,(%eax)
+ffff3e9e:	e9 b0 f8 ff ff       	jmp    ffff3753 <_RNvNtCsceiaSCaNhMR_21resolute_guest_loader4boot4plan+0xb3>
+ffff3ea3:	8d 51 04             	lea    0x4(%ecx),%edx
+ffff3ea6:	e8 aa 00 00 00       	call   ffff3f55 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail>
+ffff3eab:	8b 4c 24 20          	mov    0x20(%esp),%ecx
+ffff3eaf:	e8 a1 00 00 00       	call   ffff3f55 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail>
+ffff3eb4:	8b 4c 24 10          	mov    0x10(%esp),%ecx
+ffff3eb8:	8d 51 11             	lea    0x11(%ecx),%edx
+ffff3ebb:	e8 95 00 00 00       	call   ffff3f55 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail>
+ffff3ec0:	b9 fc 0f 00 00       	mov    $0xffc,%ecx
+ffff3ec5:	ba 04 10 00 00       	mov    $0x1004,%edx
+ffff3eca:	e8 86 00 00 00       	call   ffff3f55 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail>
+ffff3ecf:	ba 60 00 00 00       	mov    $0x60,%edx
+ffff3ed4:	e8 77 00 00 00       	call   ffff3f50 <_RNvNvNtCs2E2LQGM9C6u_4core5slice20copy_from_slice_impl17len_mismatch_fail>
+
+ffff3ed9 <_RNvNtNtCs2E2LQGM9C6u_4core5slice6memchr14memchr_aligned>:
+ffff3ed9:	56                   	push   %esi
+ffff3eda:	b8 84 3f ff ff       	mov    $0xffff3f84,%eax
+ffff3edf:	83 e0 fc             	and    $0xfffffffc,%eax
+ffff3ee2:	b9 81 3f ff ff       	mov    $0xffff3f81,%ecx
+ffff3ee7:	29 c8                	sub    %ecx,%eax
+ffff3ee9:	8b 88 81 3f ff ff    	mov    -0xc07f(%eax),%ecx
+ffff3eef:	8b 90 85 3f ff ff    	mov    -0xc07b(%eax),%edx
+ffff3ef5:	be 00 01 01 01       	mov    $0x1010100,%esi
+ffff3efa:	29 ce                	sub    %ecx,%esi
+ffff3efc:	09 ce                	or     %ecx,%esi
+ffff3efe:	b9 00 01 01 01       	mov    $0x1010100,%ecx
+ffff3f03:	29 d1                	sub    %edx,%ecx
+ffff3f05:	09 d1                	or     %edx,%ecx
+ffff3f07:	21 f1                	and    %esi,%ecx
+ffff3f09:	f7 d1                	not    %ecx
+ffff3f0b:	f7 c1 80 80 80 80    	test   $0x80808080,%ecx
+ffff3f11:	75 1b                	jne    ffff3f2e <_RNvNtNtCs2E2LQGM9C6u_4core5slice6memchr14memchr_aligned+0x55>
+ffff3f13:	8d 50 08             	lea    0x8(%eax),%edx
+ffff3f16:	83 f8 50             	cmp    $0x50,%eax
+ffff3f19:	89 d0                	mov    %edx,%eax
+ffff3f1b:	76 cc                	jbe    ffff3ee9 <_RNvNtNtCs2E2LQGM9C6u_4core5slice6memchr14memchr_aligned+0x10>
+ffff3f1d:	89 d1                	mov    %edx,%ecx
+ffff3f1f:	83 e9 60             	sub    $0x60,%ecx
+ffff3f22:	74 23                	je     ffff3f47 <_RNvNtNtCs2E2LQGM9C6u_4core5slice6memchr14memchr_aligned+0x6e>
+ffff3f24:	f7 d9                	neg    %ecx
+ffff3f26:	8d 92 81 3f ff ff    	lea    -0xc07f(%edx),%edx
+ffff3f2c:	eb 0d                	jmp    ffff3f3b <_RNvNtNtCs2E2LQGM9C6u_4core5slice6memchr14memchr_aligned+0x62>
+ffff3f2e:	8d 90 81 3f ff ff    	lea    -0xc07f(%eax),%edx
+ffff3f34:	b9 60 00 00 00       	mov    $0x60,%ecx
+ffff3f39:	29 c1                	sub    %eax,%ecx
+ffff3f3b:	31 c0                	xor    %eax,%eax
+ffff3f3d:	40                   	inc    %eax
+ffff3f3e:	80 3a 00             	cmpb   $0x0,(%edx)
+ffff3f41:	74 06                	je     ffff3f49 <_RNvNtNtCs2E2LQGM9C6u_4core5slice6memchr14memchr_aligned+0x70>
+ffff3f43:	42                   	inc    %edx
+ffff3f44:	49                   	dec    %ecx
+ffff3f45:	75 f7                	jne    ffff3f3e <_RNvNtNtCs2E2LQGM9C6u_4core5slice6memchr14memchr_aligned+0x65>
+ffff3f47:	31 c0                	xor    %eax,%eax
+ffff3f49:	5e                   	pop    %esi
+ffff3f4a:	c3                   	ret
+
+ffff3f4b <_RNvNtCs2E2LQGM9C6u_4core9panicking9panic_fmt>:
+ffff3f4b:	e8 4b f7 ff ff       	call   ffff369b <_RNvCslvFH3iBraEs_7___rustc17rust_begin_unwind>
+
+ffff3f50 <_RNvNvNtCs2E2LQGM9C6u_4core5slice20copy_from_slice_impl17len_mismatch_fail>:
+ffff3f50:	e8 f6 ff ff ff       	call   ffff3f4b <_RNvNtCs2E2LQGM9C6u_4core9panicking9panic_fmt>
+
+ffff3f55 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail>:
+ffff3f55:	e8 f1 ff ff ff       	call   ffff3f4b <_RNvNtCs2E2LQGM9C6u_4core9panicking9panic_fmt>
+ffff3f5a:	65 78 74             	gs js  ffff3fd1 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x7c>
+ffff3f5d:	65 6e                	outsb  %gs:(%esi),(%dx)
+ffff3f5f:	64 65 64 20 6d 65    	fs gs and %ch,%fs:0x65(%ebp)
+ffff3f65:	6d                   	insl   (%dx),%es:(%edi)
+ffff3f66:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff3f67:	72 79                	jb     ffff3fe2 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x8d>
+ffff3f69:	20 65 78             	and    %ah,0x78(%ebp)
+ffff3f6c:	63 65 65             	arpl   %esp,0x65(%ebp)
+ffff3f6f:	64 73 20             	fs jae ffff3f92 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x3d>
+ffff3f72:	4d                   	dec    %ebp
+ffff3f73:	75 6c                	jne    ffff3fe1 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x8c>
+ffff3f75:	74 69                	je     ffff3fe0 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x8b>
+ffff3f77:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ffff3f7a:	74 20                	je     ffff3f9c <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x47>
+ffff3f7c:	66 69 65 6c 64 65    	imul   $0x6564,0x6c(%ebp),%sp
+ffff3f82:	61                   	popa
+ffff3f83:	72 6c                	jb     ffff3ff1 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x9c>
+ffff3f85:	79 63                	jns    ffff3fea <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x95>
+ffff3f87:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff3f88:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff3f89:	20 6c 6f 67          	and    %ch,0x67(%edi,%ebp,2)
+ffff3f8d:	6c                   	insb   (%dx),%es:(%edi)
+ffff3f8e:	65 76 65             	gs jbe ffff3ff6 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0xa1>
+ffff3f91:	6c                   	insb   (%dx),%es:(%edi)
+ffff3f92:	3d 33 20 63 6f       	cmp    $0x6f632033,%eax
+ffff3f97:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff3f98:	73 6f                	jae    ffff4009 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0xb4>
+ffff3f9a:	6c                   	insb   (%dx),%es:(%edi)
+ffff3f9b:	65 3d 74 74 79 53    	gs cmp $0x53797474,%eax
+ffff3fa1:	30 20                	xor    %ah,(%eax)
+ffff3fa3:	72 6f                	jb     ffff4014 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0xbf>
+ffff3fa5:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff3fa6:	74 3d                	je     ffff3fe5 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x90>
+ffff3fa8:	2f                   	das
+ffff3fa9:	64 65 76 2f          	fs gs jbe ffff3fdc <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x87>
+ffff3fad:	76 64                	jbe    ffff4013 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0xbe>
+ffff3faf:	61                   	popa
+ffff3fb0:	32 20                	xor    (%eax),%ah
+ffff3fb2:	72 6f                	jb     ffff4023 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0xce>
+ffff3fb4:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff3fb5:	74 66                	je     ffff401d <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0xc8>
+ffff3fb7:	73 74                	jae    ffff402d <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0xd8>
+ffff3fb9:	79 70                	jns    ffff402b <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0xd6>
+ffff3fbb:	65 3d 65 78 74 32    	gs cmp $0x32747865,%eax
+ffff3fc1:	20 72 77             	and    %dh,0x77(%edx)
+ffff3fc4:	20 69 6e             	and    %ch,0x6e(%ecx)
+ffff3fc7:	69 74 3d 2f 75 73 72 	imul   $0x2f727375,0x2f(%ebp,%edi,1),%esi
+ffff3fce:	2f 
+ffff3fcf:	6c                   	insb   (%dx),%es:(%edi)
+ffff3fd0:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff3fd1:	63 61 6c             	arpl   %esp,0x6c(%ecx)
+ffff3fd4:	2f                   	das
+ffff3fd5:	73 62                	jae    ffff4039 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0xe4>
+ffff3fd7:	69 6e 2f 76 6d 2d 69 	imul   $0x692d6d76,0x2f(%esi),%ebp
+ffff3fde:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff3fdf:	69 74 66 77 5f 63 66 	imul   $0x6766635f,0x77(%esi,%eiz,2),%esi
+ffff3fe6:	67 
+ffff3fe7:	20 44 4d 41          	and    %al,0x41(%ebp,%ecx,2)
+ffff3feb:	20 74 69 6d          	and    %dh,0x6d(%ecx,%ebp,2)
+ffff3fef:	65 6f                	outsl  %gs:(%esi),(%dx)
+ffff3ff1:	75 74                	jne    ffff4067 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x112>
+ffff3ff3:	66 77 5f             	data16 ja ffff4055 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x100>
+ffff3ff6:	63 66 67             	arpl   %esp,0x67(%esi)
+ffff3ff9:	20 44 4d 41          	and    %al,0x41(%ebp,%ecx,2)
+ffff3ffd:	20 65 72             	and    %ah,0x72(%ebp)
+ffff4000:	72 6f                	jb     ffff4071 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x11c>
+ffff4002:	72 69                	jb     ffff406d <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x118>
+ffff4004:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff4005:	76 61                	jbe    ffff4068 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x113>
+ffff4007:	6c                   	insb   (%dx),%es:(%edi)
+ffff4008:	69 64 20 44 4d 41 20 	imul   $0x6420414d,0x44(%eax,%eiz,1),%esp
+ffff400f:	64 
+ffff4010:	65 73 74             	gs jae ffff4087 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x132>
+ffff4013:	69 6e 61 74 69 6f 6e 	imul   $0x6e6f6974,0x61(%esi),%ebp
+ffff401a:	69 6e 76 61 6c 69 64 	imul   $0x64696c61,0x76(%esi),%ebp
+ffff4021:	20 6b 65             	and    %ch,0x65(%ebx)
+ffff4024:	72 6e                	jb     ffff4094 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x13f>
+ffff4026:	65 6c                	gs insb (%dx),%es:(%edi)
+ffff4028:	20 6c 6f 61          	and    %ch,0x61(%edi,%ebp,2)
+ffff402c:	64 2c 20             	fs sub $0x20,%al
+ffff402f:	42                   	inc    %edx
+ffff4030:	53                   	push   %ebx
+ffff4031:	53                   	push   %ebx
+ffff4032:	2c 20                	sub    $0x20,%al
+ffff4034:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff4035:	72 20                	jb     ffff4057 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x102>
+ffff4037:	65 6e                	outsb  %gs:(%esi),(%dx)
+ffff4039:	74 72                	je     ffff40ad <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x158>
+ffff403b:	79 20                	jns    ffff405d <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x108>
+ffff403d:	62 6f 75             	bound  %ebp,0x75(%edi)
+ffff4040:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff4041:	64 73 75             	fs jae ffff40b9 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x164>
+ffff4044:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff4045:	73 75                	jae    ffff40bc <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x167>
+ffff4047:	70 70                	jo     ffff40b9 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x164>
+ffff4049:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff404a:	72 74                	jb     ffff40c0 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x16b>
+ffff404c:	65 64 20 4d 75       	gs and %cl,%fs:0x75(%ebp)
+ffff4051:	6c                   	insb   (%dx),%es:(%edi)
+ffff4052:	74 69                	je     ffff40bd <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x168>
+ffff4054:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ffff4057:	74 20                	je     ffff4079 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x124>
+ffff4059:	69 6d 61 67 65 20 6f 	imul   $0x6f206567,0x61(%ebp),%ebp
+ffff4060:	72 20                	jb     ffff4082 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x12d>
+ffff4062:	63 68 65             	arpl   %ebp,0x65(%eax)
+ffff4065:	63 6b 73             	arpl   %ebp,0x73(%ebx)
+ffff4068:	75 6d                	jne    ffff40d7 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x182>
+ffff406a:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ffff406d:	74 20                	je     ffff408f <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x13a>
+ffff406f:	69 6e 66 6f 72 6d 61 	imul   $0x616d726f,0x66(%esi),%ebp
+ffff4076:	74 69                	je     ffff40e1 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x18c>
+ffff4078:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff4079:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff407a:	20 6f 72             	and    %ch,0x72(%edi)
+ffff407d:	20 6b 65             	and    %ch,0x65(%ebx)
+ffff4080:	72 6e                	jb     ffff40f0 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x19b>
+ffff4082:	65 6c                	gs insb (%dx),%es:(%edi)
+ffff4084:	20 64 6f 65          	and    %ah,0x65(%edi,%ebp,2)
+ffff4088:	73 20                	jae    ffff40aa <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x155>
+ffff408a:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff408b:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff408c:	74 20                	je     ffff40ae <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x159>
+ffff408e:	66 69 74 20 69 6e 20 	imul   $0x206e,0x69(%eax,%eiz,1),%si
+ffff4095:	75 73                	jne    ffff410a <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x1b5>
+ffff4097:	61                   	popa
+ffff4098:	62 6c 65 20          	bound  %ebp,0x20(%ebp,%eiz,2)
+ffff409c:	52                   	push   %edx
+ffff409d:	41                   	inc    %ecx
+ffff409e:	4d                   	dec    %ebp
+ffff409f:	6b 65 72 6e          	imul   $0x6e,0x72(%ebp),%esp
+ffff40a3:	65 6c                	gs insb (%dx),%es:(%edi)
+ffff40a5:	20 63 6f             	and    %ah,0x6f(%ebx)
+ffff40a8:	6d                   	insl   (%dx),%es:(%edi)
+ffff40a9:	6d                   	insl   (%dx),%es:(%edi)
+ffff40aa:	61                   	popa
+ffff40ab:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff40ac:	64 20 6c 69 6e       	and    %ch,%fs:0x6e(%ecx,%ebp,2)
+ffff40b1:	65 20 69 73          	and    %ch,%gs:0x73(%ecx)
+ffff40b5:	20 74 6f 6f          	and    %dh,0x6f(%edi,%ebp,2)
+ffff40b9:	20 6c 6f 6e          	and    %ch,0x6e(%edi,%ebp,2)
+ffff40bd:	67 52                	addr16 push %edx
+ffff40bf:	65 73 6f             	gs jae ffff4131 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x1dc>
+ffff40c2:	6c                   	insb   (%dx),%es:(%edi)
+ffff40c3:	75 74                	jne    ffff4139 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x1e4>
+ffff40c5:	65 20 52 75          	and    %dl,%gs:0x75(%edx)
+ffff40c9:	73 74                	jae    ffff413f <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x1ea>
+ffff40cb:	20 56 4d             	and    %dl,0x4d(%esi)
+ffff40ce:	00 4d 75             	add    %cl,0x75(%ebp)
+ffff40d1:	6c                   	insb   (%dx),%es:(%edi)
+ffff40d2:	74 69                	je     ffff413d <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x1e8>
+ffff40d4:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ffff40d7:	74 20                	je     ffff40f9 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x1a4>
+ffff40d9:	69 6e 66 6f 72 6d 61 	imul   $0x616d726f,0x66(%esi),%ebp
+ffff40e0:	74 69                	je     ffff414b <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x1f6>
+ffff40e2:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff40e3:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff40e4:	20 65 78             	and    %ah,0x78(%ebp)
+ffff40e7:	63 65 65             	arpl   %esp,0x65(%ebp)
+ffff40ea:	64 73 20             	fs jae ffff410d <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x1b8>
+ffff40ed:	69 74 73 20 72 65 73 	imul   $0x65736572,0x20(%ebx,%esi,2),%esi
+ffff40f4:	65 
+ffff40f5:	72 76                	jb     ffff416d <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x218>
+ffff40f7:	65 64 20 70 61       	gs and %dh,%fs:0x61(%eax)
+ffff40fc:	67 65 69 6e 76 61 6c 	imul   $0x64696c61,%gs:0x76(%bp),%ebp
+ffff4103:	69 64 
+ffff4105:	20 45 38             	and    %al,0x38(%ebp)
+ffff4108:	32 30                	xor    (%eax),%dh
+ffff410a:	20 72 65             	and    %dh,0x65(%edx)
+ffff410d:	67 69 6f 6e 66 69 72 	imul   $0x6d726966,0x6e(%bx),%ebp
+ffff4114:	6d 
+ffff4115:	77 61                	ja     ffff4178 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x223>
+ffff4117:	72 65                	jb     ffff417e <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x229>
+ffff4119:	20 6c 6f 77          	and    %ch,0x77(%edi,%ebp,2)
+ffff411d:	20 6d 65             	and    %ch,0x65(%ebp)
+ffff4120:	6d                   	insl   (%dx),%es:(%edi)
+ffff4121:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff4122:	72 79                	jb     ffff419d <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x248>
+ffff4124:	20 6f 76             	and    %ch,0x76(%edi)
+ffff4127:	65 72 6c             	gs jb  ffff4196 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x241>
+ffff412a:	61                   	popa
+ffff412b:	70 73                	jo     ffff41a0 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x24b>
+ffff412d:	20 61 20             	and    %ah,0x20(%ecx)
+ffff4130:	70 6c                	jo     ffff419e <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x249>
+ffff4132:	61                   	popa
+ffff4133:	74 66                	je     ffff419b <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x246>
+ffff4135:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff4136:	72 6d                	jb     ffff41a5 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x250>
+ffff4138:	20 72 65             	and    %dh,0x65(%edx)
+ffff413b:	73 65                	jae    ffff41a2 <_RNvNtNtCs2E2LQGM9C6u_4core5slice5index16slice_index_fail+0x24d>
+ffff413d:	72 76                	jb     ffff41b5 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0xf>
+ffff413f:	61                   	popa
+ffff4140:	74 69                	je     ffff41ab <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x5>
+ffff4142:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff4143:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff4144:	6f                   	outsl  %ds:(%esi),(%dx)
+ffff4145:	76 65                	jbe    ffff41ac <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x6>
+ffff4147:	72 6c                	jb     ffff41b5 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0xf>
+ffff4149:	61                   	popa
+ffff414a:	70 70                	jo     ffff41bc <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x16>
+ffff414c:	69 6e 67 20 66 77 5f 	imul   $0x5f776620,0x67(%esi),%ebp
+ffff4153:	63 66 67             	arpl   %esp,0x67(%esi)
+ffff4156:	20 45 38             	and    %al,0x38(%ebp)
+ffff4159:	32 30                	xor    (%eax),%dh
+ffff415b:	20 72 65             	and    %dh,0x65(%edx)
+ffff415e:	67 69 6f 6e 73 65 6d 	imul   $0x626d6573,0x6e(%bx),%ebp
+ffff4165:	62 
+ffff4166:	65 64 64 65 64 20 4e 	gs fs fs gs and %cl,%fs:0x55(%esi)
+ffff416d:	55 
+ffff416e:	4c                   	dec    %esp
+ffff416f:	20 69 6e             	and    %ch,0x6e(%ecx)
+ffff4172:	20 6b 65             	and    %ch,0x65(%ebx)
+ffff4175:	72 6e                	jb     ffff41e5 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x3f>
+ffff4177:	65 6c                	gs insb (%dx),%es:(%edi)
+ffff4179:	20 63 6f             	and    %ah,0x6f(%ebx)
+ffff417c:	6d                   	insl   (%dx),%es:(%edi)
+ffff417d:	6d                   	insl   (%dx),%es:(%edi)
+ffff417e:	61                   	popa
+ffff417f:	6e                   	outsb  %ds:(%esi),(%dx)
+ffff4180:	64 20 6c 69 6e       	and    %ch,%fs:0x6e(%ecx,%ebp,2)
+ffff4185:	65 69 6e 76 61 6c 69 	imul   $0x64696c61,%gs:0x76(%esi),%ebp
+ffff418c:	64 
+ffff418d:	20 66 77             	and    %ah,0x77(%esi)
+ffff4190:	5f                   	pop    %edi
+ffff4191:	63 66 67             	arpl   %esp,0x67(%esi)
+ffff4194:	20 45 38             	and    %al,0x38(%ebp)
+ffff4197:	32 30                	xor    (%eax),%dh
+ffff4199:	20 74 61 62          	and    %dh,0x62(%ecx,%eiz,2)
+ffff419d:	6c                   	insb   (%dx),%es:(%edi)
+ffff419e:	65 20 6c 65 6e       	and    %ch,%gs:0x6e(%ebp,%eiz,2)
+ffff41a3:	67 74 68             	addr16 je ffff420e <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x68>
+
+ffff41a6 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy>:
+ffff41a6:	55                   	push   %ebp
+ffff41a7:	53                   	push   %ebx
+ffff41a8:	57                   	push   %edi
+ffff41a9:	56                   	push   %esi
+ffff41aa:	8b 6c 24 1c          	mov    0x1c(%esp),%ebp
+ffff41ae:	8b 54 24 18          	mov    0x18(%esp),%edx
+ffff41b2:	8b 44 24 14          	mov    0x14(%esp),%eax
+ffff41b6:	89 c6                	mov    %eax,%esi
+ffff41b8:	83 fd 10             	cmp    $0x10,%ebp
+ffff41bb:	72 63                	jb     ffff4220 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x7a>
+ffff41bd:	f7 de                	neg    %esi
+ffff41bf:	83 e6 03             	and    $0x3,%esi
+ffff41c2:	8d 3c 30             	lea    (%eax,%esi,1),%edi
+ffff41c5:	39 f8                	cmp    %edi,%eax
+ffff41c7:	73 0d                	jae    ffff41d6 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x30>
+ffff41c9:	31 db                	xor    %ebx,%ebx
+ffff41cb:	8a 0c 1a             	mov    (%edx,%ebx,1),%cl
+ffff41ce:	88 0c 18             	mov    %cl,(%eax,%ebx,1)
+ffff41d1:	43                   	inc    %ebx
+ffff41d2:	39 de                	cmp    %ebx,%esi
+ffff41d4:	75 f5                	jne    ffff41cb <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x25>
+ffff41d6:	01 f2                	add    %esi,%edx
+ffff41d8:	29 f5                	sub    %esi,%ebp
+ffff41da:	89 e8                	mov    %ebp,%eax
+ffff41dc:	89 eb                	mov    %ebp,%ebx
+ffff41de:	83 e3 fc             	and    $0xfffffffc,%ebx
+ffff41e1:	8d 34 1f             	lea    (%edi,%ebx,1),%esi
+ffff41e4:	f6 c2 03             	test   $0x3,%dl
+ffff41e7:	74 17                	je     ffff4200 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x5a>
+ffff41e9:	39 f7                	cmp    %esi,%edi
+ffff41eb:	73 28                	jae    ffff4215 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x6f>
+ffff41ed:	89 d5                	mov    %edx,%ebp
+ffff41ef:	8b 4d 00             	mov    0x0(%ebp),%ecx
+ffff41f2:	89 0f                	mov    %ecx,(%edi)
+ffff41f4:	83 c7 04             	add    $0x4,%edi
+ffff41f7:	83 c5 04             	add    $0x4,%ebp
+ffff41fa:	39 f7                	cmp    %esi,%edi
+ffff41fc:	72 f1                	jb     ffff41ef <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x49>
+ffff41fe:	eb 15                	jmp    ffff4215 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x6f>
+ffff4200:	39 f7                	cmp    %esi,%edi
+ffff4202:	73 11                	jae    ffff4215 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x6f>
+ffff4204:	89 d5                	mov    %edx,%ebp
+ffff4206:	8b 4d 00             	mov    0x0(%ebp),%ecx
+ffff4209:	89 0f                	mov    %ecx,(%edi)
+ffff420b:	83 c7 04             	add    $0x4,%edi
+ffff420e:	83 c5 04             	add    $0x4,%ebp
+ffff4211:	39 f7                	cmp    %esi,%edi
+ffff4213:	72 f1                	jb     ffff4206 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x60>
+ffff4215:	01 da                	add    %ebx,%edx
+ffff4217:	89 c5                	mov    %eax,%ebp
+ffff4219:	83 e5 03             	and    $0x3,%ebp
+ffff421c:	8b 44 24 14          	mov    0x14(%esp),%eax
+ffff4220:	8d 0c 2e             	lea    (%esi,%ebp,1),%ecx
+ffff4223:	39 ce                	cmp    %ecx,%esi
+ffff4225:	73 0d                	jae    ffff4234 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x8e>
+ffff4227:	31 ff                	xor    %edi,%edi
+ffff4229:	8a 0c 3a             	mov    (%edx,%edi,1),%cl
+ffff422c:	88 0c 3e             	mov    %cl,(%esi,%edi,1)
+ffff422f:	47                   	inc    %edi
+ffff4230:	39 fd                	cmp    %edi,%ebp
+ffff4232:	75 f5                	jne    ffff4229 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy+0x83>
+ffff4234:	5e                   	pop    %esi
+ffff4235:	5f                   	pop    %edi
+ffff4236:	5b                   	pop    %ebx
+ffff4237:	5d                   	pop    %ebp
+ffff4238:	c3                   	ret
+
+ffff4239 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset>:
+ffff4239:	55                   	push   %ebp
+ffff423a:	53                   	push   %ebx
+ffff423b:	57                   	push   %edi
+ffff423c:	56                   	push   %esi
+ffff423d:	50                   	push   %eax
+ffff423e:	8b 54 24 20          	mov    0x20(%esp),%edx
+ffff4242:	8b 5c 24 1c          	mov    0x1c(%esp),%ebx
+ffff4246:	8b 44 24 18          	mov    0x18(%esp),%eax
+ffff424a:	83 fa 10             	cmp    $0x10,%edx
+ffff424d:	72 47                	jb     ffff4296 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset+0x5d>
+ffff424f:	89 c7                	mov    %eax,%edi
+ffff4251:	f7 df                	neg    %edi
+ffff4253:	83 e7 03             	and    $0x3,%edi
+ffff4256:	8d 34 38             	lea    (%eax,%edi,1),%esi
+ffff4259:	39 f0                	cmp    %esi,%eax
+ffff425b:	73 0b                	jae    ffff4268 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset+0x2f>
+ffff425d:	89 f9                	mov    %edi,%ecx
+ffff425f:	89 c5                	mov    %eax,%ebp
+ffff4261:	88 5d 00             	mov    %bl,0x0(%ebp)
+ffff4264:	45                   	inc    %ebp
+ffff4265:	49                   	dec    %ecx
+ffff4266:	75 f9                	jne    ffff4261 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset+0x28>
+ffff4268:	89 3c 24             	mov    %edi,(%esp)
+ffff426b:	0f b6 eb             	movzbl %bl,%ebp
+ffff426e:	b9 08 00 00 00       	mov    $0x8,%ecx
+ffff4273:	89 ef                	mov    %ebp,%edi
+ffff4275:	d3 e5                	shl    %cl,%ebp
+ffff4277:	09 fd                	or     %edi,%ebp
+ffff4279:	83 f9 10             	cmp    $0x10,%ecx
+ffff427c:	8d 0c 09             	lea    (%ecx,%ecx,1),%ecx
+ffff427f:	72 f2                	jb     ffff4273 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset+0x3a>
+ffff4281:	2b 14 24             	sub    (%esp),%edx
+ffff4284:	89 d1                	mov    %edx,%ecx
+ffff4286:	83 e1 fc             	and    $0xfffffffc,%ecx
+ffff4289:	01 f1                	add    %esi,%ecx
+ffff428b:	39 ce                	cmp    %ecx,%esi
+ffff428d:	73 0b                	jae    ffff429a <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset+0x61>
+ffff428f:	89 2e                	mov    %ebp,(%esi)
+ffff4291:	83 c6 04             	add    $0x4,%esi
+ffff4294:	eb f5                	jmp    ffff428b <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset+0x52>
+ffff4296:	89 c1                	mov    %eax,%ecx
+ffff4298:	eb 03                	jmp    ffff429d <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset+0x64>
+ffff429a:	83 e2 03             	and    $0x3,%edx
+ffff429d:	8d 34 11             	lea    (%ecx,%edx,1),%esi
+ffff42a0:	39 f1                	cmp    %esi,%ecx
+ffff42a2:	73 06                	jae    ffff42aa <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset+0x71>
+ffff42a4:	88 19                	mov    %bl,(%ecx)
+ffff42a6:	41                   	inc    %ecx
+ffff42a7:	4a                   	dec    %edx
+ffff42a8:	75 fa                	jne    ffff42a4 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset+0x6b>
+ffff42aa:	83 c4 04             	add    $0x4,%esp
+ffff42ad:	5e                   	pop    %esi
+ffff42ae:	5f                   	pop    %edi
+ffff42af:	5b                   	pop    %ebx
+ffff42b0:	5d                   	pop    %ebp
+ffff42b1:	c3                   	ret
+
+ffff42b2 <memcpy>:
+ffff42b2:	e9 ef fe ff ff       	jmp    ffff41a6 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memcpy>
+
+ffff42b7 <memset>:
+ffff42b7:	e9 7d ff ff ff       	jmp    ffff4239 <_RNvNtCsinaifwZFmbX_17compiler_builtins3mem6memset>
+
+ffff42bc <fwcfg_kick>:
+ffff42bc:	66 ba 14 05          	mov    $0x514,%dx
+ffff42c0:	b8 00 00 00 00       	mov    $0x0,%eax
+ffff42c5:	ef                   	out    %eax,(%dx)
+ffff42c6:	66 ba 18 05          	mov    $0x518,%dx
+ffff42ca:	b8 00 01 90 00       	mov    $0x900100,%eax
+ffff42cf:	ef                   	out    %eax,(%dx)
+ffff42d0:	c3                   	ret
+ffff42d1:	66 90                	xchg   %ax,%ax
+ffff42d3:	90                   	nop
+
+ffff42d4 <enter_kernel>:
+ffff42d4:	53                   	push   %ebx
+ffff42d5:	fa                   	cli
+ffff42d6:	fc                   	cld
+ffff42d7:	66 b8 10 00          	mov    $0x10,%ax
+ffff42db:	66 8e e0             	mov    %ax,%fs
+ffff42de:	66 8e e8             	mov    %ax,%gs
+ffff42e1:	8b 15 00 92 01 00    	mov    0x19200,%edx
+ffff42e7:	b8 02 b0 ad 2b       	mov    $0x2badb002,%eax
+ffff42ec:	bb 00 80 01 00       	mov    $0x18000,%ebx
+ffff42f1:	ff e2                	jmp    *%edx
+ffff42f3:	90                   	nop
+
+ffff42f4 <load_failure>:
+ffff42f4:	66 ba f8 03          	mov    $0x3f8,%dx
+ffff42f8:	b0 46                	mov    $0x46,%al
+ffff42fa:	ee                   	out    %al,(%dx)
+ffff42fb:	f4                   	hlt
+ffff42fc:	eb fd                	jmp    ffff42fb <load_failure+0x7>

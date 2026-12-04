@@ -1,0 +1,28 @@
+Resolute v0.8 x86-64 guest image, 2026-12-02
+Input distribution ZIP SHA-256: 980ddf51c90b083026e8f572036734997d6101e7822a87b24525f67d3502e486
+All 109 original SHA-256 manifest entries matched.
+Guest disk SHA-256: 534a6a142753694d6b3a9d8263f3169fdaa8244a514cb1574d164f94d410b596
+Guest disk format: standalone qcow2 v3, 44,630,016 bytes, 2,216,689,664 virtual bytes.
+The initial disk, firmware and direct-boot kernel in this ZIP are the same bytes as v0.8.
+
+Disk and boot artifacts
+The primary and backup GPT headers and both partition arrays matched their CRC32 values.
+The EFI application read from the FAT32 ESP matches firmware/BOOTX64.EFI; SHA-256 aca41d35e626f9d8cce82f1c8edb46d8739b2d7072cd8748484f9d7169112438.
+The ESP kernel is an x86-64 ELF executable; SHA-256 27cbb0823e37afd7d142ed3e437f95ce5f95402ed7c547b4a54070f8da643169.
+The host converter regenerated the shipped resolute-kernel byte for byte; SHA-256 38093924093b7dd9ca65bd98c4e13bfa5028188c3fbdf3f0c80cccb65b381e62.
+The old converter accepted the same ELF with e_machine set to AArch64. The corrected converter rejects that header, ET_DYN and an out-of-file program-header table, preserving existing output.
+The 2 GiB ext2 partition passed e2fsck -fn, exit 0. Initial counts: 6490/131072 files, 35474/524288 blocks.
+In a disposable raw ext2 copy debugfs wrote a fresh value to a new file. A separate process reopened the disk and read back the identical bytes. The original partition lacked the file. The copy passed e2fsck -fn, exit 0, with 6491 files and 35475 blocks.
+
+Real userspace, driven by the Linux host kernel
+The installed files were extracted read-only from the delivered disk. All 89 package/version/architecture rows matched checks/installed-packages.tsv.
+The root database SHA-256 was 4bfc37162f32497028835c5b097cf0e897da8a884b025be85a6cf7824a4d9aa7.
+Using the image's Yash 3.8.0, coreutils pipeline and Rust dpkg version dispatcher succeeded.
+In a private copy with no external network interface, the image's APT installed its cached Ubuntu Hello 2.10-5build1. The real ELF printed "Hello, world!" and dpkg-query reported the expected version. APT purged it and dpkg --audit produced no output.
+A second userspace process read a file left by the first. The source disk hash stayed identical.
+The private user namespace mapped UID 0 only. The first APT run could not switch to UID 42. The host test reran APT with a process-local APT::Sandbox::User=root override. The delivered guest's APT configuration is intact.
+To replay the process tests on x86-64 Linux with bubblewrap, util-linux and GNU cp, run python3 checks/host-userspace.py /path/to/a/full/unmodified/extracted-root. The script copies the tree before installing anything.
+
+Launcher checks
+Linux argument capture confirmed that tiny is identical to the historical VM_RAM=32 profile, uses 1 vCPU and a writable qcow2, and selects direct boot. Low, default and fast retain 48/96/256 MiB. The KVM branch selects host CPU for an x86-64 host with a device and chooses TCG for an AArch64 host. The test used a capture program, controlled host identity and a private device fixture. Windows was inspected, not executed.
+The historical whole-VM QEMU runs are recorded in checks/acceptance.txt. No QEMU VM was launched for this host-side verification. The project's native ARM64 disk is pending.
