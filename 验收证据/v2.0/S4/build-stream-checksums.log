@@ -1,0 +1,10 @@
+   Compiling resolute-os-rt v0.9.0 (/project/git/Resolute-Rust-VM-Handoff/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-nostd-core v1.0.0 (/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling resolute-sysbox v1.0.0 (/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-sysbox)
+    Finished `release` profile [optimized] target(s) in 3.48s
+319bef8a81bf624c1d4dfd428034d060dbfa2010482e886deec22d4a7d417edd  /project/v20-sysbox-stream/x86_64-unknown-none
+   Compiling resolute-os-rt v0.9.0 (/project/git/Resolute-Rust-VM-Handoff/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-nostd-core v1.0.0 (/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling resolute-sysbox v1.0.0 (/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-sysbox)
+    Finished `release` profile [optimized] target(s) in 3.70s
+e7a1b82463b34ca6fdadc3b8d24458c812447936f2f8b1cf17097d4ca3a7e2f5  /project/v20-sysbox-stream/aarch64-unknown-none-softfloat

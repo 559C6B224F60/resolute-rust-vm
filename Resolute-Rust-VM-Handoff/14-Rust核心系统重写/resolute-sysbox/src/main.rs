@@ -24,8 +24,8 @@ static ALLOCATOR: MmapAllocator<{ 2 * 1024 * 1024 }> = MmapAllocator;
 use resolute_os_rt::{
     O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY,
     S_IFDIR, S_IFMT, S_IFREG, Stat, applets, basename,
-    cstr_slice, parse_stack, sys_close, sys_execve, sys_exit, sys_fork, sys_getdents64,
-    sys_flock_exclusive, sys_fsync, sys_kill, sys_mount, sys_open, sys_rename,
+    cstr_slice, parse_stack, report_io_error, sys_close, sys_execve, sys_exit, sys_fork, sys_getdents64,
+    sys_flock_exclusive, sys_fsync, sys_kill, sys_mount, sys_open, sys_read, sys_rename,
     sys_sched_getaffinity, sys_setgid, sys_setgroups, sys_setuid, sys_stat, sys_sync,
     sys_umount2, sys_uname, sys_unlink, sys_waitpid,
     wait_exit_code, write_all, write_str, write_u64, UtsName,
@@ -273,6 +273,42 @@ fn cmd_gzip(applet: &[u8], args: &[&[u8]]) -> usize {
 // ============================================================================
 // sha256sum / sha512sum / md5sum
 // ============================================================================
+fn stream_hash<H, const N: usize>(
+    fd: usize,
+    mut hash: H,
+    update: fn(&mut H, &[u8]),
+    finalize: fn(H) -> [u8; N],
+    output: &mut [u8; 64],
+) -> Result<usize, isize> {
+    let mut buffer = [0u8; 4096];
+    loop {
+        match sys_read(fd, &mut buffer) {
+            0 => break,
+            -4 => continue,
+            n if n > 0 => update(&mut hash, &buffer[..n as usize]),
+            error => return Err(error),
+        }
+    }
+    output[..N].copy_from_slice(&finalize(hash));
+    Ok(N)
+}
+
+fn hash_input(applet: &[u8], path: Option<&[u8]>, output: &mut [u8; 64]) -> Result<usize, isize> {
+    let fd = path.map_or(0, |path| sys_open(path, O_RDONLY, 0));
+    if fd < 0 {
+        return Err(fd);
+    }
+    let result = match applet {
+        b"sha256sum" => stream_hash(fd as usize, Sha256::new(), Sha256::update, Sha256::finalize, output),
+        b"sha512sum" => stream_hash(fd as usize, Sha512::new(), Sha512::update, Sha512::finalize, output),
+        _ => stream_hash(fd as usize, Md5::new(), Md5::update, Md5::finalize, output),
+    };
+    if path.is_some() {
+        sys_close(fd as usize);
+    }
+    result
+}
+
 fn cmd_hashsum(applet: &[u8], args: &[&[u8]]) -> usize {
     let mut check = false;
     let mut files: [&[u8]; 32] = [b""; 32];
@@ -298,18 +334,12 @@ fn cmd_hashsum(applet: &[u8], args: &[&[u8]]) -> usize {
                 let hex = &line[..sp];
                 let mut rest = &line[sp..];
                 while rest.starts_with(b" ") || rest.starts_with(b"*") { rest = &rest[1..]; }
-                let Some(target) = read_path_all(rest, 32 * 1024 * 1024) else {
-                    write_str(1, rest); write_str(1, b": FAILED open\n"); all_ok = false; continue;
-                };
-                let ok = match applet {
-                    b"sha256sum" => eq_hex(&Sha256::digest(target.as_slice()), hex),
-                    b"sha512sum" => {
-                        let mut h = Sha512::new(); h.update(target.as_slice());
-                        eq_hex(&h.finalize(), hex)
-                    }
-                    _ => {
-                        let mut h = Md5::new(); h.update(target.as_slice());
-                        eq_hex(&h.finalize(), hex)
+                let mut digest = [0u8; 64];
+                let ok = match hash_input(applet, Some(rest), &mut digest) {
+                    Ok(len) => eq_hex(&digest[..len], hex),
+                    Err(error) => {
+                        report_io_error(applet, rest, error);
+                        false
                     }
                 };
                 write_str(1, rest);
@@ -319,35 +349,27 @@ fn cmd_hashsum(applet: &[u8], args: &[&[u8]]) -> usize {
         return if all_ok { 0 } else { 1 };
     }
 
-    for fi in 0..nfiles {
-        let data = if files[fi] == b"-" { read_fd_all(0, 32 * 1024 * 1024) } else { read_path_all(files[fi], 32 * 1024 * 1024) };
-        let Some(d) = data else { return 1; };
-        let mut hbuf = [0u8; 128];
-        let hlen = match applet {
-            b"sha256sum" => {
-                let dig = Sha256::digest(d.as_slice());
-                to_hex(&dig, &mut hbuf[..64]);
-                64
-            }
-            b"sha512sum" => {
-                let mut h = Sha512::new(); h.update(d.as_slice());
-                let dig = h.finalize();
-                to_hex(&dig, &mut hbuf[..128]);
-                128
-            }
-            _ => {
-                let mut h = Md5::new(); h.update(d.as_slice());
-                let dig = h.finalize();
-                to_hex(&dig, &mut hbuf[..32]);
-                32
+    let mut status = 0;
+    for &file in &files[..nfiles] {
+        let mut digest = [0u8; 64];
+        let path = (file != b"-").then_some(file);
+        let len = match hash_input(applet, path, &mut digest) {
+            Ok(len) => len,
+            Err(error) => {
+                report_io_error(applet, file, error);
+                status = 1;
+                continue;
             }
         };
+        let mut hbuf = [0u8; 128];
+        let hlen = len * 2;
+        to_hex(&digest[..len], &mut hbuf[..hlen]);
         write_str(1, &hbuf[..hlen]);
         write_str(1, b"  ");
-        write_str(1, files[fi]);
+        write_str(1, file);
         write_str(1, b"\n");
     }
-    0
+    status
 }
 
 // ============================================================================

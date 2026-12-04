@@ -1,0 +1,6 @@
+/tmp/tmp.brbgsPmgFb/data: OK
+PASS sha256sum actual 33554433-byte file, manifest verification, and stdin
+/tmp/tmp.brbgsPmgFb/data: OK
+PASS sha512sum actual 33554433-byte file, manifest verification, and stdin
+/tmp/tmp.brbgsPmgFb/data: OK
+PASS md5sum actual 33554433-byte file, manifest verification, and stdin
