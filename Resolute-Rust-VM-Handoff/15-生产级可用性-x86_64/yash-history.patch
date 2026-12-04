@@ -1,0 +1,56 @@
+--- a/yash-cli-3.8.0/src/startup/input.rs
++++ b/yash-cli-3.8.0/src/startup/input.rs
+@@ -27,9 +27,12 @@
+ use super::args::Source;
+ use std::cell::RefCell;
+ use std::ffi::CString;
++use std::fs::OpenOptions;
++use std::io::Write;
++use std::os::unix::fs::OpenOptionsExt;
+ use thiserror::Error;
+ use yash_env::Env;
+-use yash_env::input::Echo;
++use yash_env::input::{Context, Echo, Input, Result as InputResult};
+ use yash_env::input::EofGuard;
+ use yash_env::input::FdReader2;
+ use yash_env::input::Reporter;
+@@ -153,6 +156,26 @@
+     }
+ }
+ 
++struct History<'a, 'b, S, T> {
++    inner: T,
++    env: Option<&'a RefCell<&'b mut Env<S>>>,
++}
++
++impl<S, T: Input> Input for History<'_, '_, S, T> {
++    async fn next_line(&mut self, context: &Context) -> InputResult {
++        let line = self.inner.next_line(context).await?;
++        if !line.trim().is_empty() && let Some(env) = self.env {
++            let env = env.borrow();
++            if let Some(path) = env.variables.get_scalar("HISTFILE").filter(|path| !path.is_empty())
++                && let Ok(mut file) = OpenOptions::new().create(true).append(true).mode(0o600).open(path)
++            {
++                let _ = file.write_all(line.as_bytes());
++            }
++        }
++        Ok(line)
++    }
++}
++
+ /// Creates an input object from a file descriptor.
+ ///
+ /// This function creates an [`FdReader2`] object from the given file descriptor
+@@ -173,7 +196,11 @@
+     } else {
+         // The order of these decorators is important. The prompt should be shown after
+         // the job status is reported, and both should be shown again if an EOF is ignored.
+-        let prompter = Prompter::new(basic_input, ref_env);
++        let history = History {
++            inner: basic_input,
++            env: (fd == Fd::STDIN && env.system.isatty(Fd::STDIN)).then_some(ref_env),
++        };
++        let prompter = Prompter::new(history, ref_env);
+         let reporter = Reporter::new(prompter, ref_env);
+         Box::new(EofGuard::new(reporter, fd, ref_env))
+     }

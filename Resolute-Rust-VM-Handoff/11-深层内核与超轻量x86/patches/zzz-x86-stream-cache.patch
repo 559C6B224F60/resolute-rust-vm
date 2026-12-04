@@ -1,0 +1,151 @@
+--- a/kernel/core/src/fs/fs_impls/ext2/inode/file.rs
++++ b/kernel/core/src/fs/fs_impls/ext2/inode/file.rs
+@@ -19,6 +19,17 @@
+ 
+ // Keep DMA bounce buffers within a few pages even on fragmented guests.
+ const DIRECT_IO_BLOCKS: usize = 16;
++
++// Keep sequential file I/O bounded on larger SMP guests. Asterinas currently
++// has no global page-cache shrinker, so streaming writes must release already
++// persisted pages before unrelated allocations run out of frames.
++const STREAM_WINDOW: usize = 4 * 1024 * 1024;
++
++fn previous_stream_window(offset: usize, len: usize) -> Option<core::ops::Range<usize>> {
++    let boundary = offset / STREAM_WINDOW * STREAM_WINDOW;
++    (boundary >= STREAM_WINDOW && offset - boundary < len.min(STREAM_WINDOW))
++        .then(|| boundary - STREAM_WINDOW..boundary)
++}
+ 
+ impl Inode {
+     /// Reads file data at `offset` through the page cache.
+@@ -241,6 +252,12 @@
+ 
+         let read_len = writer.avail().min(file_size - offset);
+         writer.limit(read_len);
++        if crate::vm::mem_total() >= 120 * 1024 * 1024
++            && osdk_frame_allocator::load_total_free_size() < 96 * 1024 * 1024
++            && let Some(range) = previous_stream_window(offset, read_len)
++        {
++            self.page_cache().evict_range(range)?;
++        }
+         self.page_cache().read(offset, writer)?;
+         Ok(read_len)
+     }
+@@ -256,6 +273,11 @@
+             .checked_add(write_len)
+             .ok_or_else(|| Error::with_message(Errno::EINVAL, "write range overflow"))?;
+         let old_size = self.file_size();
++        if offset >= old_size && crate::vm::mem_total() >= 120 * 1024 * 1024
++            && let Some(range) = previous_stream_window(offset, write_len)
++        {
++            self.page_cache().invalidate_range(range)?;
++        }
+ 
+         if let Err(err) = self.prepare_write(fs, offset, end) {
+             self.rollback_write(old_size, end);
+--- a/kernel/core/src/init.rs
++++ b/kernel/core/src/init.rs
+@@ -142,7 +142,9 @@
+ // The main function of the first (non-idle) kernel thread
+ fn first_kthread() {
+     println!("Spawn the first kernel thread");
+-    osdk_heap_allocator::configure_object_cache(crate::vm::mem_total());
++    let memory = crate::vm::mem_total();
++    osdk_heap_allocator::configure_object_cache(memory);
++    osdk_frame_allocator::configure_shared_pool(memory);
+ 
+     let init_mnt_ns = MountNamespace::get_init_singleton();
+     let fs_resolver = init_mnt_ns.new_path_resolver();
+--- a/osdk/deps/frame-allocator/src/lib.rs
++++ b/osdk/deps/frame-allocator/src/lib.rs
+@@ -39,6 +39,8 @@
+ mod cache;
+ mod chunk;
+ mod pools;
++
++pub use pools::configure_shared_pool;
+ mod set;
+ mod smp_counter;
+ 
+--- a/osdk/deps/frame-allocator/src/pools/mod.rs
++++ b/osdk/deps/frame-allocator/src/pools/mod.rs
+@@ -6,7 +6,7 @@
+     alloc::Layout,
+     cell::RefCell,
+     ops::DerefMut,
+-    sync::atomic::{AtomicUsize, Ordering},
++    sync::atomic::{AtomicBool, AtomicUsize, Ordering},
+ };
+ 
+ use ostd::{
+@@ -19,6 +19,17 @@
+ use crate::chunk::{BuddyOrder, greater_order_of, lesser_order_of, size_of_order, split_to_chunks};
+ 
+ use super::set::BuddySet;
++
++static SHARED_POOL: AtomicBool = AtomicBool::new(false);
++
++/// Large SMP VMs share the backing buddy lists across cores. The small
++/// per-CPU frame caches still absorb common one-to-four-page allocations.
++pub fn configure_shared_pool(usable_memory: usize) {
++    SHARED_POOL.store(
++        usable_memory >= 120 * 1024 * 1024 && ostd::cpu::num_cpus() > 1,
++        Ordering::Relaxed,
++    );
++}
+ 
+ /// The global free buddies.
+ static GLOBAL_POOL: SpinLock<BuddySet<MAX_BUDDY_ORDER>, LocalIrqDisabled> =
+@@ -60,9 +71,17 @@
+     let align_order = greater_order_of(layout.align());
+     let order = size_order.max(align_order);
+ 
++    let shared = SHARED_POOL.load(Ordering::Relaxed);
+     let mut chunk_addr = None;
+ 
+-    if order < MAX_LOCAL_BUDDY_ORDER {
++    if shared && local_pool.total_size() != 0 {
++        // Return the earlier boot allocations to the shared free lists once.
++        for local_order in (0..MAX_LOCAL_BUDDY_ORDER).rev() {
++            while let Some(addr) = local_pool.alloc_chunk(local_order) {
++                global_pool.get().insert_chunk(addr, local_order);
++            }
++        }
++    } else if !shared && order < MAX_LOCAL_BUDDY_ORDER {
+         chunk_addr = local_pool.alloc_chunk(order);
+     }
+ 
+@@ -87,7 +106,9 @@
+         );
+     }
+ 
+-    balancing::balance(local_pool.deref_mut(), &mut global_pool);
++    if !shared {
++        balancing::balance(local_pool.deref_mut(), &mut global_pool);
++    }
+ 
+     chunk_addr
+ }
+@@ -102,7 +123,9 @@
+ 
+     do_dealloc(&mut local_pool, &mut global_pool, segments);
+ 
+-    balancing::balance(local_pool.deref_mut(), &mut global_pool);
++    if !SHARED_POOL.load(Ordering::Relaxed) {
++        balancing::balance(local_pool.deref_mut(), &mut global_pool);
++    }
+ }
+ 
+ pub(super) fn add_free_memory(_guard: &DisabledLocalIrqGuard, addr: Paddr, size: usize) {
+@@ -118,9 +141,10 @@
+     global_pool: &mut OnDemandGlobalLock,
+     segments: impl Iterator<Item = (Paddr, usize)>,
+ ) {
++    let shared = SHARED_POOL.load(Ordering::Relaxed);
+     segments.for_each(|(addr, size)| {
+         split_to_chunks(addr, size).for_each(|(addr, order)| {
+-            if order >= MAX_LOCAL_BUDDY_ORDER {
++            if shared || order >= MAX_LOCAL_BUDDY_ORDER {
+                 global_pool.get().insert_chunk(addr, order);
+             } else {
+                 local_pool.insert_chunk(addr, order);

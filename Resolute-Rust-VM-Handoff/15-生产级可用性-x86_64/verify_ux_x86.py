@@ -119,7 +119,11 @@ def with_memory(mode, dist, evidence, ram):
                 command(guest, 'date +%Y', r'^(202[6-9]|20[3-9][0-9]|2[1-9][0-9]{2}|[3-9][0-9]{3})$')
                 if index == 1:
                     command(guest, 'echo ux-persist | tr a-z A-Z > /root/ux-persist')
+                    if mode == 'ubuntu' and ram == 32:
+                        command(guest, 'echo ux-yash-history', r'^ux-yash-history$')
                 command(guest, 'cat /root/ux-persist', r'^UX-PERSIST$')
+                if index == 2 and mode == 'ubuntu' and ram == 32:
+                    command(guest, 'cat /root/.sh_history', r'^echo ux-yash-history$')
                 stop(guest)
         fsck_image(disk / DISK[mode], evidence)
 
@@ -380,7 +384,11 @@ def local_tls(mode, dist, evidence, mirror, checks):
                 command(guest, 'vm-share pull ca.crt /etc/ssl/certs/ca-certificates.crt')
                 if mode == 'pure-rust':
                     command(guest, 'vm-share pull test.asc /etc/apt/test.asc')
+                    release = web / 'dists/check/InRelease'
+                    checksum = hashlib.sha256(release.read_bytes()).hexdigest()
                     command(guest, f'fetch -I --retry 0 {url}/dists/check/InRelease', r'^HTTP/1\.[01] 200')
+                    command(guest, f'fetch --sha256 {checksum} -o /tmp/verified {url}/dists/check/InRelease')
+                    command(guest, 'sha256sum /tmp/verified', '^' + checksum)
                     command(guest, f"printf 'deb [signed-by=/etc/apt/test.asc] {url} check main\\n' > /etc/apt/sources.list")
                     command(guest, 'apt-get update', 'GOODSIG')
                     command(guest, 'rm -f /var/cache/apt/archives/hello-resolute_2.10-1_amd64.deb')

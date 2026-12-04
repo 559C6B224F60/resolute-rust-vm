@@ -18,5 +18,11 @@ else
     BIN="$TMP/bin"
     bash "$UX/build_userspace.sh" "$BIN"
 fi
+if [[ -n "${RESOLUTE_X86_YASH_BIN:-}" ]]; then
+    YASH=$RESOLUTE_X86_YASH_BIN
+else
+    YASH="$TMP/yash3"
+    bash "$UX/build_yash.sh" "$YASH"
+fi
 python3 "$UX/overlay_ubuntu.py" "${RESOLUTE_UBUNTU_CHECKPOINT:-$ROOT/resolute-ubuntu-x86_64}" \
-    "$BOOT" "$BIN" "$DEST"
+    "$BOOT" "$BIN" "$YASH" "$DEST"

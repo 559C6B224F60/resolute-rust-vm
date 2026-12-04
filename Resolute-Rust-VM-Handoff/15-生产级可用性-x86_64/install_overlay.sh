@@ -11,6 +11,7 @@ for app in vm-share tty-resize vm-top vm-doctor; do
     ln -sfn resolute-x86-ux "$root/usr/bin/$app"
 done
 if [ "$mode" = ubuntu ]; then
+    install -D -m 0755 "${4:?specify the x86 yash3 binary}" "$root/usr/local/bin/yash3"
     install -D -m 0755 "$bin/stripped/resolute-apt" "$root/usr/local/bin/resolute-apt"
     install -D -m 0644 "$UX/overlay/resolute-shellrc" "$root/etc/resolute-shellrc"
     mkdir -p "$root/etc/resolute/services.d" "$root/data"

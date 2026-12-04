@@ -46,7 +46,7 @@ def overlay_commands(overlay):
             yield f'set_inode_field {target} gid 0'
 
 
-def build(base, boot, binaries, destination):
+def build(base, boot, binaries, yash, destination):
     if destination.exists() or destination.is_symlink():
         raise ValueError(f'destination exists: {destination}')
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -62,7 +62,7 @@ def build(base, boot, binaries, destination):
         (esp_offset, esp_size), (root_offset, root_size) = extents(disk)
         run('dd', f'if={disk}', f'of={fs}', 'bs=4M', f'skip={root_offset}', f'count={root_size}',
             'iflag=skip_bytes,count_bytes', 'conv=sparse', 'status=none')
-        run('bash', UX / 'install_overlay.sh', 'ubuntu', overlay, binaries)
+        run('bash', UX / 'install_overlay.sh', 'ubuntu', overlay, binaries, yash)
         commands = scratch / 'debugfs.commands'
         commands.write_text('\n'.join(overlay_commands(overlay)) + '\n')
         result = subprocess.run(['debugfs', '-w', '-f', commands, fs], check=True, text=True, capture_output=True)
@@ -95,5 +95,6 @@ if __name__ == '__main__':
     parser.add_argument('base', type=Path)
     parser.add_argument('boot', type=Path)
     parser.add_argument('binaries', type=Path)
+    parser.add_argument('yash', type=Path)
     parser.add_argument('destination', type=Path)
     build(**vars(parser.parse_args()))

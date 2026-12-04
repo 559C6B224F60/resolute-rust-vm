@@ -183,7 +183,11 @@ pub fn apt(args: &[&[u8]], env: Env) -> Result<usize> {
     if matches!(args, [b"list", b"--installed"]) {
         return exec(
             b"/usr/bin/dpkg-query",
-            &[b"-W", b"-f=${binary:Package} ${Version} ${Architecture}\n"],
+            &[
+                b"-W",
+                b"-f",
+                b"${binary:Package} ${Version} ${Architecture}\n",
+            ],
             env,
         );
     }
