@@ -1,0 +1,5 @@
+"HEAD /dists/check/InRelease HTTP/1.1" 200 -
+"GET /dists/check/InRelease HTTP/1.1" 200 -
+"GET /dists/check/InRelease HTTP/1.1" 200 -
+"GET /dists/check/main/binary-amd64/Packages.gz HTTP/1.1" 200 -
+"GET /pool/hello-resolute.deb HTTP/1.1" 200 -

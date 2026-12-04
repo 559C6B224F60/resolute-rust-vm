@@ -1,0 +1,33 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -90,7 +90,7 @@
+ 
+ extern "C" fn entry(stack: *const usize) -> ! {
+     let (argv, argc, _, _) = parse_stack(stack);
+-    if argc != 4 {
++    if argc != 4 && argc != 5 {
+         fail(format_args!("invalid HTTP request"));
+     }
+     let arg = |index: usize| {
+@@ -101,6 +101,12 @@
+         core::str::from_utf8(bytes).unwrap()
+     };
+     let (host, authority, path) = (arg(1), arg(2), arg(3));
++    let method = if argc == 5 {
++        if arg(4) != "HEAD" { fail(format_args!("unsupported HTTP method")); }
++        "HEAD"
++    } else {
++        "GET"
++    };
+     if !path.starts_with('/') || authority.len() + path.len() > 4096 {
+         fail(format_args!("invalid HTTP request"));
+     }
+@@ -113,7 +119,7 @@
+     let mut connection = UnbufferedClientConnection::new(Arc::new(config), server)
+         .unwrap_or_else(|e| fail(format_args!("{e}")));
+     let request = format!(
+-        "GET {path} HTTP/1.1\r\nHost: {authority}\r\nUser-Agent: Resolute-APT\r\nConnection: close\r\n\r\n"
++        "{method} {path} HTTP/1.1\r\nHost: {authority}\r\nUser-Agent: Resolute-APT\r\nConnection: close\r\n\r\n"
+     );
+     exchange(&mut connection, request.as_bytes());
+     sys_exit(0)

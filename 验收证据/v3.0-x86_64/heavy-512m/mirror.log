@@ -1,0 +1,8 @@
+"GET /dists/resolute/InRelease HTTP/1.1" 200 -
+"GET /dists/resolute/main/binary-amd64/Packages.gz HTTP/1.1" 200 -
+"GET /dists/resolute/universe/binary-amd64/Packages.gz HTTP/1.1" 200 -
+"GET /pool/main/libo/libonig/libonig5_6.9.10-1build1_amd64.deb HTTP/1.1" 200 -
+"GET /pool/main/j/jq/libjq1_1.8.1-4ubuntu1_amd64.deb HTTP/1.1" 200 -
+"GET /pool/main/j/jq/jq_1.8.1-4ubuntu1_amd64.deb HTTP/1.1" 200 -
+"GET /pool/universe/t/tree/tree_2.3.1-1_amd64.deb HTTP/1.1" 200 -
+"GET /pool/main/h/hello/hello_2.10-5build1_amd64.deb HTTP/1.1" 200 -

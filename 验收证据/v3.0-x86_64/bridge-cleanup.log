@@ -1,0 +1,2 @@
+PASS unauthenticated request denied
+PASS launcher SIGTERM, QEMU reaped and bridge listener closed

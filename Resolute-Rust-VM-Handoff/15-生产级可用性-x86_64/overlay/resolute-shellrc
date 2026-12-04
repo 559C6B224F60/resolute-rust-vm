@@ -1,0 +1,6 @@
+PS1='resolute# '
+HISTFILE=/root/.sh_history
+export LANG=C.UTF-8
+alias ll='ls -l'
+alias la='ls -la'
+alias history='cat "$HISTFILE"'

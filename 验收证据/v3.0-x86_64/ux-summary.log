@@ -1,0 +1,25 @@
+PASS ubuntu-24m
+PASS ubuntu-32m
+PASS ubuntu-48m
+PASS ubuntu-bridge
+PASS data-service
+PASS ubuntu-http-32m
+PASS pure-rust-12m
+PASS pure-rust-16m
+PASS pure-rust-24m
+PASS terminal
+PASS pure-rust-bridge
+PASS ubuntu-local-tls
+PASS pure-rust-local-tls
+PASS heavy-512m
+PASS heavy-1024m
+FAIL ubuntu-public-tls: 'fetch https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease /tmp/public-InRelease' returned 100
+fetch https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease /tmp/public-InRelease
+E: Failed to fetch https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease
+
+FAIL pure-rust-public-tls: 'fetch https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease /tmp/public-InRelease' returned 100
+fetch https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease /tmp/public-InRelease
+E: Failed to fetch https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease
+E: Failed to fetch https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease
+E: Failed to fetch https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease
+

@@ -1,0 +1,101 @@
+--- a/osdk/deps/heap-allocator/src/allocator.rs
++++ b/osdk/deps/heap-allocator/src/allocator.rs
+@@ -5,6 +5,7 @@
+ use core::{
+     alloc::{AllocError, Layout},
+     cell::RefCell,
++    sync::atomic::{AtomicUsize, Ordering},
+ };
+ 
+ use ostd::{
+@@ -155,13 +156,18 @@
+ 
+ static GLOBAL_POOL: SpinLock<Heap, LocalIrqDisabled> = SpinLock::new(Heap::new());
+ 
+-/// The maximum size in bytes of the object cache of each slot size class.
+-const OBJ_CACHE_MAX_SIZE: usize = 8 * PAGE_SIZE;
+-/// The expected size in bytes of the object cache of each slot size class.
+-///
+-/// If the cache exceeds the maximum size or is empty, it will be adjusted to
+-/// this size.
+-const OBJ_CACHE_EXPECTED_SIZE: usize = 2 * PAGE_SIZE;
++/// Refill and drain target per CPU and size class. Slabs remain demand allocated.
++static OBJECT_CACHE_TARGET: AtomicUsize = AtomicUsize::new(2 * PAGE_SIZE);
++
++pub fn configure_object_cache(usable_memory: usize) {
++    // Boot memory excludes the firmware holes and the kernel image.
++    let pages = match usable_memory / (1024 * 1024) {
++        0..=119 => 2,
++        120..=479 => 4,
++        _ => 8,
++    };
++    OBJECT_CACHE_TARGET.store(pages * PAGE_SIZE, Ordering::Relaxed);
++}
+ 
+ struct ObjectCache<const SLOT_SIZE: usize> {
+     list: SlabSlotList<SLOT_SIZE>,
+@@ -184,7 +190,8 @@
+ 
+         let size_class = CommonSizeClass::from_size(SLOT_SIZE).unwrap();
+         let mut global_pool = GLOBAL_POOL.lock();
+-        for _ in 0..OBJ_CACHE_EXPECTED_SIZE / SLOT_SIZE {
++        let target = OBJECT_CACHE_TARGET.load(Ordering::Relaxed);
++        for _ in 0..target / SLOT_SIZE {
+             if let Ok(slot) = global_pool.alloc(size_class) {
+                 self.list.push(slot);
+                 self.list_size += SLOT_SIZE;
+@@ -204,7 +211,8 @@
+     }
+ 
+     fn dealloc(&mut self, slot: HeapSlot, class: CommonSizeClass) -> Result<(), AllocError> {
+-        if self.list_size + SLOT_SIZE < OBJ_CACHE_MAX_SIZE {
++        let target = OBJECT_CACHE_TARGET.load(Ordering::Relaxed);
++        if self.list_size + SLOT_SIZE < 4 * target {
+             self.list.push(slot);
+             self.list_size += SLOT_SIZE;
+             return Ok(());
+@@ -212,7 +220,7 @@
+ 
+         let mut global_pool = GLOBAL_POOL.lock();
+         global_pool.dealloc(slot, class)?;
+-        for _ in 0..(self.list_size - OBJ_CACHE_EXPECTED_SIZE) / SLOT_SIZE {
++        for _ in 0..(self.list_size - target) / SLOT_SIZE {
+             let slot = self.list.pop().expect("The cache size should be ample");
+             global_pool.dealloc(slot, class)?;
+             self.list_size -= SLOT_SIZE;
+--- a/osdk/deps/heap-allocator/src/lib.rs
++++ b/osdk/deps/heap-allocator/src/lib.rs
+@@ -24,7 +24,7 @@
+ #[cfg(ktest)]
+ mod test;
+ 
+-pub use allocator::{HeapAllocator, type_from_layout};
++pub use allocator::{HeapAllocator, configure_object_cache, type_from_layout};
+ pub use cpu_local_allocator::{CpuLocalBox, alloc_cpu_local};
+ 
+ cpu_local! {
+--- a/kernel/core/src/init.rs
++++ b/kernel/core/src/init.rs
+@@ -142,6 +142,7 @@
+ // The main function of the first (non-idle) kernel thread
+ fn first_kthread() {
+     println!("Spawn the first kernel thread");
++    osdk_heap_allocator::configure_object_cache(crate::vm::mem_total());
+ 
+     let init_mnt_ns = MountNamespace::get_init_singleton();
+     let fs_resolver = init_mnt_ns.new_path_resolver();
+--- a/kernel/core/comps/time/src/rtc/cmos.rs
++++ b/kernel/core/comps/time/src/rtc/cmos.rs
+@@ -164,9 +164,9 @@
+     }
+ 
+     fn check_presence(&mut self) -> bool {
+-        // If a working CMOS RTC is present, `VRT` should be set and all other reserved bits should
+-        // not be set.
+-        self.read_register_impl(Register::StatusD as u8) == StatusD::VRT.bits()
++        // Register D reserved bits may vary with the chipset. 0xff is an absent bus.
++        let status = self.read_register_impl(Register::StatusD as u8);
++        status != 0xff && StatusD::from_bits_truncate(status).contains(StatusD::VRT)
+     }
+ 
+     fn read_register_impl(&mut self, reg: u8) -> u8 {

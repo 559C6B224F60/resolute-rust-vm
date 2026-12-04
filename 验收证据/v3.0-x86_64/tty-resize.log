@@ -1,0 +1,2 @@
+PASS boot prompt sent without a terminal size query
+PASS tty-resize CSI response, verified with stty size
