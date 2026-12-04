@@ -7,14 +7,14 @@ target=${2:?cargo build directory required}
 runtime="$here/../12-Rust包管理与用户态/resolute-os-rt"
 
 RUSTFLAGS="-C link-arg=-T$runtime/user-aarch64.ld -C relocation-model=static -C panic=abort" \
-    cargo build --offline --locked --release --target aarch64-unknown-none-softfloat \
+    env -u LD_PRELOAD -u FAKEROOTKEY cargo build --offline --locked --release --target aarch64-unknown-none-softfloat \
     --manifest-path "$here/vm-init/Cargo.toml" --target-dir "$target"
 RUSTFLAGS="-Zunstable-options -Clinker=rust-lld -Clinker-flavor=gnu-lld -Clink-self-contained=yes" \
-    cargo build --offline --locked --release --target aarch64-unknown-linux-musl \
+    env -u LD_PRELOAD -u FAKEROOTKEY cargo build --offline --locked --release --target aarch64-unknown-linux-musl \
     --manifest-path "$here/vm-maint/Cargo.toml" --target-dir "$target"
 
 RUSTFLAGS="-C link-arg=-T$runtime/user-aarch64.ld -C relocation-model=static -C panic=abort" \
-    cargo build --offline --locked --release --target aarch64-unknown-none-softfloat \
+    env -u LD_PRELOAD -u FAKEROOTKEY cargo build --offline --locked --release --target aarch64-unknown-none-softfloat \
     --manifest-path "$here/vm-share/Cargo.toml" --target-dir "$target"
 install -D -m 0755 "$target/aarch64-unknown-none-softfloat/release/vm-share" "$root/usr/local/bin/vm-share"
 "${LLVM_STRIP:-/usr/lib/llvm-22/bin/llvm-strip}" --strip-all "$root/usr/local/bin/vm-share"
@@ -27,7 +27,7 @@ ln -s "$runtime" "$apt_source/12-Rust包管理与用户态/resolute-os-rt"
 ln -s "$here/../14-Rust核心系统重写/resolute-nostd-core" "$apt_source/14/resolute-nostd-core"
 patch --batch -d "$apt_source/14/resolute-apt" -p1 < "$here/apt-progress.patch"
 RUSTFLAGS="-C link-arg=-T$runtime/user-aarch64.ld -C relocation-model=static -C panic=abort" \
-    cargo build --offline --locked --release --target aarch64-unknown-none-softfloat \
+    env -u LD_PRELOAD -u FAKEROOTKEY cargo build --offline --locked --release --target aarch64-unknown-none-softfloat \
     --manifest-path "$apt_source/14/resolute-apt/Cargo.toml" --target-dir "$target"
 install -D -m 0755 "$target/aarch64-unknown-none-softfloat/release/resolute-apt" "$root/usr/local/bin/resolute-apt"
 

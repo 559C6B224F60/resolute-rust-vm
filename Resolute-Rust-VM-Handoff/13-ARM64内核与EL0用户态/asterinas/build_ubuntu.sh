@@ -36,7 +36,7 @@ if [[ -z "${RESOLUTE_ARM64_MUSL_BUILD:-}" ]]; then
         "$root_source/12-Rust包管理与用户态/resolute-dpkg" \
         "$root_source/12-Rust包管理与用户态/resolute-dpkg-query"; do
         RUSTFLAGS="$musl_flags" \
-            cargo build --offline --locked --release --target aarch64-unknown-linux-musl \
+            env -u LD_PRELOAD -u FAKEROOTKEY cargo build --offline --locked --release --target aarch64-unknown-linux-musl \
             --manifest-path "$pkg/Cargo.toml" --target-dir "$work/compat"
     done
 fi
@@ -55,6 +55,8 @@ sed -i '/^patch .*yash-debian-local.patch/a patch --batch -d "$shell_src" -p1 < 
     "$work/userspace/tools/userspace.sh"
 (
     cd "$work/userspace"
+    # Cross compilation does not need simulated ownership or interposed libc.
+    unset LD_PRELOAD FAKEROOTKEY
     STAGE="$work/userland" RUSTFLAGS="$musl_flags" sh tools/userspace.sh
 )
 install -d "$root/usr/lib/resolute" "$root/usr/local/bin" "$root/usr/local/sbin" \
