@@ -22,7 +22,7 @@ U="$WORK/bin"
 V10="$U"
 mkdir -p "$OUT" "$EV"
 
-RESOLUTE_CARGO_TARGET_DIR="$WORK/tool-target" \
+RESOLUTE_CARGO_TARGET_DIR="${RESOLUTE_CARGO_TARGET_DIR:-"$WORK/tool-target"}" \
     bash "$ROOT/14-Rust核心系统重写/build_package_tools.sh" compat "$U"
 
 echo "=== 1. Unpack v0.7 source tree and stage all x86 kernel patches ==="
@@ -132,11 +132,11 @@ truncate -s 2G "$STAGE/root.ext2"
 mke2fs -q -F -t ext2 -b 4096 -I 256 -m 0 -O none,filetype,sparse_super,large_file -L RESOLUTE -d "$STAGE/rootfs" "$STAGE/root.ext2"'''
 assert old_pack in rs, "old_pack not found in root.sh"
 if os.environ.get("RESOLUTE_RUST_APT_DEFAULT") == "1":
-    new_pack = new_pack.replace(
-        'truncate -s 2G "$STAGE/root.ext2"',
-        f'python3 "{root}/14-Rust核心系统重写/stage_rust_apt.py" "$STAGE/rootfs"\n'
-        'truncate -s 2G "$STAGE/root.ext2"',
-    )
+    start = new_pack.index('rm -f "$STAGE/rootfs/usr/bin/gnu"*')
+    end = new_pack.index('truncate -s 2G "$STAGE/root.ext2"', start)
+    new_pack = (new_pack[:start]
+                + f'python3 "{root}/14-Rust核心系统重写/stage_rust_apt.py" "$STAGE/rootfs"\n'
+                + new_pack[end:])
     launcher = src / "start-linux.sh"
     launcher.write_text(launcher.read_text().replace('${VM_NET:-off}', '${VM_NET:-nat}')
                         .replace('"") default_ram=96 ;;', '"") default_ram=32 ;;'))
@@ -173,6 +173,13 @@ rb = rb.replace(
     "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY\npython3 -B tools/install-packages.py",
 )
 (src / "rebuild.sh").write_text(rb)
+
+# Provision the bundled XZ archives before the micro-memory gates. At this
+# point the Rust dpkg wrapper has yet to be installed in the base image.
+provision = src / "tools/install-packages.py"
+provision.write_text(provision.read_text().replace(
+    'boot(vm,network="nat")', 'boot(vm,ram=64,network="nat")', 1,
+))
 
 # Capture failed provisioning boots without changing the published acceptance suite.
 acceptance = src / "checks/acceptance.py"

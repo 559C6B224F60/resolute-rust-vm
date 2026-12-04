@@ -309,7 +309,7 @@ unsafe extern "C" fn start(stack: *const usize) -> ! {
     setup();
     let tiny = small();
     let ultra_low = ultra_low_ram();
-    let prefer_pure_rescue = cfg!(any(feature = "pure-shell", target_arch = "aarch64")) || inherited.iter().any(|&p| {
+    let prefer_pure_rescue = cfg!(feature = "pure-shell") || inherited.iter().any(|&p| {
         let s = unsafe { cstr_slice(p as *const u8) }; s == b"RESOLUTE_PURE_RESCUE=1"
     });
     line(b"Ubuntu Base 26.04 | Asterinas Rust kernel | persistent root disk");

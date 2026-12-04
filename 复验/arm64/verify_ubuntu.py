@@ -59,6 +59,8 @@ def shutdown(p):
 
 def verify_archive(p, uri):
     conf = "-o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=-"
+    passwd = "base-passwd_3.6.8_arm64.deb"
+    passwd_hash = "c339cecc1657dbfb18c6bd561d4be786c82a07607af7787e334ab4537951f73c"
     for cmd, marker in [
         ("cat /etc/resolv.conf", "nameserver"),
         (f"printf 'Types: deb\\nURIs: {uri}\\nSuites: resolute\\nComponents: main universe\\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\\n' > /tmp/ubuntu.sources", None),
@@ -72,6 +74,13 @@ def verify_archive(p, uri):
     ]:
         print(f"$ {cmd}", flush=True)
         print(run_cmd(p, cmd, 0, marker), flush=True)
+    if int(memory) >= 64:
+        cmd = (f"/usr/lib/apt/apt-helper download-file {uri}/pool/main/b/base-passwd/{passwd} "
+               f"/tmp/{passwd} SHA256:{passwd_hash}")
+        print(run_cmd(p, cmd, 0), flush=True)
+        cmd = (f"export DEBIAN_FRONTEND=noninteractive; dpkg -i /tmp/{passwd} && "
+               "/usr/sbin/update-passwd --dry-run && dpkg-query -W base-passwd")
+        print(run_cmd(p, cmd, 0, "3.6.8"), flush=True)
 
 
 def create_overlay(disk):

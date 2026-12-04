@@ -56,6 +56,8 @@ def shutdown(p):
 
 def verify_archive(p, uri):
     conf = "-o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=-"
+    passwd = "base-passwd_3.6.8_amd64.deb"
+    passwd_hash = "226c75127e46de2bbd8a329ac7e55781ede395ab8a9be0f269250b24c81b9c36"
     for cmd, marker in [
         ("cat /etc/resolv.conf", "nameserver"),
         (f"printf 'Types: deb\\nURIs: {uri}\\nSuites: resolute\\nComponents: main universe\\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\\n' > /tmp/ubuntu.sources", None),
@@ -63,12 +65,19 @@ def verify_archive(p, uri):
         (f"{cache} policy tree", "Candidate: 2.3.1-1"),
         (f"{app} -s install jq", "Inst libjq1"),
         ("cat /proc/meminfo", "MemAvailable"),
-        (f"{app} -y install jq tree", "Setting up jq"),
-        ("jq --version && tree --version", "tree v"),
+        (f"{app} -y install jq tree hello", "Setting up jq"),
+        ("jq --version && tree --version && hello", "Hello, world!"),
         ("cat /proc/meminfo", "MemAvailable"),
     ]:
         print(f"$ {cmd}", flush=True)
         print(run_cmd(p, cmd, 0, marker), flush=True)
+    if int(memory) >= 64:
+        cmd = (f"/usr/lib/apt/apt-helper download-file {uri}/pool/main/b/base-passwd/{passwd} "
+               f"/tmp/{passwd} SHA256:{passwd_hash}")
+        print(run_cmd(p, cmd, 0), flush=True)
+        cmd = (f"export DEBIAN_FRONTEND=noninteractive; dpkg -i /tmp/{passwd} && "
+               "/usr/sbin/update-passwd --dry-run && dpkg-query -W base-passwd")
+        print(run_cmd(p, cmd, 0, "3.6.8"), flush=True)
 
 
 def create_overlay(disk):
@@ -79,7 +88,7 @@ def create_overlay(disk):
 def verify_reboot(disk):
     p = guest(disk)
     try:
-        result = run_cmd(p, "printf '42\\n' | jq -M . && tree --version", 0, "tree v")
+        result = run_cmd(p, "printf '42\\n' | jq -M . && tree --version && hello", 0, "Hello, world!")
         assert "42" in result.splitlines(), result
         print(result, flush=True)
         shutdown(p)

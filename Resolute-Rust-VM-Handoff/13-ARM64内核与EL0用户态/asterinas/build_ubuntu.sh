@@ -14,6 +14,7 @@ trap 'rm -rf -- "$work"' EXIT
 kernel_dir=${RESOLUTE_ARM64_KERNEL_BUILD:-"$work/kernel"}
 micro=${RESOLUTE_ARM64_MICRO_BUILD:-"$work/micro"}
 tools=${RESOLUTE_ARM64_MUSL_BUILD:-"$work/compat/aarch64-unknown-linux-musl/release"}
+musl_flags="-Zunstable-options -Clinker=rust-lld -Clinker-flavor=gnu-lld -Clink-self-contained=yes"
 if [[ ! -f "$kernel_dir/resolute-arm64-kernel" ]]; then
     bash "$here/build.sh" "$kernel_dir"
 fi
@@ -25,7 +26,7 @@ if [[ -z "${RESOLUTE_ARM64_MUSL_BUILD:-}" ]]; then
         "$root_source/14-Rust核心系统重写/resolute-tar" \
         "$root_source/12-Rust包管理与用户态/resolute-dpkg" \
         "$root_source/12-Rust包管理与用户态/resolute-dpkg-query"; do
-        RUSTFLAGS="-Zunstable-options -Clinker=rust-lld -Clinker-flavor=gnu-lld -Clink-self-contained=yes" \
+        RUSTFLAGS="$musl_flags" \
             cargo build --offline --locked --release --target aarch64-unknown-linux-musl \
             --manifest-path "$pkg/Cargo.toml" --target-dir "$work/compat"
     done
@@ -35,6 +36,14 @@ dist=$work/dist
 mkdir "$root" "$dist"
 printf 'b2b46a37324ea1954e93f293fe6d7c2241daf2fc298c4022e6e4caceeed74cab  %s\n' "$base" | sha256sum -c -
 tar --numeric-owner -xzpf "$base" -C "$root"
+unzip -q "$root_source/Resolute-Rust-VM-0.7.zip" 'userspace/*' 'src/deb-stream/*' \
+    'tools/userspace.sh' -d "$work/userspace"
+sed -i -e 's/x86_64-unknown-linux-musl/aarch64-unknown-linux-musl/g' \
+    -e '/^\.\/tools\/build-init\.sh /d' "$work/userspace/tools/userspace.sh"
+(
+    cd "$work/userspace"
+    STAGE="$work/userland" RUSTFLAGS="$musl_flags" sh tools/userspace.sh
+)
 export RUSTFLAGS="-C link-arg=-T$root_source/12-Rust包管理与用户态/resolute-os-rt/user-aarch64.ld -C relocation-model=static -C panic=abort"
 cargo build --offline --locked --release --target aarch64-unknown-none-softfloat \
     --manifest-path "$root_source/12-Rust包管理与用户态/vm-init/Cargo.toml" --target-dir "$work/target"
@@ -46,7 +55,8 @@ install -m 0755 "$micro/resolute-rescue-aarch64" "$root/usr/local/sbin/resolute-
 install -m 0755 "$micro/resolute-corebox-aarch64" "$root/usr/local/bin/resolute-corebox"
 install -m 0755 "$micro/resolute-sysbox-aarch64" "$root/usr/local/bin/resolute-sysbox"
 install -m 0755 "$micro/resolute-apt-aarch64" "$root/usr/local/bin/resolute-apt"
-for name in dpkg dpkg-query gpgv tar; do
+install -m 0755 "$work/userland/overlay/usr/local/bin/yash3" "$root/usr/local/bin/yash3"
+for name in dpkg dpkg-deb dpkg-query gpgv tar; do
     dpkg-divert --admindir "$root/var/lib/dpkg" --quiet --local --add --no-rename \
         --divert "/usr/lib/resolute/$name.distrib" "/usr/bin/$name"
     mv "$root/usr/bin/$name" "$root/usr/lib/resolute/$name.distrib"
@@ -54,12 +64,12 @@ done
 install -m 0755 "$micro/resolute-gpgv-aarch64" "$root/usr/bin/gpgv"
 install -m 0755 "$tools/dpkg" "$root/usr/bin/dpkg"
 install -m 0755 "$tools/dpkg-query" "$root/usr/bin/dpkg-query"
+install -m 0755 "$work/userland/overlay/usr/bin/dpkg-deb" "$root/usr/bin/dpkg-deb"
 install -m 0755 "$tools/tar" "$root/usr/bin/tar"
 install -m 0755 "$tools/resolute-https" "$root/usr/lib/resolute/resolute-https"
-for app in grep egrep fgrep sed find xargs diff cmp gzip gunzip zcat ps pgrep pkill free uptime \
-    vmstat hostname which run-parts ischroot tempfile clear setpriv; do
-    ln -sf ../local/bin/resolute-sysbox "$root/usr/bin/$app"
-done
+sed -i 's@^\(root:[^:]*:0:.*:\)/bin/bash$@\1/usr/local/bin/yash3@' "$root/etc/passwd"
+printf '%s\n' /usr/local/bin/yash3 >> "$root/etc/shells"
+printf "%s\n" "PS1='resolute# '" > "$root/etc/resolute-shellrc"
 rm -f "$root/etc/resolv.conf"
 printf 'nameserver 10.0.2.3\n' > "$root/etc/resolv.conf"
 printf '127.0.0.1 localhost resolute\n' > "$root/etc/hosts"
@@ -74,6 +84,7 @@ EOF
 python3 "$root_source/14-Rust核心系统重写/stage_rust_apt.py" "$root"
 sha256sum "$root/usr/local/sbin/vm-init" "$root/usr/local/sbin/resolute-rescue" \
     "$root/usr/local/bin/resolute-corebox" "$root/usr/local/bin/resolute-sysbox" \
+    "$root/usr/local/bin/yash3" "$root/usr/bin/dpkg-deb" \
     "$root/usr/local/bin/resolute-apt" "$root/usr/bin/gpgv" "$root/usr/bin/dpkg" \
     "$root/usr/bin/dpkg-query" "$root/usr/bin/tar" "$root/usr/lib/resolute/resolute-https" |
     sed "s|$root/||" > "$dist/SHA256SUMS-RUST-BUILD"

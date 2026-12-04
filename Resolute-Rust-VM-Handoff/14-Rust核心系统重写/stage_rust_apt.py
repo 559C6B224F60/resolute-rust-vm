@@ -2,6 +2,7 @@
 """Install the Rust APT front ends and trim their retired Ubuntu runtime."""
 from collections import defaultdict
 import hashlib
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -14,8 +15,44 @@ import sys
 RETIRABLE = {
     'libapt-pkg7.0', 'libstdc++6', 'libssl3t64', 'libseccomp2', 'liblz4-1',
     'libgnutls30t64', 'libgcrypt20', 'libgpg-error0', 'libnettle8t64',
-    'libhogweed6t64', 'libtasn1-6', 'libp11-kit0',
+    'libhogweed6t64', 'libtasn1-6', 'libp11-kit0', 'libunistring5', 'libidn2-0',
+    'libgmp10', 'libsystemd0', 'libproc2-0', 'libncursesw6', 'libsmartcols1',
+    'libudev1', 'openssl-provider-legacy', 'libc-gconv-modules-extra',
 }
+PROTECTED_ABI = {
+    'libc6', 'libc-bin', 'libgcc-s1', 'libzstd1', 'zlib1g', 'liblzma5',
+    'libbz2-1.0', 'libtinfo6',
+}
+REPLACED = {
+    'apt': 'Rust APT with OpenPGP and HTTPS support',
+    'bash': 'Rust yash3 shell at the Bash command path',
+    'diffutils': 'Rust sysbox diff and cmp',
+    'findutils': 'Rust sysbox find and xargs',
+    'gpgv': 'Rust OpenPGP signature verifier',
+    'grep': 'Rust sysbox grep',
+    'gzip': 'Rust sysbox gzip and gunzip',
+    'mawk': 'Rust sysbox awk',
+    'procps': 'Rust sysbox process utilities',
+    'sed': 'Rust sysbox sed',
+    'tar': 'Rust tar',
+}
+SYSBOX = """
+    awk mawk ed sort uniq cut tr tee dd stat df du basename dirname realpath readlink
+    seq yes expr grep egrep fgrep sed find xargs diff cmp gzip gunzip zcat ps pgrep
+    pkill free uptime vmstat kill sleep date hostname which run-parts ischroot
+    tempfile clear setpriv mount umount sha256sum sha512sum md5sum nproc dpkg-divert
+""".split()
+COREBOX = set("""
+    cat chmod cp echo env false head ln ls mkdir mv printf ps pwd rm sync tail
+    test true uname wc
+""".split())
+UNUSED = """
+    localedef zic iconvconfig debugfs resize2fs e2image dumpe2fs badblocks
+    sdiff diff3 rmt-tar rmt scriptlive scriptreplay wall top watch pmap
+    lsblk lscpu zramctl partx lsipc clear_console tic infocmp toe tabs tset
+    bashbug pidwait pwdx skill slabtop snice tload w
+    captoinfo infotocap reset
+""".split()
 FRONT_ENDS = ('usr/bin/apt', 'usr/bin/apt-get', 'usr/bin/apt-cache', 'usr/lib/apt/apt-helper')
 FETCH = 'usr/local/bin/fetch'
 
@@ -56,6 +93,48 @@ def known_files(root, info):
     return packages
 
 
+def replace_link(root, path, target):
+    link = root / path
+    link.unlink(missing_ok=True)
+    link.symlink_to(target)
+
+
+def stage_ubuntu_utilities(root):
+    for program in ('resolute-sysbox', 'resolute-corebox', 'yash3'):
+        if not (root / 'usr/local/bin' / program).is_file():
+            raise ValueError(f'missing staged Rust executable: {program}')
+    for app in SYSBOX:
+        replace_link(root, f'usr/bin/{app}', '../local/bin/resolute-sysbox')
+    replace_link(root, 'usr/sbin/nologin', '../local/bin/resolute-sysbox')
+    for name in ('sh', 'bash', 'rbash'):
+        replace_link(root, f'usr/bin/{name}', '../local/bin/yash3')
+
+    # Only remove a GNU implementation after its public command has another target.
+    gnu_bin = root / 'usr/bin'
+    rust_coreutils = root / 'usr/lib/cargo/bin/coreutils'
+    for prog in sorted(gnu_bin.glob('gnu*')):
+        name = prog.name.removeprefix('gnu')
+        public = gnu_bin / name
+        if name in SYSBOX:
+            target = '../local/bin/resolute-sysbox'
+        elif name in COREBOX:
+            target = '../local/bin/resolute-corebox'
+        elif (rust_coreutils / name).is_file():
+            target = f'../lib/cargo/bin/coreutils/{name}'
+        else:
+            continue
+        if public.is_symlink() and public.readlink() == Path(prog.name):
+            replace_link(root, f'usr/bin/{name}', target)
+        prog.unlink()
+    for path in root.glob('usr/lib/*-linux-gnu/gconv/*.so'):
+        path.unlink()
+    for app in UNUSED:
+        for folder in ('usr/bin', 'usr/sbin'):
+            (root / folder / app).unlink(missing_ok=True)
+    for app in ('gpgv', 'tar', 'dpkg-query', 'dpkg-divert'):
+        (root / f'usr/lib/resolute/{app}.distrib').unlink(missing_ok=True)
+
+
 def remove_apt_programs(root, files):
     for path in ('usr/lib/apt/methods', 'usr/lib/apt/solvers'):
         folder = root / path
@@ -68,9 +147,7 @@ def remove_apt_programs(root, files):
         if PurePosixPath(path).name.startswith('libapt-private.so'):
             (root / path).unlink(missing_ok=True)
     for path in (*FRONT_ENDS, FETCH):
-        target = root / path
-        target.unlink(missing_ok=True)
-        target.symlink_to('/usr/local/bin/resolute-apt')
+        replace_link(root, path, '/usr/local/bin/resolute-apt')
 
 
 def retire_runtime(root, stanzas, packages):
@@ -89,12 +166,12 @@ def retire_runtime(root, stanzas, packages):
             elf_dependencies.append((owners, needed))
         for soname in sonames:
             soname_owners[soname].update(owners)
-    candidates = RETIRABLE.intersection(packages)
+    candidates = (RETIRABLE - PROTECTED_ABI).intersection(packages)
     retained = set()
     while True:
         before = len(retained)
         for stanza in stanzas:
-            if package_name(stanza) not in (candidates - retained) | {'apt'}:
+            if package_name(stanza) not in (candidates - retained) | REPLACED.keys():
                 retained.update(set(package_requirements(stanza)) & candidates)
         for owners, needed in elf_dependencies:
             if owners and owners <= candidates - retained:
@@ -116,7 +193,7 @@ def retire_runtime(root, stanzas, packages):
     return candidates - retained
 
 
-def replace_apt_record(stanza):
+def replace_record(stanza, description):
     rewritten = []
     for line in stanza.splitlines():
         if line.startswith((' ', '\t')):
@@ -126,13 +203,14 @@ def replace_apt_record(stanza):
                      'Replaces', 'Installed-Size', 'Conffiles'}:
             continue
         if field == 'Version':
-            value += '+resolute2'
+            if not value.endswith('+resolute2'):
+                value += '+resolute2'
         elif field == 'Status':
             value = 'hold ok installed'
         elif field == 'Maintainer':
             value = 'Resolute Rust VM'
         elif field == 'Description':
-            value = 'Resolute Rust APT with OpenPGP and HTTPS support'
+            value = f'Resolute {description}'
         rewritten.append(field + delim + value)
     return '\n'.join(rewritten)
 
@@ -144,27 +222,33 @@ def main(root):
     info = root / 'var/lib/dpkg/info'
     stanzas = status.read_text().strip().split('\n\n')
     packages = known_files(root, info)
+    stage_ubuntu_utilities(root)
     remove_apt_programs(root, packages['apt'])
     dropped = retire_runtime(root, stanzas, packages)
     result = []
     for stanza in stanzas:
         package = package_name(stanza)
-        if package == 'apt':
-            result.append(replace_apt_record(stanza))
+        if package in REPLACED:
+            result.append(replace_record(stanza, REPLACED[package]))
         elif package not in dropped:
             result.append(stanza)
     status.write_text('\n\n'.join(result) + '\n')
 
-    # Transfer ownership of the Rust implementation into the replacement package.
-    files = sorted(packages['apt'] | {'usr/local/bin/resolute-apt', FETCH})
-    installed = [name for name in files if (root / name).exists() or (root / name).is_symlink()]
-    (info / 'apt.list').write_text('/.\n' + ''.join(f'/{name}\n' for name in installed))
-    (info / 'apt.md5sums').write_text(''.join(
-        f'{hashlib.md5((root / name).read_bytes()).hexdigest()}  {name}\n'
-        for name in installed if (root / name).is_file() and not (root / name).is_symlink()
-    ))
-    for script in ('preinst', 'postinst', 'prerm', 'postrm', 'triggers'):
-        (info / f'apt.{script}').unlink(missing_ok=True)
+    packages['apt'].update({'usr/local/bin/resolute-apt', FETCH, *FRONT_ENDS})
+    packages['mawk'].add('usr/bin/awk')
+    for manifest in info.glob('*.list'):
+        package = manifest.stem.split(':', 1)[0]
+        files = sorted(packages[package])
+        installed = [name for name in files if os.path.lexists(root / name)]
+        if package in REPLACED or len(files) != len(installed):
+            manifest.write_text('/.\n' + ''.join(f'/{name}\n' for name in installed))
+            manifest.with_suffix('.md5sums').write_text(''.join(
+                f'{hashlib.md5((root / name).read_bytes()).hexdigest()}  {name}\n'
+                for name in installed if (root / name).is_file() and not (root / name).is_symlink()
+            ))
+        if package in REPLACED:
+            for script in ('preinst', 'postinst', 'prerm', 'postrm', 'triggers', 'conffiles'):
+                manifest.with_suffix('.' + script).unlink(missing_ok=True)
 
     # Staged Ubuntu 26.04 may already include the signed official deb822 sources.
     conf = root / 'etc/apt/sources.list.d/ubuntu.sources'

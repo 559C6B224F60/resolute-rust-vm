@@ -9,8 +9,10 @@ mod daily;
 mod disk;
 mod ed;
 mod fs;
+mod process;
 mod records;
 mod text;
+mod time;
 
 use core::panic::PanicInfo;
 use resolute_nostd_core::gzip::{gunzip, gzip_compress};
@@ -108,7 +110,7 @@ fn entry(argc: usize, argv: *const usize, envp: *const usize, env_slice: &[*cons
             }
         }
         b"sed" => text::cmd_sed(args),
-        b"awk" => awk::run(args),
+        b"awk" | b"mawk" => awk::run(args),
         b"ed" => ed::run(args),
         b"sort" => daily::sort(args),
         b"uniq" => daily::uniq(args),
@@ -146,6 +148,9 @@ fn entry(argc: usize, argv: *const usize, envp: *const usize, env_slice: &[*cons
         b"nproc" => cmd_nproc(),
         b"free" => cmd_free(),
         b"uptime" => cmd_uptime(),
+        b"kill" => process::kill(args),
+        b"sleep" => time::sleep(args),
+        b"date" => time::date(args),
         b"pgrep" | b"pkill" => cmd_pgrep_pkill(applet == b"pkill", args),
         b"vmstat" => { write_str(1, b"procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n 1  0      0  16384      0      0    0    0     0     0    0    0  0  0 100  0  0\n"); 0 }
         _ => {
