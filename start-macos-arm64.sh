@@ -53,8 +53,11 @@ fi
 
 ram=${VM_RAM:-$default_ram}
 smp=${VM_SMP:-$default_smp}
-if [ "$variant" = pure ] && [ "$smp" != 1 ]; then
-    printf '%s\n' 'The ARM64 micro kernel runs with one vCPU.' >&2
+if [ "$smp" != 1 ]; then
+    case "$variant" in
+        pure) printf '%s\n' 'The ARM64 micro kernel supports VM_SMP=1.' >&2 ;;
+        ubuntu) printf '%s\n' 'Asterinas ARM64 currently supports one vCPU. Set VM_SMP=1.' >&2 ;;
+    esac
     exit 2
 fi
 escape_path() { printf '%s' "$1" | sed 's/,/,,/g'; }

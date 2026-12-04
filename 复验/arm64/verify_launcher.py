@@ -85,6 +85,12 @@ def main():
             else:
                 assert elapsed < 2.8, elapsed
             print(f"PASS {variant:6} {requested:4} {mode:5} → {expected} in {elapsed:.2f}s")
+        result = subprocess.run(
+            ["sh", ROOT / "start-macos-arm64-ubuntu.sh"], env={**env, "VM_SMP": "2"},
+            capture_output=True, text=True, timeout=10,
+        )
+        assert result.returncode == 2 and "supports one vCPU" in result.stderr, result.stderr
+        print("PASS Ubuntu ARM64 reports its single-vCPU limit")
 
 
 if __name__ == "__main__":

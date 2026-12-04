@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify 100% pure-Rust zero-libc x86-64 micro-image via bios.bin at 24 & 16 MiB (+ 12 MiB probe)."""
+"""Verify the zero-libc x86-64 image via Rust BIOS at 12, 16, and 24 MiB."""
 import argparse
 import hashlib
 import os
@@ -66,7 +66,10 @@ def run_session(rom: Path, kernel: Path, disk: Path, memory: int, log_path: Path
                     rc = vm.match[1]
                     if rc != "0":
                         raise RuntimeError(f"{stmt!r} exited {rc}: {out!r}")
-                    if expect_line is not None and not any(expect_line in ln for ln in out.splitlines()):
+                    if expect_line is not None and not any(
+                        ln.strip() == expect_line if expect_line.isdecimal() else expect_line in ln
+                        for ln in out.splitlines()
+                    ):
                         raise RuntimeError(f"{stmt!r} missing {expect_line!r} in {out!r}")
                     vm.expect_exact(PROMPT)
                 vm.sendline("exit")
@@ -109,16 +112,20 @@ def test_memory(rom: Path, kernel: Path, base_disk: Path, memory: int, ev_dir: P
         t1 = run_session(rom, kernel, overlay, memory, ev_dir / "boot1.log", [
             ("vm-status", "Ubuntu 26.04 LTS"),
             ("echo pure-rust | wc -c", "10"),
+            ("printf 'ab\\ncd\\n' | head -n 1 | wc -c", "3"),
             ("dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_amd64.deb && hello && dpkg -l", "Hello, world!"),
+            ("hello | wc -l", "1"),
             (f"echo pure-ok-{memory} > /root/pure-persist && sync", None),
         ], timeout)
         t2 = run_session(rom, kernel, overlay, memory, ev_dir / "boot2.log", [
             ("cat /root/pure-persist", f"pure-ok-{memory}"),
             ("hello", "Hello, world!"),
             ("dpkg -P hello-resolute && dpkg --audit", "Purging hello-resolute"),
+            ("echo retained | wc -c", "9"),
         ], timeout)
         e2fsck_qcow2_p2(overlay, tpath, ev_dir / "e2fsck.log")
-    return f"PASS pure-rust q35 {memory} MiB: boot1={t1:.2f}s boot2={t2:.2f}s, dpkg -i/-P + persist + e2fsck clean"
+    return (f"PASS pure-rust q35 {memory} MiB: boot1={t1:.2f}s boot2={t2:.2f}s, "
+            "pipelines + dpkg -i/-P + persistence + e2fsck clean")
 
 
 def main():
@@ -136,19 +143,10 @@ def main():
     summary = [
         f"pure-rust disk sha256: {base_sha} ({disk.stat().st_size} bytes)",
     ]
-    for mem in (24, 16):
+    for mem in (12, 16, 24):
         msg = test_memory(rom, kernel, disk, mem, args.evidence / f"pure-rust-boot-{mem}", args.timeout)
         print(msg, flush=True)
         summary.append(msg)
-
-    try:
-        msg12 = test_memory(rom, kernel, disk, 12, args.evidence / "pure-rust-boot-12-probe", 40)
-        print(f"PROBE 12 MiB: {msg12}", flush=True)
-        summary.append(f"PROBE 12 MiB: {msg12}")
-    except Exception as e:
-        line = f"PROBE 12 MiB: floor reached ({type(e).__name__}: {str(e).splitlines()[0][:180]})"
-        print(line, flush=True)
-        summary.append(line)
 
     assert sha256_file(disk) == base_sha
     (args.evidence / "pure-rust-summary.log").write_text("\n".join(summary) + "\n")
