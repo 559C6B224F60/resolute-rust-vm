@@ -1,0 +1,4 @@
+debugfs 1.47.2 (1-Jan-2025)
+debugfs 1.47.2 (1-Jan-2025)
+PASS 3390 version comparisons: status and both output streams matched.
+PASS 8 debconf sessions: stock and Rust command bytes, reply data, return codes and fd 3 routing matched.
