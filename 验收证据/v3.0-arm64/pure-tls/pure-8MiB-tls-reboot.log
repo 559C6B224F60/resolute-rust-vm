@@ -1,0 +1,15 @@
+Type exit in the guest to sync the disk and power off.
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 8 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] VirtIO-net IPv4 ready (10.0.2.15/24)
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# hello-xz
+Hello, world!
+resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.

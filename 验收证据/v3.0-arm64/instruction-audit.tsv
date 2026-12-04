@@ -1,0 +1,68 @@
+variant	symbol	address	instruction or hash
+pure	resolute_arm64_kernel::hal::rd8	613c	ldrb w8, [x0]
+pure	resolute_arm64_kernel::hal::wr8	614c	strb w8, [x0]
+pure	resolute_arm64_kernel::hal::rd16	6154	ldrh w8, [x0]
+pure	resolute_arm64_kernel::hal::rd32	6160	ldr w8, [x0]
+pure	resolute_arm64_kernel::hal::wr16	6170	strh w8, [x0]
+pure	resolute_arm64_kernel::hal::wr32	6178	str w1, [x0]
+pure	resolute_arm64_kernel::hal::wr64	6180	str x1, [x0]
+pure	system register	1354	msr cpacr_el1, x8
+pure	system register	138c	mrs x8, cntvct_el0
+pure	system register	1d1c	mrs x8, cntvct_el0
+pure	system register	1d28	mrs x9, cntvct_el0
+pure	system register	1e30	mrs x8, cntvct_el0
+pure	system register	40ac	mrs x8, cntvct_el0
+pure	system register	642c	mrs x9, cntvct_el0
+pure	system register	649c	mrs x8, cntvct_el0
+pure	system register	6684	mrs x8, cntvct_el0
+pure	system register	670c	mrs x8, cntvct_el0
+pure	system register	6e38	mrs x8, cntvct_el0
+pure	system register	6e7c	mrs x8, cntvct_el0
+pure	system register	a044	mrs x10, cntvct_el0
+pure	system register	aae0	mrs x10, cntvct_el0
+pure	system register	b834	mrs x11, cntvct_el0
+pure	system register	d728	mrs x8, cntvct_el0
+pure	system register	d768	mrs x8, cntvct_el0
+pure	system register	d954	mrs x26, cntvct_el0
+pure	system register	d99c	mrs x8, cntvct_el0
+pure	system register	db64	mrs x25, cntvct_el0
+pure	system register	db80	mrs x8, cntvct_el0
+pure	resolute_arm64_kernel::mmu::sync_user_code	61ac	mrs x12, ctr_el0
+pure	resolute_arm64_kernel::mmu::sync_user_code	61d0	dc cvau, x14
+pure	resolute_arm64_kernel::mmu::sync_user_code	61e0	dsb ish
+pure	resolute_arm64_kernel::mmu::sync_user_code	61e4	ic ialluis
+pure	resolute_arm64_kernel::mmu::sync_user_code	61e8	dsb ish
+pure	resolute_arm64_kernel::mmu::sync_user_code	61ec	isb
+pure	SHA-256	-	05c9e79a09dc09666fe060fcdc60bb4df0f8a6828278932f91e7c59954360f70
+compat	memcpy_load	ffffffff403c78b0	ldrb w3, [x1]
+compat	memcpy_store	ffffffff403c78b4	strb w3, [x0]
+compat	ostd::arch::io::io_mem::write_once::<u8>	ffffffff403cd7d4	strb w8, [x0]
+compat	ostd::arch::io::io_mem::write_once::<u32>	ffffffff403cd7dc	str w1, [x0]
+compat	ostd::arch::io::io_mem::write_once::<u16>	ffffffff403cd7e8	strh w8, [x0]
+compat	ostd::arch::io::io_mem::read_once::<u8>	ffffffff403cd7f0	ldrb w8, [x0]
+compat	ostd::arch::io::io_mem::read_once::<u32>	ffffffff403cd7f8	ldr w8, [x0]
+compat	ostd::arch::io::io_mem::read_once::<u16>	ffffffff403cd800	ldrh w8, [x0]
+compat	FEAT_PAN boot	40200084	mrs x5, id_aa64mmfr1_el1
+compat	FEAT_PAN boot	40200088	ubfx x5, x5, #20, #4
+compat	FEAT_PAN boot	4020008c	cbz x5, 0x40200098 <die_exception_level+0x44>
+compat	FEAT_PAN boot	40200090	orr x4, x4, #0x800000
+compat	FEAT_PAN boot	40200094	msr pan, #0x0
+compat	FEAT_PAN boot	40200098	msr sctlr_el1, x4
+compat	FEAT_PAN boot	4020009c	isb
+compat	system register	ffffffff402a039c	mrs x10, cntvct_el0
+compat	system register	ffffffff4033fdd0	mrs x9, cntvct_el0
+compat	system register	ffffffff4033fe44	mrs x8, cntvct_el0
+compat	system register	ffffffff403906f0	mrs x0, cntvct_el0
+compat	system register	ffffffff40391238	mrs x0, cntvct_el0
+compat	system register	ffffffff40391240	mrs x0, cntvct_el0
+compat	system register	ffffffff403ce990	msr cpacr_el1, x8
+compat	system register	ffffffff403d067c	mrs x1, cntvct_el0
+compat	system register	ffffffff403d068c	msr cntv_ctl_el0, x8
+compat	system register	ffffffff403d84e4	msr cntv_cval_el0, x20
+compat	ostd::arch::mm::sync_user_icache (.llvm.15753409589050610603)	ffffffff403d82bc	mrs x8, ctr_el0
+compat	ostd::arch::mm::sync_user_icache (.llvm.15753409589050610603)	ffffffff403d82f8	dc cvau, x8
+compat	ostd::arch::mm::sync_user_icache (.llvm.15753409589050610603)	ffffffff403d8308	dsb ish
+compat	ostd::arch::mm::sync_user_icache (.llvm.15753409589050610603)	ffffffff403d830c	ic ialluis
+compat	ostd::arch::mm::sync_user_icache (.llvm.15753409589050610603)	ffffffff403d8310	dsb ish
+compat	ostd::arch::mm::sync_user_icache (.llvm.15753409589050610603)	ffffffff403d8314	isb
+compat	SHA-256	-	2ce1142f942410fd4fd5893602383fef1c7b5862826b61ab4a3677f8767ad574

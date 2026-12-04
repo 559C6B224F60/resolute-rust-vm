@@ -1,0 +1,20 @@
+/root
+Inode: 181   Type: directory    Mode:  0700   Flags: 0x0
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+/usr/bin/apt
+Inode: 193   Type: symlink    Mode:  0777   Flags: 0x0
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 22
+/usr/local/sbin/vm-init
+Inode: 1436   Type: regular    Mode:  0755   Flags: 0x0
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 7968
+/usr/local/sbin/vm-maint
+Inode: 1437   Type: regular    Mode:  0755   Flags: 0x0
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 414104
+/var/lib/apt/lists/partial
+Inode: 5549   Type: directory    Mode:  0755   Flags: 0x0
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096

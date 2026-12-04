@@ -1,0 +1,380 @@
+Type exit in the guest to sync the disk and power off.
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 8 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# echo editx[10C[Kecho editx[1D[10C[Kecho edit-x[1D[10C[Kecho editx[1D[10C[Kecho editx[10C[Kecho edit
+edit
+resolute# [10C[Kecho edit
+edit
+resolute# echo abort^C
+resolute# echo word[10C[Kecho kept
+kept
+resolute# echo completion > /root/resolute-ux-complete
+resolute# echo __rc__$?
+__rc__0
+resolute# cat /root/resolute-ux-com[10C[Kcat /root/resolute-ux-complete
+completion
+resolute# vi /root/ux-vi.txt
+[?1049h[2J[H[2K
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7mi insert   :w write   :q quit[0m[1;1H[H[2K
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;1H[H[2Kf
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;2H[H[2Kfu
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;3H[H[2Kful
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;4H[H[2Kfull
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;5H[H[2Kfull
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;6H[H[2Kfull s
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;7H[H[2Kfull sc
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;8H[H[2Kfull scr
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;9H[H[2Kfull scre
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;10H[H[2Kfull scree
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;11H[H[2Kfull screen
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[1;12H[H[2Kfull screen
+[2K
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m-- INSERT --[0m[2;1H[H[2Kfull screen
+[2K
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K~
+[2K[7m[0m[2;1H[24;1H[2K:wq[?1049lresolute# cat /root/ux-vi.txt
+full screen
+resolute# echo __rc__$?
+__rc__0
+resolute# grep -q 'echo edit' /root/.history
+resolute# echo __rc__$?
+__rc__0
+resolute# printf 'echo pipe-preserved\n' | sh
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# pipe-preserved
+resolute# resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.

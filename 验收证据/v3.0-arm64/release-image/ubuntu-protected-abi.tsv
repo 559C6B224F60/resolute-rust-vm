@@ -1,0 +1,7 @@
+package	Ubuntu base	ARM64 release
+libc6	2.43-2ubuntu2	2.43-2ubuntu2
+libpam-modules	1.7.0-5ubuntu3	1.7.0-5ubuntu3
+libpam-modules-bin	1.7.0-5ubuntu3	1.7.0-5ubuntu3
+libpam-runtime	1.7.0-5ubuntu3	1.7.0-5ubuntu3
+libpam0g	1.7.0-5ubuntu3	1.7.0-5ubuntu3
+perl-base	5.40.1-7build1	5.40.1-7build1

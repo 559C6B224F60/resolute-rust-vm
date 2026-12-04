@@ -1,0 +1,35 @@
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 16 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# uname -a
+Linux resolute-arm64 7.0.0-resolute-rust #1 SMP Resolute Rust ARM64 v0.2 aarch64
+resolute# echo __rc__$?
+__rc__0
+resolute# vm-status
+Resolute Rust VM v0.9 (aarch64 / 7.0.0-resolute-rust)
+PRETTY_NAME="Ubuntu 26.04 LTS (Resolute Pure-Rust ARM64 EL0)"
+MemTotal:	16384 kB
+MemAvailable:	12108 kB
+resolute# echo __rc__$?
+__rc__0
+resolute# echo arm64-rust | wc -c
+11
+resolute# echo __rc__$?
+__rc__0
+resolute# dpkg -i /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb && hello && dpkg -l
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+Hello, world!
+resolute-pure-base	26.04+resolute1.0
+hello-resolute	2.10-1
+resolute# echo __rc__$?
+__rc__0
+resolute# echo persist-ok > /root/note && sync
+resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.
