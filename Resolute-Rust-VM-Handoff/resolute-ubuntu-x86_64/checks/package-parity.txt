@@ -1,0 +1,3 @@
+PASS 3390 version comparisons: status and both output streams matched.
+PASS 8 debconf sessions: stock and Rust command bytes, reply data, return codes and fd 3 routing matched.
+PASS 128 control queries on pinned Ubuntu archives (stdout, stderr and exit status).

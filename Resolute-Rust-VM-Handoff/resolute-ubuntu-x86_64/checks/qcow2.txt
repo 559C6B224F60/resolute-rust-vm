@@ -1,0 +1,20 @@
+No errors were found on the image.
+1860/33824 = 5.50% allocated, 99.89% fragmented, 99.78% compressed clusters
+Image end offset: 44171264
+image: project/resolute-rust.qcow2
+file format: qcow2
+virtual size: 2.06 GiB (2216689664 bytes)
+disk size: 42 MiB
+cluster_size: 65536
+Format specific information:
+    compat: 1.1
+    compression type: zlib
+    lazy refcounts: false
+    refcount bits: 16
+    corrupt: false
+    extended l2: false
+Child node '/file':
+    filename: project/resolute-rust.qcow2
+    protocol type: file
+    file length: 42.1 MiB (44171264 bytes)
+    disk size: 42 MiB

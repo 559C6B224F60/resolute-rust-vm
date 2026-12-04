@@ -1,0 +1,11 @@
+QEMU TCG, 1 vCPU, 48 MiB. Boot to Rust console: 1.88 seconds
+vm-status && yash3 --version && test -f /etc/os-release
+Asterinas 0.19.0 / Resolute VM
+AT_EXECFN: /usr/local/bin/vm-status
+PRETTY_NAME="Ubuntu 26.04 LTS"
+MemTotal:	43024 kB
+MemAvailable:	27776 kB
+yash 3.8.0
+echo rust-shell > /root/check && cat /root/check
+rust-shell
+Shutdown: clean (launcher exit 0)
