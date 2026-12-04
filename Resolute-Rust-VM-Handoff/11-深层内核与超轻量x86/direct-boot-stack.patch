@@ -14,3 +14,13 @@
      image[destination:destination + file_size] = elf[offset:offset + file_size]
  magic = 0x1badb002
  flags = 0x10003
+--- a/tools/disk.sh
++++ b/tools/disk.sh
+@@ -4,6 +4,7 @@
+ ./tools/build-uefi.sh "$STAGE"
+ objcopy --strip-debug "$KERNEL_ELF" "$STAGE/kernel"
+ python3 tools/direct-kernel.py "$STAGE/kernel" "$STAGE/resolute-kernel"
++objcopy --strip-all "$STAGE/kernel"
+ truncate -s 64M "$STAGE/efi.fat"
+ mformat -i "$STAGE/efi.fat" -F -v RESOLUTE ::
+ mmd -i "$STAGE/efi.fat" ::/EFI ::/EFI/BOOT

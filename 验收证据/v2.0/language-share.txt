@@ -1,0 +1,56 @@
+Byte-weighted unique ELF share. Rust attribution uses build hashes or Rust compiler markers.
+
+=== resolute-ubuntu-x86_64 ===
+  rust_elf      :   13 unique ( 127 paths),  18.19 MiB (  19076136 B)
+  rust_so       :    2 unique (   2 paths),   0.05 MiB (     50800 B)
+  non_rust_bin  :  117 unique ( 118 paths),  10.49 MiB (  10998512 B)
+  non_rust_so   :  117 unique ( 117 paths),  23.60 MiB (  24750912 B)
+  other_elf     :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :  228 unique ( 234 paths),   0.61 MiB (    637075 B)
+  data_other    : 3117 unique (4414 paths),  10.16 MiB (  10648955 B)
+  Unique loadable ELF Rust share (incl. .so):  34.85%
+  Unique executable ELF Rust share:          63.43%
+
+=== resolute-ubuntu-arm64 ===
+  rust_elf      :   13 unique ( 127 paths),  16.32 MiB (  17110600 B)
+  rust_so       :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_bin  :  117 unique ( 118 paths),  13.71 MiB (  14372736 B)
+  non_rust_so   :  118 unique ( 118 paths),  25.83 MiB (  27081856 B)
+  other_elf     :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :  226 unique ( 232 paths),   0.61 MiB (    635793 B)
+  data_other    : 3112 unique (4407 paths),  10.05 MiB (  10542262 B)
+  Unique loadable ELF Rust share (incl. .so):  29.22%
+  Unique executable ELF Rust share:          54.35%
+
+=== resolute-pure-rust-x86_64 ===
+  rust_elf      :    8 unique (  12 paths),   1.21 MiB (   1264688 B)
+  rust_so       :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_bin  :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_so   :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  other_elf     :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  data_other    :    7 unique (   7 paths),   0.00 MiB (      1448 B)
+  Unique loadable ELF Rust share (incl. .so): 100.00%
+  Unique executable ELF Rust share:         100.00%
+
+=== resolute-pure-rust-arm64 ===
+  rust_elf      :    6 unique (   8 paths),   0.46 MiB (    485424 B)
+  rust_so       :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_bin  :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  non_rust_so   :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  other_elf     :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  script        :    0 unique (   0 paths),   0.00 MiB (         0 B)
+  data_other    :    7 unique (   7 paths),   0.00 MiB (      1444 B)
+  Unique loadable ELF Rust share (incl. .so): 100.00%
+  Unique executable ELF Rust share:         100.00%
+
+| Image | Rust executable ELF bytes | Rust loadable ELF bytes | Non-Rust .so |
+| --- | ---: | ---: | ---: |
+| resolute-ubuntu-x86_64 | 63.43% | 34.85% | 117 |
+| resolute-ubuntu-arm64 | 54.35% | 29.22% | 118 |
+| resolute-pure-rust-x86_64 | 100.00% | 100.00% | 0 |
+| resolute-pure-rust-arm64 | 100.00% | 100.00% | 0 |
+
+Final language-share gate FAILED
+resolute-ubuntu-x86_64: requires >=80% Rust executable ELF bytes and <50 non-Rust .so files
+resolute-ubuntu-arm64: requires >=80% Rust executable ELF bytes and <50 non-Rust .so files

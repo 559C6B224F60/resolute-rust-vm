@@ -63,3 +63,7 @@ arm64-compat	boot artifact bytes	-	3119352
 arm64-compat	boot artifact SHA-256	-	1c109916e058de688262298c4a1cc4d2c0efb86076b550a234bfd9d44354b092
 arm64-pure	boot artifact bytes	-	74072
 arm64-pure	boot artifact SHA-256	-	6894562139a4bca19bc351d6a508dd1737def1829f6503411df42d7566bcd72c
+x86_64-compat	UEFI ELF bytes	-	3563400
+x86_64-compat	UEFI ELF SHA-256	-	21c1e29fb62f26c64edd38380ec68a8580dbce94dfe8c365a84bad65083877c9
+x86_64-pure	UEFI ELF bytes	-	3563400
+x86_64-pure	UEFI ELF SHA-256	-	c59ed595968c9fae5fc7ac1d09db9c9369c9060ff0e6e95b496ba509103d68f6

@@ -1,0 +1,15 @@
+
+Symbol table '.dynsym' contains 12 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 00000000000005a9     0 FUNC    GLOBAL DEFAULT    8 clock_gettime@@LINUX_2.6
+     2: 000000000000060b   120 FUNC    GLOBAL DEFAULT    8 __vdso_gettimeofday@@LINUX_2.6
+     3: 000000000000055c     0 FUNC    GLOBAL DEFAULT    8 clock_getres@@LINUX_2.6
+     4: 000000000000055c    77 FUNC    GLOBAL DEFAULT    8 __vdso_clock_getres@@LINUX_2.6
+     5: 000000000000060b     0 FUNC    GLOBAL DEFAULT    8 gettimeofday@@LINUX_2.6
+     6: 0000000000000683    66 FUNC    GLOBAL DEFAULT    8 __vdso_time@@LINUX_2.6
+     7: 0000000000000683     0 FUNC    GLOBAL DEFAULT    8 time@@LINUX_2.6
+     8: 00000000000005a9    90 FUNC    GLOBAL DEFAULT    8 __vdso_clock_gettime@@LINUX_2.6
+     9: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  ABS LINUX_2.6
+    10: 0000000000000603     8 FUNC    GLOBAL DEFAULT    8 __vdso_getcpu@@LINUX_2.6
+    11: 0000000000000603     0 FUNC    GLOBAL DEFAULT    8 getcpu@@LINUX_2.6

@@ -1,0 +1,7 @@
+bios.bin sha256: d98590469acebf5ce5adce7f539b9d6f2e6c7ccd14bba97d49a6364f77f00b18 (65536 bytes)
+resolute-kernel sha256: fced98525925269aa1fcc2d98e80b80d94162d6b7d5895f3cc767881bc34ce25 (3557496 bytes)
+resolute-rust.qcow2 sha256: 9848160df9a0e275ae5a1c3a5e6d08e4679f16c0446f4311962fa33281426a1f
+PASS rust-bios q35 48 MiB: boot1=1.44s boot2=1.30s, pure-dpkg + persist + e2fsck clean
+PASS rust-bios q35 32 MiB: boot1=0.98s boot2=1.06s, pure-dpkg + persist + e2fsck clean
+PASS rust-bios q35 24 MiB: boot1=0.70s boot2=0.66s, pure-dpkg + persist + e2fsck clean
+PROBE 20 MiB: PASS rust-bios q35 20 MiB: boot1=0.61s boot2=0.86s, pure-dpkg + persist + e2fsck clean

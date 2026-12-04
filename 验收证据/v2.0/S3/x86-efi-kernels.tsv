@@ -1,0 +1,5 @@
+variant	check	before or SHA-256	after bytes	ELF SHA-256
+v20-ubuntu-x86_64-before-gates	EFI kernel	7716784	3563400	21c1e29fb62f26c64edd38380ec68a8580dbce94dfe8c365a84bad65083877c9
+v20-ubuntu-x86_64-before-gates	unchanged GPT root partition SHA-256	75edfbe70a40388a27d8efd94492de808788d55f85796ea47c6f170f28eee87c
+v20-pure-x86_64	EFI kernel	7716648	3563400	c59ed595968c9fae5fc7ac1d09db9c9369c9060ff0e6e95b496ba509103d68f6
+v20-pure-x86_64	unchanged GPT root partition SHA-256	73be70c50e39412b826489f2b592f6d0530f627c37a6dde8aee90384c0065cf2

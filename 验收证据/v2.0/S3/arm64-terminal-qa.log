@@ -1,0 +1,24 @@
+$ printf 'b\na\nb\n' | sort -u
+$ printf '2\n10\n1\n' | sort -nr
+$ printf 'a\na\nb\n' | uniq -c
+$ printf 'a,b,c\n' | cut -d, -f2-
+$ printf 'alpha\n' | tr a-z A-Z
+$ printf 'one' | tee /tmp/io && printf 'two' | tee -a /tmp/io
+$ cat /tmp/io; echo
+$ dd if=/tmp/io of=/tmp/copied bs=3 count=1 && cat /tmp/copied; echo
+$ stat -c %s /tmp/copied
+$ df /
+$ du -s /tmp
+$ basename /tmp/file.txt .txt
+$ dirname /tmp/file.txt
+$ ln -s /tmp/copied /tmp/test-link
+$ readlink /tmp/test-link
+$ realpath /tmp/../tmp/test-link
+$ seq 1 2 5
+$ yes confirmed | head -n 1
+$ expr 8 + 2
+$ printf 'a,b,c\nd,e,f\n' | awk -F, '{print NR, $2, $NF}'
+$ printf 'note\nitem3\n' | awk '/^item/ {print $0}'
+$ printf 'a\nentry=old\n.\n1s/old/new/\nwq\n' | ed -s /tmp/edited && cat /tmp/edited
+$ : > /tmp/empty && test -e /tmp/empty
+PASS arm64-ubuntu: 23 command scenarios, shell execution, and clean shutdown

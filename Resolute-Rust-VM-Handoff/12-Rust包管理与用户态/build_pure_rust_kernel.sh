@@ -57,6 +57,7 @@ echo "=== 3. Build micro-kernel ==="
 
 objcopy --strip-debug "$TMP/build/asterinas/target/x86_64-unknown-none/release/resolute-boot" "$TMP/kernel.elf"
 python3 "$SRC/tools/direct-kernel.py" "$TMP/kernel.elf" "$TMP/resolute-kernel"
+objcopy --strip-all "$TMP/kernel.elf"
 sh "$SRC/tools/build-uefi.sh" "$TMP"
 if [[ -n "${STAGE:-}" ]]; then
     cp "$TMP/kernel.elf" "$TMP/resolute-kernel" "$TMP/BOOTX64.EFI" "$K/bios.bin" "$STAGE/"
