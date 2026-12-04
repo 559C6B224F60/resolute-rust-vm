@@ -1,0 +1,48 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,6 +1,14 @@
+ // SPDX-License-Identifier: MIT
+ #![no_std]
+ #![no_main]
++
++extern crate alloc;
++mod terminal;
++mod rescue_line;
++
++#[global_allocator]
++static ALLOC: resolute_nostd_core::mmap_alloc::MmapAllocator<{ 2 * 1024 * 1024 }> =
++    resolute_nostd_core::mmap_alloc::MmapAllocator;
+ 
+ mod control;
+ mod glob;
+@@ -1260,6 +1268,7 @@
+     }
+ 
+     let mut line_buf = [0u8; 1024];
++    let mut history = (interactive && terminal::is_tty(0)).then(rescue_line::History::load);
+     'prompt: loop {
+         run_signal_traps(&mut shell);
+         if shell.should_exit.is_some() {
+@@ -1268,6 +1277,22 @@
+         if interactive {
+             let prompt = shell.env.get(b"PS1").unwrap_or(b"resolute-rescue# ");
+             write_str(1, prompt);
++            if let Some(history) = &mut history {
++                let path = shell.env.get(b"PATH").unwrap_or(b"/usr/bin:/bin");
++                match rescue_line::read(history, prompt, path, &mut line_buf) {
++                    Some(rescue_line::Line::Accepted(len)) => {
++                        if len > 0 { eval_line(&mut shell, &line_buf[..len]); }
++                        continue 'prompt;
++                    }
++                    Some(rescue_line::Line::Cancelled) => {
++                        shell.last_status = 130;
++                        signals::interrupt();
++                        continue 'prompt;
++                    }
++                    Some(rescue_line::Line::End) => finish_shell(&mut shell),
++                    None => {}
++                }
++            }
+         }
+         let mut len = 0usize;
+         let mut eof = false;

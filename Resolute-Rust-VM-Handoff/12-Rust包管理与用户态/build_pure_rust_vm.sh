@@ -3,9 +3,9 @@ set -euo pipefail
 umask 022
 export LC_ALL=C
 export PATH="/opt/cargo/bin:$PATH"
-export RUSTUP_HOME=/opt/rustup
-export CARGO_HOME=/opt/cargo
-export RUSTUP_TOOLCHAIN=nightly-2026-07-21
+export RUSTUP_HOME="${RUSTUP_HOME:-/opt/rustup}"
+export CARGO_HOME="${CARGO_HOME:-/opt/cargo}"
+export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-nightly-2026-07-21}"
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 U=$ROOT/"12-Rust包管理与用户态"
@@ -15,34 +15,37 @@ if [[ -e "$DEST" || -L "$DEST" ]]; then
     printf 'Build destination already exists: %s\n' "$DEST" >&2
     exit 2
 fi
-EV=${RESOLUTE_BUILD_EVIDENCE:-"$U/evidence"}
+UX="$ROOT/15-生产级可用性-x86_64"
+EV=${RESOLUTE_BUILD_EVIDENCE:-"$ROOT/../验收证据/v3.0-x86_64"}
 TMP=$(mktemp -d)
 trap 'rm -rf -- "$TMP"' EXIT
 OUT="$TMP/dist"
 mkdir -p "$TMP/deb/DEBIAN" "$TMP/deb/usr/bin" "$TMP/rootfs" "$TMP/bin" "$OUT" "$EV"
 
-bash "$U/build_pure_rust_kernel.sh" --stage "$TMP/boot"
+if [[ -n "${RESOLUTE_X86_BOOT_STAGE:-}" ]]; then
+    ln -s -- "$RESOLUTE_X86_BOOT_STAGE" "$TMP/boot"
+else
+    bash "$U/build_pure_rust_kernel.sh" --stage "$TMP/boot"
+fi
+if [[ -n "${RESOLUTE_X86_UX_BIN:-}" ]]; then
+    UX_BIN=$RESOLUTE_X86_UX_BIN
+else
+    UX_BIN="$TMP/ux-bin"
+    bash "$UX/build_userspace.sh" "$UX_BIN"
+fi
 
 # The installed ELFs and the symbol-table audit come from the same builds.
 RT_LD="$U/resolute-os-rt/user-x86_64.ld"
 export CARGO_PROFILE_RELEASE_STRIP=none
 export RUSTFLAGS="-C link-arg=-T$RT_LD -C relocation-model=static -C panic=abort"
-for pkg in vm-init resolute-rescue resolute-corebox resolute-dpkg-pure resolute-hello \
-    resolute-sysbox resolute-gpgv resolute-apt; do
-    case "$pkg" in resolute-sysbox|resolute-gpgv|resolute-apt) base="$V10" ;; *) base="$U" ;; esac
-    feature_args=()
-    if [[ "$pkg" == vm-init ]]; then feature_args=(--features pure-shell); fi
+for pkg in resolute-corebox resolute-dpkg-pure resolute-hello \
+    resolute-sysbox resolute-gpgv; do
+    case "$pkg" in resolute-sysbox|resolute-gpgv) base="$V10" ;; *) base="$U" ;; esac
     cargo build --manifest-path "$base/$pkg/Cargo.toml" \
-        --locked --release --target x86_64-unknown-none --target-dir "$TMP/unstripped" "${feature_args[@]}"
+        --locked --release --target x86_64-unknown-none --target-dir "$TMP/unstripped"
     install -m 0755 "$TMP/unstripped/x86_64-unknown-none/release/$pkg" "$TMP/bin/$pkg"
     strip --strip-all "$TMP/bin/$pkg"
 done
-tls_flags=(--cfg 'getrandom_backend="custom"' "-Clink-arg=-T$RT_LD" -Crelocation-model=static -Cpanic=abort)
-CARGO_ENCODED_RUSTFLAGS=$(IFS=$'\x1f'; printf '%s' "${tls_flags[*]}") \
-    cargo build --manifest-path "$V10/resolute-https-pure/Cargo.toml" \
-    --offline --locked --release --target x86_64-unknown-none --target-dir "$TMP/unstripped"
-install -m 0755 "$TMP/unstripped/x86_64-unknown-none/release/resolute-https" "$TMP/bin/resolute-https"
-strip --strip-all "$TMP/bin/resolute-https"
 install -m 0755 "$TMP/bin/resolute-hello" "$TMP/deb/usr/bin/hello"
 
 cat > "$TMP/deb/DEBIAN/control" <<'EOF'
@@ -65,14 +68,7 @@ chmod 0700 "$RF/root"
 ln -s usr/bin "$RF/bin"
 ln -s usr/sbin "$RF/sbin"
 
-cp "$TMP/bin/vm-init" "$RF/usr/local/sbin/vm-init"
-cp "$TMP/bin/vm-init" "$RF/usr/sbin/init"
-chmod 0755 "$RF/usr/local/sbin/vm-init" "$RF/usr/sbin/init"
 ln -s ../sbin/vm-init "$RF/usr/local/bin/vm-status"
-
-cp "$TMP/bin/resolute-rescue" "$RF/usr/local/sbin/resolute-rescue"
-cp "$TMP/bin/resolute-rescue" "$RF/usr/bin/sh"
-chmod 0755 "$RF/usr/local/sbin/resolute-rescue" "$RF/usr/bin/sh"
 
 cp "$TMP/bin/resolute-corebox" "$RF/usr/bin/corebox"
 cp "$TMP/bin/resolute-corebox" "$RF/usr/local/bin/resolute-corebox"
@@ -96,14 +92,12 @@ ln -sf dpkg "$RF/usr/bin/dpkg-trigger"
 cp "$TMP/bin/resolute-gpgv" "$RF/usr/bin/gpgv"
 chmod 0755 "$RF/usr/bin/gpgv"
 
-cp "$TMP/bin/resolute-apt" "$RF/usr/bin/apt-get"
+install -m 0755 "$UX_BIN/stripped/resolute-apt" "$RF/usr/bin/apt-get"
 chmod 0755 "$RF/usr/bin/apt-get"
 ln -sf apt-get "$RF/usr/bin/apt-cache"
 ln -sf apt-get "$RF/usr/bin/apt"
-ln -sf apt-get "$RF/usr/bin/fetch"
 mkdir -p "$RF/usr/lib/apt" "$RF/etc/apt/trusted.gpg.d" "$RF/var/lib/apt/lists/partial"
 ln -sf /usr/bin/apt-get "$RF/usr/lib/apt/apt-helper"
-install -D -m 0755 "$TMP/bin/resolute-https" "$RF/usr/lib/resolute/resolute-https"
 
 : > "$RF/etc/apt/sources.list"
 printf 'nameserver 10.0.2.3\n' > "$RF/etc/resolv.conf"
@@ -131,6 +125,18 @@ Version: 26.04+resolute1.0
 Description: Zero-libc no_std Pure-Rust Ubuntu 26.04 compatible userspace
 EOF
 
+bash "$UX/install_overlay.sh" pure "$RF" "$UX_BIN"
+for app in vm-init resolute-rescue resolute-https resolute-x86-ux resolute-apt; do
+    built=$app
+    if [[ "$app" == vm-init ]]; then built=vm-init-pure; fi
+    cp "$UX_BIN/$built" "$TMP/unstripped/x86_64-unknown-none/release/$app"
+    cp "$UX_BIN/stripped/$built" "$TMP/bin/$app"
+done
+if (( $(wc -c < "$TMP/boot/resolute-kernel") >= 3774873 )); then
+    echo "Pure Rust kernel has exceeded the 3.6 MiB budget" >&2
+    exit 1
+fi
+
 echo "=== 3. Audit every executable in pure-Rust rootfs + unstripped symbol tables ==="
 AUDIT="$EV/pure-rust-audit.tsv"
 printf "path\tsize_bytes\tpt_interp\tunstripped_undef_syms\tlibc_syms\tfile_desc\n" > "$AUDIT"
@@ -154,6 +160,7 @@ map_unstrip = {
     "/usr/local/sbin/resolute-rescue": unstrip / "resolute-rescue",
     "/usr/local/sbin/vm-init": unstrip / "vm-init",
     "/usr/sbin/init": unstrip / "vm-init",
+    "/usr/bin/resolute-x86-ux": unstrip / "resolute-x86-ux",
 }
 targets = []
 for p in sorted(rf.rglob("*")):

@@ -1,0 +1,89 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -2,7 +2,13 @@
+ #![no_std]
+ #![no_main]
+ 
+-use core::panic::PanicInfo;
++use core::{panic::PanicInfo, sync::atomic::{AtomicBool, Ordering}};
++
++static SHOW_PROGRESS: AtomicBool = AtomicBool::new(false);
++
++fn progress() -> bool {
++    SHOW_PROGRESS.load(Ordering::Relaxed)
++}
+ mod packages;
+ mod repository;
+ mod transport;
+@@ -173,6 +179,12 @@
+         }
+     }
+     let args = &args_buf[..n];
++    if prog == b"resolute-apt" && !args.iter().any(|arg| matches!(*arg, b"-q" | b"--quiet")) {
++        let mut termios = [0u8; 36];
++        let is_tty = unsafe { resolute_os_rt::syscall6(resolute_os_rt::nr::IOCTL, 2, 0x5401,
++                                                      termios.as_mut_ptr() as usize, 0, 0, 0) == 0 };
++        SHOW_PROGRESS.store(is_tty, Ordering::Relaxed);
++    }
+     if prog.ends_with(b"apt-helper") {
+         return cmd_helper(args);
+     }
+--- a/src/packages.rs
++++ b/src/packages.rs
+@@ -589,14 +589,33 @@
+         return Some(0);
+     }
+     ensure_dir_p(ARCHIVES.strip_suffix(b"/")?);
++    if crate::progress() && !plan.is_empty() {
++        write_str(2, b"Packages to download: ");
++        write_u64(2, plan.len() as u64);
++        write_str(2, b" (");
++        write_u64(2, plan.iter().map(|entry| entry.size as u64).sum());
++        write_str(2, b" bytes)\n");
++    }
+     let mut paths = [([0u8; 256], 0); PLAN_CAPACITY];
+     for (i, choice) in plan.iter().enumerate() {
+         let (path, len) = &mut paths[i];
++        if crate::progress() {
++            write_str(2, b"Downloading ");
++            write_str(2, choice.name.get());
++            write_str(2, b" ");
++            write_str(2, choice.version.get());
++            write_str(2, b"\n");
++        }
+         *len = stage_package(choice, path)?;
+     }
+     let mut auto = AutoPackages::load()?;
+     for (entry, (path, len)) in plan.iter().zip(&paths) {
+         let path = &path[..*len];
++        if crate::progress() {
++            write_str(2, b"Installing ");
++            write_str(2, entry.name.get());
++            write_str(2, b"\n");
++        }
+         let was_installed = installed(entry.name.get()).is_some();
+         let explicit = manual.iter().filter_map(|arg| query(arg))
+             .any(|request| entry.binding().satisfies(request));
+--- a/src/repository.rs
++++ b/src/repository.rs
+@@ -155,6 +155,7 @@
+     let mut target = SequentialFile::new(target);
+     let mut length = 0;
+     let mut excessive = false;
++    let mut milestone = 256 * 1024;
+     fetch(uri, LIMIT, |bytes| {
+         length += bytes.len();
+         excessive = want.as_ref().is_some_and(|want| length > want.size);
+@@ -162,6 +163,12 @@
+             return None;
+         }
+         sha.update(bytes);
++        if crate::progress() && length >= milestone {
++            write_str(2, b"  Received ");
++            resolute_os_rt::write_u64(2, length as u64);
++            write_str(2, b" bytes\n");
++            milestone = length + 256 * 1024;
++        }
+         target.write(bytes)
+     }).ok_or(if excessive { DownloadError::Integrity } else { DownloadError::Transfer })?;
+     if let Some(want) = want {

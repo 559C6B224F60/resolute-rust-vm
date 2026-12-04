@@ -3,16 +3,16 @@ set -euo pipefail
 umask 022
 export LC_ALL=C
 export PATH="/opt/cargo/bin:$PATH"
-export RUSTUP_HOME=/opt/rustup
-export CARGO_HOME=/opt/cargo
-export RUSTUP_TOOLCHAIN=nightly-2026-07-21
+export RUSTUP_HOME="${RUSTUP_HOME:-/opt/rustup}"
+export CARGO_HOME="${CARGO_HOME:-/opt/cargo}"
+export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-nightly-2026-07-21}"
 export RESOLUTE_TERMINAL_KERNEL=1
 export CARGO_PROFILE_RELEASE_OPT_LEVEL="${CARGO_PROFILE_RELEASE_OPT_LEVEL:-z}"
 export CARGO_PROFILE_RELEASE_CODEGEN_UNITS="${CARGO_PROFILE_RELEASE_CODEGEN_UNITS:-1}"
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 K=$ROOT/"11-深层内核与超轻量x86"
-if [[ "${1:-}" == --stage ]]; then
+if [[ "${1:-}" == --stage || "${1:-}" == --compat-stage ]]; then
     STAGE=${2:?usage: build_pure_rust_kernel.sh --stage NEW_DIRECTORY}
     mkdir -- "$STAGE"
 else
@@ -40,6 +40,7 @@ for change in "$SRC"/kernel/*.patch; do
 done
 python3 "$SRC/kernel/configure.py" "$TMP/build/asterinas"
 
+if [[ "${1:-}" != --compat-stage ]]; then
 echo "=== 2. Relocate KERNEL_LMA=0x200000 (2 MiB) for 16 MiB pure-Rust guest ==="
 python3 - "$TMP/build/asterinas/resolute-boot/multiboot2.ld" <<'PY'
 from pathlib import Path
@@ -51,6 +52,7 @@ s = s.replace("KERNEL_LMA = 0x1000000;", "KERNEL_LMA = 0x200000;")
 s = s.replace("BSP_BOOT_LMA = 0x1001000;", "BSP_BOOT_LMA = 0x201000;")
 p.write_text(s)
 PY
+fi
 
 echo "=== 3. Build micro-kernel ==="
 (cd "$TMP/build/asterinas" && "$SRC/kernel/build.sh")

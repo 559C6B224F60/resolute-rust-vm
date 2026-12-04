@@ -1,0 +1,97 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -6,6 +6,8 @@
+     ffi::CStr,
+     slice,
+ };
++mod pid1_control;
++
+ use resolute_os_rt::{cstr_slice, nr, syscall6, write_i64, write_str};
+ 
+ #[cfg(target_arch = "x86_64")]
+@@ -222,7 +224,7 @@
+     )
+ }
+ 
+-fn console(args: &[usize; 5], shell: &CStr, ps1: &CStr, inherited: &[usize], tiny: bool) -> bool {
++fn console(args: &[usize; 5], shell: &CStr, ps1: &CStr, inherited: &[usize], tiny: bool) -> (bool, usize) {
+     let mut ends = [0i32; 2];
+     let rc = call(
+         nr::PIPE2,
+@@ -230,7 +232,7 @@
+     );
+     if rc < 0 {
+         report(b"pipe2", rc);
+-        return false;
++        return (false, 125);
+     }
+     let pid = call(nr::CLONE, [17, 0, 0, 0, 0, 0]);
+     if pid == 0 {
+@@ -256,20 +258,23 @@
+     call(nr::CLOSE, [ends[0] as usize, 0, 0, 0, 0, 0]);
+     if pid < 0 {
+         report(b"clone", pid);
+-        return false;
++        return (false, 125);
+     }
+     loop {
++        if pid1_control::stopping() {
++            return (true, 138);
++        }
+         let mut status = 0i32;
+         let reaped = call(
+             nr::WAIT4,
+             [usize::MAX, &mut status as *mut _ as usize, 0, 0, 0, 0],
+         );
+         if reaped == pid {
+-            return failed == 0 && status & 127 == 0;
++            return (failed == 0 && status & 127 == 0, resolute_os_rt::wait_exit_code(status) as usize);
+         }
+         if reaped < 0 && reaped != -4 {
+             report(b"wait4", reaped);
+-            return false;
++            return (false, 125);
+         }
+     }
+ }
+@@ -307,6 +312,12 @@
+         exit(2);
+     }
+     setup();
++    pid1_control::prepare();
++    let compat = !cfg!(feature = "pure-shell");
++    let data_mounted = compat && pid1_control::mount_data(inherited);
++    if compat {
++        pid1_control::services(c"boot", inherited);
++    }
+     let tiny = small();
+     let ultra_low = ultra_low_ram();
+     let prefer_pure_rescue = cfg!(feature = "pure-shell") || inherited.iter().any(|&p| {
+@@ -345,6 +356,8 @@
+         candidates.swap(1, 2);
+         candidates.swap(2, 3);
+     }
++    let run_status = pid1_control::run(inherited, tiny, !compat);
++    if run_status.is_none() {
+     for (i, (path, shell_env, options)) in candidates.into_iter().enumerate() {
+         let ps1 = if i == 0 { c"PS1=resolute# " } else { c"PS1=resolute-recovery# " };
+         if i > 0 {
+@@ -358,12 +371,16 @@
+             ps1,
+             inherited,
+             tiny,
+-        ) {
++        ).0 {
+             break;
+         }
+     }
++    }
+     line(b"Syncing virtual disk. Powering off.");
+-    call(nr::SYNC, [0; 6]);
++    pid1_control::shutdown(data_mounted, compat, inherited);
++    if let Some(code) = run_status {
++        pid1_control::result(inherited, code);
++    }
+     let rc = call(nr::REBOOT, [0xfee1dead, 672274793, 0x4321fedc, 0, 0, 0]);
+     report(b"Poweroff returned", rc);
+     let delay = [60i64, 0];

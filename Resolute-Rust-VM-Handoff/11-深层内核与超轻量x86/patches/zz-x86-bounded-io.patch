@@ -1,0 +1,109 @@
+--- a/kernel/core/src/vm/page_cache/vmo/mod.rs
++++ b/kernel/core/src/vm/page_cache/vmo/mod.rs
+@@ -865,12 +865,31 @@
+ }
+ 
+ impl<'a> BackedVmo<'a> {
++    // Keep page descriptors and completion records bounded even for multi-GiB files.
++    // Use larger windows on development VMs without reserving memory at boot.
++    fn io_windows(&self, range: &Range<usize>) -> impl Iterator<Item = Range<usize>> {
++        let end = range.end.min(self.size());
++        let pages = if crate::vm::mem_total() >= 120 * 1024 * 1024 { 512 } else { 128 };
++        let bytes = pages * PAGE_SIZE;
++        core::iter::successors((range.start < end).then_some(range.start), move |start| {
++            let next = (start & !(PAGE_SIZE - 1)).saturating_add(bytes);
++            (next < end).then_some(next)
++        }).map(move |start| start..(start & !(PAGE_SIZE - 1)).saturating_add(bytes).min(end))
++    }
++
+     /// Writes back dirty pages in the specified byte range to the backend storage.
+     pub(super) fn flush_dirty_pages(&self, range: &Range<usize>) -> Result<()> {
+         if range.start >= self.size() {
+             return Ok(());
+         }
+ 
++        for window in self.io_windows(range) {
++            self.flush_window(&window)?;
++        }
++        Ok(())
++    }
++
++    fn flush_window(&self, range: &Range<usize>) -> Result<()> {
+         let mut locked_rmap = self.rmap.lock();
+ 
+         let page_idx_range = get_page_idx_range(range);
+@@ -950,6 +969,13 @@
+             return Ok(());
+         }
+ 
++        for window in self.io_windows(range) {
++            self.evict_window(&window)?;
++        }
++        Ok(())
++    }
++
++    fn evict_window(&self, range: &Range<usize>) -> Result<()> {
+         let mut locked_rmap = self.rmap.lock();
+ 
+         let page_idx_range = get_page_idx_range(range);
+--- a/kernel/core/src/fs/fs_impls/ext2/inode/file.rs
++++ b/kernel/core/src/fs/fs_impls/ext2/inode/file.rs
+@@ -16,6 +16,9 @@
+     ext2::{prelude::*, utils},
+     vfs::inode::FallocMode,
+ };
++
++// Keep DMA bounce buffers within a few pages even on fragmented guests.
++const DIRECT_IO_BLOCKS: usize = 16;
+ 
+ impl Inode {
+     /// Reads file data at `offset` through the page cache.
+@@ -346,11 +349,12 @@
+         while let Some(range) = range_iter.next()? {
+             match range {
+                 IoRange::Mapped(device_range) => {
+-                    let nblocks = device_range.len();
+-                    let bio_segment = BioSegment::alloc(nblocks, BioDirection::FromDevice);
+-                    fs.read_blocks(device_range.start, bio_segment.clone())?;
+-                    let mut segment_reader = bio_segment.reader()?;
+-                    segment_reader.read_fallible(writer)?;
++                    for offset in (0..device_range.len()).step_by(DIRECT_IO_BLOCKS) {
++                        let nblocks = (device_range.len() - offset).min(DIRECT_IO_BLOCKS);
++                        let segment = BioSegment::alloc(nblocks, BioDirection::FromDevice);
++                        fs.read_blocks(device_range.start + offset as u32, segment.clone())?;
++                        segment.reader()?.read_fallible(writer)?;
++                    }
+                 }
+                 IoRange::Hole(hole_range) => {
+                     let n_bytes =
+@@ -380,14 +384,17 @@
+         let iblock_range = iblock_start..iblock_end;
+         let mut range_iter = self.block_manager()?.iter_io_ranges(iblock_range);
+ 
+-        let mut io_batch = IoBatch::new();
+         while let Some(range) = range_iter.next()? {
+             match range {
+                 IoRange::Mapped(device_range) => {
+-                    let nblocks = device_range.len();
+-                    let bio_segment = BioSegment::alloc(nblocks, BioDirection::ToDevice);
+-                    bio_segment.writer().unwrap().write_fallible(reader)?;
+-                    fs.write_blocks_async(device_range.start, bio_segment, None, &mut io_batch)?;
++                    for offset in (0..device_range.len()).step_by(DIRECT_IO_BLOCKS) {
++                        let nblocks = (device_range.len() - offset).min(DIRECT_IO_BLOCKS);
++                        let segment = BioSegment::alloc(nblocks, BioDirection::ToDevice);
++                        segment.writer()?.write_fallible(reader)?;
++                        let mut batch = IoBatch::new();
++                        fs.write_blocks_async(device_range.start + offset as u32, segment, None, &mut batch)?;
++                        batch.wait_all()?;
++                    }
+                 }
+                 IoRange::Hole(_) => {
+                     // TODO: Consider falling back to buffered write like Linux.
+@@ -402,7 +409,6 @@
+             }
+         }
+ 
+-        io_batch.wait_all()?;
+         Ok(())
+     }
+ 

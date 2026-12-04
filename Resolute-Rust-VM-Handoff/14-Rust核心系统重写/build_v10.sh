@@ -3,12 +3,16 @@ set -euo pipefail
 umask 022
 export LC_ALL=C
 export PATH="/opt/cargo/bin:$PATH"
-export RUSTUP_HOME=/opt/rustup
-export CARGO_HOME=/opt/cargo
-export RUSTUP_TOOLCHAIN=nightly-2026-07-21
+export RUSTUP_HOME="${RUSTUP_HOME:-/opt/rustup}"
+export CARGO_HOME="${CARGO_HOME:-/opt/cargo}"
+export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-nightly-2026-07-21}"
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 K=$ROOT/"11-深层内核与超轻量x86"
+if [[ "${1:-}" == --ux-overlay ]]; then
+    shift
+    exec bash "$ROOT/15-生产级可用性-x86_64/build_ubuntu.sh" "$@"
+fi
 DEST=${1:-"$ROOT/resolute-ubuntu-x86_64"}
 if [[ -e "$DEST" || -L "$DEST" ]]; then
     printf 'Build destination already exists: %s\n' "$DEST" >&2

@@ -1,0 +1,111 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -110,6 +110,9 @@
+ }
+ 
+ fn cmd_helper(args: &[&[u8]]) -> usize {
++    if let [b"head-file", url] = args {
++        return if transport::head(url).is_some() { 0 } else { 100 };
++    }
+     // apt-helper [-o ...] download-file <url> <dest> [SHA256:<hex>]
+     let mut i = 0usize;
+     let mut pos: [&[u8]; 4] = [b""; 4];
+--- a/src/transport.rs
++++ b/src/transport.rs
+@@ -213,10 +213,20 @@
+ 
+ pub fn fetch(
+     url: &[u8],
+-    mut limit: usize,
++    limit: usize,
+     output: impl FnMut(&[u8]) -> Option<()>,
+ ) -> Option<()> {
++    transfer(url, limit, false, output)
++}
++
++pub fn head(url: &[u8]) -> Option<()> {
++    transfer(url, 0, true, |data| (write_all(1, data) == 0).then_some(()))
++}
++
++fn transfer(url: &[u8], mut limit: usize, head: bool,
++            output: impl FnMut(&[u8]) -> Option<()>) -> Option<()> {
+     if let Some(path) = url.strip_prefix(b"file://") {
++        if head { return None; }
+         let fd = Fd::open(path, O_RDONLY, 0)?;
+         return pump(&mut Input::new(|buf: &mut [u8]| fd.read(buf)), None, &mut limit, output);
+     }
+@@ -238,8 +248,8 @@
+     };
+     let fd = connect(host, port)?;
+     if secure {
+-        let (stream, pid) = start_tls(fd, host, authority, path)?;
+-        let result = receive_http(&stream, limit, true, output);
++        let (stream, pid) = start_tls(fd, host, authority, path, head)?;
++        let result = receive_http(&stream, limit, true, head, output);
+         drop(stream);
+         let mut status = 0;
+         loop {
+@@ -253,17 +263,18 @@
+         // response. The helper handles that case and HTTP checks message framing.
+         return if wait_exit_code(status) == 0 { result } else { None };
+     }
+-    for part in [b"GET ".as_slice(), path, b" HTTP/1.1\r\nHost: ", authority,
++    let method: &[u8] = if head { b"HEAD " } else { b"GET " };
++    for part in [method, path, b" HTTP/1.1\r\nHost: ", authority,
+                  b"\r\nUser-Agent: Resolute-APT\r\nConnection: close\r\n\r\n"] {
+         fd.write(part)?;
+     }
+-    receive_http(&fd, limit, false, output)
+-}
+-
+-fn start_tls(fd: Fd, host: &[u8], authority: &[u8], path: &[u8]) -> Option<(Fd, isize)> {
++    receive_http(&fd, limit, false, head, output)
++}
++
++fn start_tls(fd: Fd, host: &[u8], authority: &[u8], path: &[u8], head: bool) -> Option<(Fd, isize)> {
+     const HELPER: &[u8] = b"/usr/lib/resolute/resolute-https\0";
+     let mut params = [0u8; 4608];
+-    let mut argv = [0usize; 5];
++    let mut argv = [0usize; 6];
+     argv[0] = HELPER.as_ptr() as usize;
+     let mut pos = 0usize;
+     for (idx, part) in [host, authority, path].into_iter().enumerate() {
+@@ -272,6 +283,9 @@
+         argv[idx + 1] = params[pos..].as_ptr() as usize;
+         pos = end + 1;
+     }
++    if head {
++        argv[4] = c"HEAD".as_ptr() as usize;
++    }
+     let mut pipe = [-1; 2];
+     if sys_pipe2(&mut pipe, O_CLOEXEC) < 0 {
+         return None;
+@@ -298,11 +312,27 @@
+     fd: &Fd,
+     mut limit: usize,
+     require_framing: bool,
++    head: bool,
+     mut output: impl FnMut(&[u8]) -> Option<()>,
+ ) -> Option<()> {
+     let mut input = Input::new(|buf: &mut [u8]| fd.read(buf));
+     let mut line = [0u8; 4096];
+-    let mut status = words(http_line(&mut input, &mut line)?);
++    let status_line = http_line(&mut input, &mut line)?;
++    let mut status = words(status_line);
++    if head {
++        if !status.next()?.starts_with(b"HTTP/1.") { return None; }
++        drop(status);
++        output(status_line)?;
++        output(b"\n")?;
++        let mut remaining = 32 * 1024usize;
++        loop {
++            let field = http_line(&mut input, &mut line)?;
++            remaining = remaining.checked_sub(field.len() + 1)?;
++            output(field)?;
++            output(b"\n")?;
++            if field.is_empty() { return Some(()); }
++        }
++    }
+     if !status.next()?.starts_with(b"HTTP/1.") || status.next()? != b"200" {
+         return None;
+     }
