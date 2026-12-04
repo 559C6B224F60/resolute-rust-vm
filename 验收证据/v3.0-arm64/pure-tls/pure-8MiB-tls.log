@@ -1,0 +1,55 @@
+Type exit in the guest to sync the disk and power off.
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 8 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] VirtIO-net IPv4 ready (10.0.2.15/24)
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# fetch https://10.0.2.2:36753/test-key.asc /tmp/rejected
+resolute-https: invalid peer certificate: UnknownIssuer
+E: Failed to fetch https://10.0.2.2:36753/test-key.asc
+resolute# echo __rc__$?
+__rc__100
+resolute# mkdir -p /etc/ssl/certs
+resolute# echo __rc__$?
+__rc__0
+resolute# fetch http://10.0.2.2:33499/qa-ca.pem /etc/ssl/certs/ca-certificates.crt
+resolute# echo __rc__$?
+__rc__0
+resolute# fetch https://10.0.2.2:36753/test-key.asc /etc/apt/qa.asc SHA256:b579a76defa114dfd588a30691cb485768b3837abd0295f611b211130e5ab2a9
+resolute# echo __rc__$?
+__rc__0
+resolute# printf '%s\n' 'deb [signed-by=/etc/apt/qa.asc] https://10.0.2.2:36753/bad check main' > /etc/apt/sources.list
+resolute# echo __rc__$?
+__rc__0
+resolute# apt update
+E: The repository is not signed / BADSIG (invalid signature)
+E: Unable to update package lists
+resolute# echo __rc__$?
+__rc__100
+resolute# printf '%s\n' 'deb [signed-by=/etc/apt/qa.asc] https://10.0.2.2:36753/repo check main' > /etc/apt/sources.list
+resolute# echo __rc__$?
+__rc__0
+resolute# apt update
+[GNUPG:] GOODSIG ae260f17cb1ef93b
+Reading package lists... Done
+resolute# echo __rc__$?
+__rc__0
+resolute# rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+resolute# echo __rc__$?
+__rc__0
+resolute# apt install -y hello-xz
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+Unpacking hello-xz (2.10-1) ...
+Setting up hello-xz (2.10-1) ...
+resolute# echo __rc__$?
+__rc__0
+resolute# hello-xz
+Hello, world!
+resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.

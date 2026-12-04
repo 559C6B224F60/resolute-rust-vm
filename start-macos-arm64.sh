@@ -3,6 +3,16 @@ set -eu
 DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 variant=${RESOLUTE_ARM64_IMAGE:-pure}
 profile=${VM_PROFILE:-lite}
+if [ "${1:-}" = --run ]; then
+    if [ "$#" -lt 2 ]; then
+        printf '%s\n' 'Usage: start-macos-arm64.sh --run "command"' >&2
+        exit 2
+    fi
+    VM_RUN=$2
+    shift 2
+fi
+export VM_RUN
+
 
 case "$variant:$profile" in
     pure:lite) default_ram=8; default_smp=1 ;;
@@ -53,22 +63,27 @@ fi
 
 ram=${VM_RAM:-$default_ram}
 smp=${VM_SMP:-$default_smp}
+case "$smp" in
+    ''|0|*[!0-9]*) printf '%s\n' 'VM_SMP must be a positive integer.' >&2; exit 2 ;;
+esac
 if [ "$smp" != 1 ]; then
     case "$variant" in
-        pure) printf '%s\n' 'The ARM64 micro kernel supports VM_SMP=1.' >&2 ;;
-        ubuntu) printf '%s\n' 'Asterinas ARM64 currently supports one vCPU. Set VM_SMP=1.' >&2 ;;
+        pure) printf '%s\n' 'ARM64 microkernel: using 1 vCPU.' >&2 ;;
+        ubuntu) printf '%s\n' 'Asterinas ARM64 supports one vCPU. Continuing with 1 vCPU.' >&2 ;;
     esac
-    exit 2
+    smp=1
 fi
 escape_path() { printf '%s' "$1" | sed 's/,/,,/g'; }
 if [ "$variant" = pure ]; then
     set -- -bios "$dist/resolute-arm64-v02.rom" -serial chardev:guest "$@"
 else
     init='loglevel=3 console=hvc0 root=/dev/vda rootfstype=ext2 rw init=/usr/local/sbin/vm-init'
+    if [ -n "${VM_DATA_DISK:-}" ] && [ "${VM_INIT_DATA_DISK:-0}" = 1 ]; then
+        init="$init VM_INIT_DATA_DISK=1"
+    fi
     set -- -kernel "$dist/resolute-arm64-kernel" -append "$init" \
         -serial none -device virtio-serial-device \
-        -device virtconsole,chardev=guest \
-        -device virtio-rng-device "$@"
+        -device virtconsole,chardev=guest "$@"
 fi
 
 if [ -n "${VM_DATA_DISK:-}" ]; then
@@ -83,15 +98,36 @@ fi
 case "${VM_NET:-nat}" in
     nat)
         netdev=user,id=net0
+        if [ -n "${VM_PORT:-}" ]; then
+            host_port=${VM_PORT%%:*}
+            guest_port=${VM_PORT#*:}
+            case "$host_port:$guest_port" in
+                :*|*:|*:*:*|*[!0-9:]*) printf '%s\n' 'VM_PORT must be HOST:GUEST.' >&2; exit 2 ;;
+            esac
+            if [ "$host_port" = "$VM_PORT" ] ||
+                ! [ "$host_port" -ge 1 ] || ! [ "$host_port" -le 65535 ] ||
+                ! [ "$guest_port" -ge 1 ] || ! [ "$guest_port" -le 65535 ]; then
+                printf '%s\n' 'VM_PORT must contain two ports from 1 to 65535.' >&2
+                exit 2
+            fi
+            netdev="$netdev,hostfwd=tcp:127.0.0.1:$host_port-:$guest_port"
+        fi
         if [ -n "${VM_FWD:-}" ]; then netdev="$netdev,hostfwd=$VM_FWD"; fi
         set -- "$@" -netdev "$netdev" -device virtio-net-device,netdev=net0
         ;;
-    off) set -- "$@" -nic none ;;
+    off)
+        if [ -n "${VM_SHARE:-}${VM_PORT:-}${VM_FWD:-}" ]; then
+            printf '%s\n' 'VM_SHARE, VM_PORT and VM_FWD require VM_NET=nat.' >&2
+            exit 2
+        fi
+        set -- "$@" -nic none
+        ;;
     *) printf '%s\n' 'VM_NET must be nat or off.' >&2; exit 2 ;;
 esac
 set -- -machine "$machine" \
     -m "${ram}M" -smp "$smp" -nodefaults -no-user-config -display none -monitor none -no-reboot \
     -global virtio-mmio.force-legacy=false \
+    -rtc base=utc -device virtio-rng-device \
     -drive "if=none,id=root,format=$disk_format,cache=writeback,file=$(escape_path "$disk")" \
     -device virtio-blk-device,drive=root "$@"
 
@@ -144,6 +180,10 @@ case "$accel" in
     *) printf '%s\n' 'VM_ACCEL must be auto, hvf, kvm, or tcg.' >&2; exit 2 ;;
 esac
 if [ "${VM_SNAPSHOT:-0}" = 1 ]; then set -- "$@" -snapshot; fi
+if [ -n "${VM_RUN:-}${VM_SHARE:-}" ]; then
+    exec python3 -B "$DIR/Resolute-Rust-VM-Handoff/15-生产级可用性-arm64/run_guest.py" \
+        "$qemu" -accel "$accel" -cpu "${VM_CPU:-$default_cpu}" -chardev stdio,id=guest,signal=off "$@"
+fi
 if [ -t 1 ]; then printf '%s\n' 'Type exit in the guest to sync the disk and power off.' >&2; fi
 
 exec "$qemu" -accel "$accel" -cpu "${VM_CPU:-$default_cpu}" \

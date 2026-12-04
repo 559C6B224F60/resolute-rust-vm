@@ -1,0 +1,63 @@
+--- a/yash-cli-3.8.0/src/startup/input.rs
++++ b/yash-cli-3.8.0/src/startup/input.rs
+@@ -27,12 +27,17 @@
+ use super::args::Source;
+ use std::cell::RefCell;
+ use std::ffi::CString;
++use std::fs::OpenOptions;
++use std::io::Write as _;
++use std::os::unix::fs::OpenOptionsExt as _;
+ use thiserror::Error;
+ use yash_env::Env;
+ use yash_env::input::Echo;
+ use yash_env::input::EofGuard;
+ use yash_env::input::FdReader2;
+ use yash_env::input::Reporter;
++use yash_env::input::{Context, Input};
++use yash_env::variable::Value;
+ use yash_env::io::Fd;
+ use yash_env::io::move_fd_internal;
+ use yash_env::option::Option::Interactive;
+@@ -153,6 +158,28 @@
+     }
+ }
+ 
++/// Appends lines from the interactive console to the configured history file.
++struct History<'a, 'b, S, T> {
++    inner: T,
++    env: &'a RefCell<&'b mut Env<S>>,
++    enabled: bool,
++}
++
++impl<S, T: Input> Input for History<'_, '_, S, T> {
++    async fn next_line(&mut self, context: &Context) -> yash_env::input::Result {
++        let line = self.inner.next_line(context).await?;
++        if self.enabled && !line.trim().is_empty() && !line.starts_with(' ') {
++            let env = self.env.borrow();
++            if let Some(Value::Scalar(path)) = env.variables.get("HISTFILE").and_then(|v| v.value.as_ref()) {
++                if let Ok(mut file) = OpenOptions::new().append(true).create(true).mode(0o600).open(path) {
++                    let _ = file.write_all(line.as_bytes());
++                }
++            }
++        }
++        Ok(line)
++    }
++}
++
+ /// Creates an input object from a file descriptor.
+ ///
+ /// This function creates an [`FdReader2`] object from the given file descriptor
+@@ -173,7 +200,12 @@
+     } else {
+         // The order of these decorators is important. The prompt should be shown after
+         // the job status is reported, and both should be shown again if an EOF is ignored.
+-        let prompter = Prompter::new(basic_input, ref_env);
++        let history = History {
++            inner: basic_input,
++            env: ref_env,
++            enabled: fd == Fd::STDIN && env.system.isatty(fd),
++        };
++        let prompter = Prompter::new(history, ref_env);
+         let reporter = Reporter::new(prompter, ref_env);
+         Box::new(EofGuard::new(reporter, fd, ref_env))
+     }

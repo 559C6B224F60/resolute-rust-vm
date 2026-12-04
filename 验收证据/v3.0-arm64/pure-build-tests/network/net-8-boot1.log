@@ -1,0 +1,85 @@
+Resolute Rust ARM64 Kernel v0.2 (EL1->EL0 + Writable ext2)
+[arm64] RAM: 8 MiB
+[arm64] VirtIO block: 32768 sectors
+[arm64] VirtIO-net IPv4 ready (10.0.2.15/24)
+[arm64] ext2 rootfs mounted
+[arm64] entering EL0 /sbin/init...
+Resolute Rust Rescue Shell v0.9 (zero-libc pure Rust). Type help or exit.
+resolute# printf 'nameserver 10.0.2.2\n' > /etc/resolv.conf
+resolute# echo __rc__$?
+__rc__0
+resolute# rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+resolute# echo __rc__$?
+__rc__0
+resolute# /usr/lib/apt/apt-helper download-file http://mirror.resolute.test:35961/test-key.asc /etc/apt/test.asc SHA256:02d34af8c2b76cee92d959e5f856dafaf4cb248ade1e904af564a307ac712555
+resolute# echo __rc__$?
+__rc__0
+resolute# fetch http://mirror.resolute.test:35961/test-key.asc /tmp/fetched.asc SHA256:02d34af8c2b76cee92d959e5f856dafaf4cb248ade1e904af564a307ac712555
+resolute# echo __rc__$?
+__rc__0
+resolute# cmp /etc/apt/test.asc /tmp/fetched.asc
+resolute# echo __rc__$?
+__rc__0
+resolute# printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://mirror.resolute.test:35961/bad check main' > /etc/apt/sources.list
+resolute# echo __rc__$?
+__rc__0
+resolute# apt-get update
+E: The repository is not signed / BADSIG (invalid signature)
+E: Unable to update package lists
+resolute# echo __rc__$?
+__rc__100
+resolute# printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://mirror.resolute.test:35961/bad-index check main' > /etc/apt/sources.list
+resolute# echo __rc__$?
+__rc__0
+resolute# apt-get update
+[GNUPG:] GOODSIG 8233352e1d7869a4
+E: Failed to fetch Packages  Hash Sum mismatch
+E: Unable to update index for main
+E: Unable to update package lists
+resolute# echo __rc__$?
+__rc__100
+resolute# printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://mirror.resolute.test:35961/repo check main' > /etc/apt/sources.list
+resolute# echo __rc__$?
+__rc__0
+resolute# apt-get update
+[GNUPG:] GOODSIG 8233352e1d7869a4
+Reading package lists... Done
+resolute# echo __rc__$?
+__rc__0
+resolute# /usr/lib/apt/apt-helper download-file http://mirror.resolute.test:35961/repo/dists/check/InRelease /tmp/InRelease
+resolute# echo __rc__$?
+__rc__0
+resolute# gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+[GNUPG:] NEWSIG
+gpgv: Good signature from "Resolute local test <qa@example.invalid>"
+[GNUPG:] GOODSIG 8233352E1D7869A4 Resolute local test <qa@example.invalid>
+[GNUPG:] VALIDSIG 9CF1FB101BE80A39E5D114878233352E1D7869A4 2026-01-01 1767225600 0 4 0 1 10 01 9CF1FB101BE80A39E5D114878233352E1D7869A4
+resolute# echo __rc__$?
+__rc__0
+resolute# apt-get install -y hello-xz hello-zstd
+Unpacking hello-resolute (2.10-1) ...
+Setting up hello-resolute (2.10-1) ...
+Unpacking hello-xz (2.10-1) ...
+Setting up hello-xz (2.10-1) ...
+Unpacking hello-zstd (2.10-1) ...
+Setting up hello-zstd (2.10-1) ...
+resolute# echo __rc__$?
+__rc__0
+resolute# hello && hello-xz && hello-zstd
+Hello, world!
+Hello, world!
+Hello, world!
+resolute# echo __rc__$?
+__rc__0
+resolute# apt-get install -y hello-stream
+Unpacking hello-stream (2.10-1) ...
+Setting up hello-stream (2.10-1) ...
+resolute# echo __rc__$?
+__rc__0
+resolute# sha256sum /usr/share/hello-stream/data
+649b90127d74d6d2dfe4f1a143769625e57c8aa4097478cb8762e15a66029435  /usr/share/hello-stream/data
+resolute# echo __rc__$?
+__rc__0
+resolute# exit
+
+[kernel] PID 1 exited (status 0). Syncing & powering off.

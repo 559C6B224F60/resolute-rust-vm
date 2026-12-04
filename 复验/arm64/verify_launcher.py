@@ -68,6 +68,8 @@ def main():
             args = calls[-1][1]
             assert args[args.index("-accel") + 1] == expected, args
             assert "stdio,id=guest,signal=off" in args and "-snapshot" not in args, args
+            assert args[args.index("-rtc") + 1] == "base=utc", args
+            assert "virtio-rng-device" in args, args
             assert ("Starting with QEMU TCG" in result.stderr) == (requested == "auto" and expected == "tcg")
             if len(calls) == 2:
                 probe_pid, probe = calls[0]
@@ -86,11 +88,21 @@ def main():
                 assert elapsed < 2.8, elapsed
             print(f"PASS {variant:6} {requested:4} {mode:5} → {expected} in {elapsed:.2f}s")
         result = subprocess.run(
-            ["sh", ROOT / "start-macos-arm64-ubuntu.sh"], env={**env, "VM_SMP": "2"},
+            ["sh", ROOT / "start-macos-arm64-ubuntu.sh"], env={**env, "VM_SMP": "2", "VM_ACCEL": "tcg"},
             capture_output=True, text=True, timeout=10,
         )
-        assert result.returncode == 2 and "supports one vCPU" in result.stderr, result.stderr
+        assert result.returncode == 0 and "Continuing with 1 vCPU" in result.stderr, result.stderr
+        args = json.loads(path.read_text().splitlines()[-1])[1]
+        assert args[args.index("-smp") + 1] == "1", args
         print("PASS Ubuntu ARM64 reports its single-vCPU limit")
+        result = subprocess.run(
+            ["sh", ROOT / "start-macos-arm64-ubuntu.sh"],
+            env={**env, "VM_PORT": "8080:80", "VM_ACCEL": "tcg"},
+            capture_output=True, text=True, timeout=10, check=True,
+        )
+        args = json.loads(path.read_text().splitlines()[-1])[1]
+        assert "hostfwd=tcp:127.0.0.1:8080-:80" in args[args.index("-netdev") + 1], args
+        print("PASS VM_PORT binds TCP forwarding on the host loopback")
 
 
 if __name__ == "__main__":

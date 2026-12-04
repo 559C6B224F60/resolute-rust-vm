@@ -3,14 +3,15 @@ set -euo pipefail
 umask 022
 export LC_ALL=C
 export PATH="/opt/cargo/bin:$PATH"
-export RUSTUP_HOME=/opt/rustup
-export CARGO_HOME=/opt/cargo
+export RUSTUP_HOME=${RUSTUP_HOME:-/opt/rustup}
+export CARGO_HOME=${CARGO_HOME:-/opt/cargo}
 export RUSTUP_TOOLCHAIN=nightly-2026-07-21
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 U=$ROOT/"12-Rust包管理与用户态"
 V10=$ROOT/"14-Rust核心系统重写"
 A=$ROOT/"13-ARM64内核与EL0用户态"
+UX=$ROOT/"15-生产级可用性-arm64"
 DEST=${1:-"$A/build"}
 EV=${RESOLUTE_BUILD_EVIDENCE:-"$A/evidence"}
 if [[ -e "$DEST" || -L "$DEST" ]]; then
@@ -35,7 +36,7 @@ for pkg in resolute-rescue resolute-corebox resolute-dpkg-pure resolute-hello \
         cargo build --manifest-path "$base/$pkg/Cargo.toml" --offline --locked \
         --release --target aarch64-unknown-none-softfloat --target-dir "$TMP/unstripped"
     install -m 0755 "$TMP/unstripped/aarch64-unknown-none-softfloat/release/$pkg" "$OUT/$pkg-aarch64"
-    /usr/lib/llvm-22/bin/llvm-strip --strip-all "$OUT/$pkg-aarch64"
+    "${LLVM_STRIP:-/usr/lib/llvm-22/bin/llvm-strip}" --strip-all "$OUT/$pkg-aarch64"
 done
 
 echo "=== 4. Package arm64 hello-resolute_2.10-1_arm64.deb (-Zgzip) & populate 16 MiB rootfs.ext2 ==="
@@ -114,25 +115,65 @@ Version: 26.04+resolute1.0
 Description: Zero-libc no_std Pure-Rust ARM64 EL0 Ubuntu 26.04 compatible userspace
 EOF
 
+terminal="$TMP/terminal-build"
+mkdir -p "$terminal"
+cp -r "$U/resolute-rescue" "$terminal/resolute-rescue"
+ln -s "$U/resolute-os-rt" "$terminal/resolute-os-rt"
+patch --batch -d "$terminal/resolute-rescue" -p1 < "$UX/terminal/rescue-line.patch"
+cp "$UX/terminal/"*.rs "$terminal/resolute-rescue/src/"
+RUSTFLAGS="-C link-arg=-T$RT_LD -C relocation-model=static -C panic=abort"
+export RUSTFLAGS
+CARGO_PROFILE_RELEASE_STRIP=none \
+    cargo build --offline --manifest-path "$terminal/resolute-rescue/Cargo.toml" --locked \
+    --release --target aarch64-unknown-none-softfloat --target-dir "$TMP/terminal-target"
+install -m 0755 "$TMP/terminal-target/aarch64-unknown-none-softfloat/release/resolute-rescue" "$RF/usr/bin/sh"
+"${LLVM_STRIP:-/usr/lib/llvm-22/bin/llvm-strip}" --strip-all "$RF/usr/bin/sh"
+install -m 0755 "$RF/usr/bin/sh" "$RF/usr/sbin/init"
+cargo build --offline --locked --manifest-path "$UX/vi/Cargo.toml" \
+    --release --target aarch64-unknown-none-softfloat --target-dir "$TMP/terminal-target"
+install -m 0755 "$TMP/terminal-target/aarch64-unknown-none-softfloat/release/resolute-vi-arm64" "$RF/usr/bin/vi"
+"${LLVM_STRIP:-/usr/lib/llvm-22/bin/llvm-strip}" --strip-all "$RF/usr/bin/vi"
+
+cargo build --offline --locked --manifest-path "$UX/vm-share/Cargo.toml" \
+    --release --target aarch64-unknown-none-softfloat --target-dir "$TMP/terminal-target"
+install -m 0755 "$TMP/terminal-target/aarch64-unknown-none-softfloat/release/vm-share" "$RF/usr/bin/vm-share"
+"${LLVM_STRIP:-/usr/lib/llvm-22/bin/llvm-strip}" --strip-all "$RF/usr/bin/vm-share"
+
+TLS_MANIFEST="$UX/resolute-https-arm64/Cargo.toml"
+RUSTFLAGS="--cfg getrandom_backend=\"custom\" -C link-arg=-T$RT_LD -C relocation-model=static -C panic=abort" \
+    cargo build --manifest-path "$TLS_MANIFEST" --locked --release \
+    --target aarch64-unknown-none-softfloat --target-dir "$TMP/tls"
+install -D -m 0755 "$TMP/tls/aarch64-unknown-none-softfloat/release/resolute-https" \
+    "$RF/usr/lib/resolute/resolute-https"
+"${LLVM_STRIP:-/usr/lib/llvm-22/bin/llvm-strip}" --strip-all "$RF/usr/lib/resolute/resolute-https"
+for app in date sleep; do
+    ln -s sysbox "$RF/usr/bin/$app"
+done
+
 echo "=== 5. Audit ARM64 ELFs (unstripped symbol table: 0 dynamic INTERP / 0 libc / aarch64 only) ==="
 AUDIT="$EV/arm64-elf-audit.tsv"
 printf "path\tsize_bytes\tpt_interp\tunstripped_undef_syms\tlibc_syms\tfile_desc\n" > "$AUDIT"
-export ROOTFS="$RF" AUDIT UNSTRIP="$TMP/unstripped/aarch64-unknown-none-softfloat/release" DEB_HELLO="$TMP/deb/usr/bin/hello"
+export ROOTFS="$RF" AUDIT UNSTRIP="$TMP/unstripped/aarch64-unknown-none-softfloat/release" TLS_UNSTRIP="$TMP/tls/aarch64-unknown-none-softfloat/release/resolute-https"
+export TERMINAL_UNSTRIP="$TMP/terminal-target/aarch64-unknown-none-softfloat/release" DEB_HELLO="$TMP/deb/usr/bin/hello"
 python3 - <<'PY'
 import os, subprocess
 from pathlib import Path
 
 rf = Path(os.environ["ROOTFS"])
 unstrip = Path(os.environ["UNSTRIP"])
+terminal_unstrip = Path(os.environ["TERMINAL_UNSTRIP"])
 map_unstrip = {
+    "/usr/lib/resolute/resolute-https": Path(os.environ["TLS_UNSTRIP"]),
     "/usr/bin/corebox": unstrip / "resolute-corebox",
     "/usr/bin/sysbox": unstrip / "resolute-sysbox",
     "/usr/bin/dpkg": unstrip / "resolute-dpkg-pure",
     "/usr/bin/dpkg-query": unstrip / "resolute-dpkg-pure",
-    "/usr/bin/sh": unstrip / "resolute-rescue",
+    "/usr/bin/sh": terminal_unstrip / "resolute-rescue",
+    "/usr/bin/vi": terminal_unstrip / "resolute-vi-arm64",
+    "/usr/bin/vm-share": terminal_unstrip / "vm-share",
     "/usr/bin/gpgv": unstrip / "resolute-gpgv",
     "/usr/bin/apt-get": unstrip / "resolute-apt",
-    "/usr/sbin/init": unstrip / "resolute-rescue",
+    "/usr/sbin/init": terminal_unstrip / "resolute-rescue",
 }
 targets = []
 for p in sorted(rf.rglob("*")):

@@ -12,6 +12,7 @@ mod hal;
 mod mmu;
 mod net;
 mod proc;
+mod random;
 mod trap;
 mod virtio_net;
 
@@ -49,6 +50,8 @@ pub extern "C" fn firmware_main() -> ! {
     proc::set_total_ram(effective_ram);
     mmu::init(effective_ram);
     trap::init();
+    proc::init_clock();
+    random::init();
 
     let Some(sectors) = block::init() else {
         put_str("[arm64] FATAL: VirtIO-MMIO block device not found\n");

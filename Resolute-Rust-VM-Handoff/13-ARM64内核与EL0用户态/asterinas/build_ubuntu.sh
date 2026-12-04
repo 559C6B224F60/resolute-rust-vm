@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# GNU tar and mke2fs need the archive's original UID/GID, even for a
+# build launched by an unprivileged user on the host.
+if (( EUID != 0 )); then
+    if ! command -v fakeroot >/dev/null 2>&1; then
+        printf '%s\n' 'Install fakeroot or run the rootfs build as root to preserve Ubuntu ownership.' >&2
+        exit 1
+    fi
+    exec fakeroot -- bash "$0" "$@"
+fi
 umask 022
 export LC_ALL=C RUSTUP_TOOLCHAIN=nightly-2026-07-21
 export PATH="/opt/cargo/bin:$PATH"
-export RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+export RUSTUP_HOME=${RUSTUP_HOME:-/opt/rustup} CARGO_HOME=${CARGO_HOME:-/opt/cargo}
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 root_source=$(cd -- "$here/../.." && pwd)
 base=${RESOLUTE_UBUNTU_BASE_ARM64:?path to the verified Ubuntu 26.04 arm64 base tar.gz}
@@ -27,7 +36,7 @@ if [[ -z "${RESOLUTE_ARM64_MUSL_BUILD:-}" ]]; then
         "$root_source/12-Rust包管理与用户态/resolute-dpkg" \
         "$root_source/12-Rust包管理与用户态/resolute-dpkg-query"; do
         RUSTFLAGS="$musl_flags" \
-            cargo build --offline --locked --release --target aarch64-unknown-linux-musl \
+            env -u LD_PRELOAD -u FAKEROOTKEY cargo build --offline --locked --release --target aarch64-unknown-linux-musl \
             --manifest-path "$pkg/Cargo.toml" --target-dir "$work/compat"
     done
 fi
@@ -35,21 +44,23 @@ root=$work/rootfs
 dist=$work/dist
 mkdir "$root" "$dist"
 printf 'b2b46a37324ea1954e93f293fe6d7c2241daf2fc298c4022e6e4caceeed74cab  %s\n' "$base" | sha256sum -c -
-tar --numeric-owner -xzpf "$base" -C "$root"
+tar --numeric-owner --same-owner -xzpf "$base" -C "$root"
 unzip -q "$root_source/Resolute-Rust-VM-0.7.zip" 'userspace/*' 'src/deb-stream/*' \
     'tools/userspace.sh' -d "$work/userspace"
 sed -i -e 's/x86_64-unknown-linux-musl/aarch64-unknown-linux-musl/g' \
     -e '/^\.\/tools\/build-init\.sh /d' "$work/userspace/tools/userspace.sh"
+# Apply the ARM64 history adapter to the staged, pinned yash source.
+export RESOLUTE_YASH_HISTORY_PATCH="$root_source/15-生产级可用性-arm64/yash-history.patch"
+sed -i '/^patch .*yash-debian-local.patch/a patch --batch -d "$shell_src" -p1 < "$RESOLUTE_YASH_HISTORY_PATCH"' \
+    "$work/userspace/tools/userspace.sh"
 (
     cd "$work/userspace"
+    # Cross compilation does not need simulated ownership or interposed libc.
+    unset LD_PRELOAD FAKEROOTKEY
     STAGE="$work/userland" RUSTFLAGS="$musl_flags" sh tools/userspace.sh
 )
-export RUSTFLAGS="-C link-arg=-T$root_source/12-Rust包管理与用户态/resolute-os-rt/user-aarch64.ld -C relocation-model=static -C panic=abort"
-cargo build --offline --locked --release --target aarch64-unknown-none-softfloat \
-    --manifest-path "$root_source/12-Rust包管理与用户态/vm-init/Cargo.toml" --target-dir "$work/target"
 install -d "$root/usr/lib/resolute" "$root/usr/local/bin" "$root/usr/local/sbin" \
     "$root/var/lib/apt/lists/partial" "$root/var/cache/apt/archives/partial"
-install -m 0755 "$work/target/aarch64-unknown-none-softfloat/release/vm-init" "$root/usr/local/sbin/vm-init"
 ln -s ../sbin/vm-init "$root/usr/local/bin/vm-status"
 install -m 0755 "$micro/resolute-rescue-aarch64" "$root/usr/local/sbin/resolute-rescue"
 install -m 0755 "$micro/resolute-corebox-aarch64" "$root/usr/local/bin/resolute-corebox"
@@ -69,7 +80,6 @@ install -m 0755 "$tools/tar" "$root/usr/bin/tar"
 install -m 0755 "$tools/resolute-https" "$root/usr/lib/resolute/resolute-https"
 sed -i 's@^\(root:[^:]*:0:.*:\)/bin/bash$@\1/usr/local/bin/yash3@' "$root/etc/passwd"
 printf '%s\n' /usr/local/bin/yash3 >> "$root/etc/shells"
-printf "%s\n" "PS1='resolute# '" > "$root/etc/resolute-shellrc"
 rm -f "$root/etc/resolv.conf"
 printf 'nameserver 10.0.2.3\n' > "$root/etc/resolv.conf"
 printf '127.0.0.1 localhost resolute\n' > "$root/etc/hosts"
@@ -82,7 +92,8 @@ Components: main universe restricted multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 EOF
 python3 "$root_source/14-Rust核心系统重写/stage_rust_apt.py" "$root"
-sha256sum "$root/usr/local/sbin/vm-init" "$root/usr/local/sbin/resolute-rescue" \
+bash "$root_source/15-生产级可用性-arm64/stage-ubuntu.sh" "$root" "$work/target"
+sha256sum "$root/usr/local/sbin/vm-maint" "$root/usr/local/sbin/vm-init" "$root/usr/local/sbin/resolute-rescue" \
     "$root/usr/local/bin/resolute-corebox" "$root/usr/local/bin/resolute-sysbox" \
     "$root/usr/local/bin/yash3" "$root/usr/bin/dpkg-deb" \
     "$root/usr/local/bin/resolute-apt" "$root/usr/bin/gpgv" "$root/usr/bin/dpkg" \

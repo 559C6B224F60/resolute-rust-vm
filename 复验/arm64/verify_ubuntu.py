@@ -24,6 +24,7 @@ run_cmd = runpy.run_path(str(next(root.glob("14-*/verify_pure_rust_apt.py"))))["
 app = os.environ.get("RESOLUTE_QA_APT", "/usr/bin/apt-get")
 cache = os.environ.get("RESOLUTE_QA_APT_CACHE", "/usr/bin/apt-cache")
 memory = os.environ.get("RESOLUTE_QA_RAM", "64")
+cpu = os.environ.get("RESOLUTE_QA_CPU", "cortex-a72")
 
 
 def guest(overlay):
@@ -31,7 +32,7 @@ def guest(overlay):
     early = evidence / f"kernel-arm64-{memory}MiB.log"
     cmd = [
         "qemu-system-aarch64", "-machine", "virt-10.0,gic-version=3", "-accel", "tcg",
-        "-cpu", "cortex-a72", "-smp", "1", "-m", f"{memory}M",
+        "-cpu", cpu, "-rtc", "base=utc", "-smp", "1", "-m", f"{memory}M",
         "-nodefaults", "-no-user-config", "-no-reboot", "-display", "none", "-monitor", "none",
         "-serial", f"file:{early}", "-device", "virtio-serial-device",
         "-chardev", "stdio,id=guest,signal=off", "-device", "virtconsole,chardev=guest",

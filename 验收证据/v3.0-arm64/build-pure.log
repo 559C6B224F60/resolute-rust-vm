@@ -1,0 +1,296 @@
+=== 2. Build ARM64 EL1->EL0 kernel ROM ===
+   Compiling byteorder v1.5.0
+   Compiling heapless v0.8.0
+   Compiling smoltcp v0.11.0 (/tmp/resolute-arm64-v02-j20cj08g/smoltcp)
+   Compiling stable_deref_trait v1.2.1
+   Compiling managed v0.8.0
+   Compiling hash32 v0.3.1
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.5
+warning: unused import: `super::fragmentation::PacketAssemblerSet`
+  --> smoltcp/src/iface/interface/mod.rs:35:5
+   |
+35 | use super::fragmentation::PacketAssemblerSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT`
+  --> smoltcp/src/iface/interface/mod.rs:41:43
+   |
+41 | use crate::config::{IFACE_MAX_ADDR_COUNT, IFACE_MAX_SIXLOWPAN_ADDRESS_CONTEXT_COUNT};
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `frag`
+  --> smoltcp/src/iface/interface/ipv4.rs:91:9
+   |
+91 |         frag: &'a mut FragmentsBuffer,
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_frag`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `fragmenter`
+   --> smoltcp/src/iface/interface/mod.rs:971:9
+    |
+971 |         fragmenter: &mut Fragmenter,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fragmenter`
+
+warning: unreachable pattern
+    --> smoltcp/src/iface/interface/mod.rs:1168:13
+     |
+1162 |             Medium::Ethernet => {
+     |             ---------------- matches all the relevant values
+...
+1168 |             _ => (EthernetAddress([0; 6]), tx_token),
+     |             ^ no value can reach this
+     |
+     = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+    --> smoltcp/src/iface/interface/mod.rs:1165:21
+     |
+1164 |                     (HardwareAddress::Ethernet(addr), tx_token) => (addr, tx_token),
+     |                     ------------------------------------------- matches all the relevant values
+1165 |                     (_, _) => unreachable!(),
+     |                     ^^^^^^ no value can reach this
+
+warning: unused variable: `repr`
+    --> smoltcp/src/iface/interface/mod.rs:1202:26
+     |
+1202 |             IpRepr::Ipv4(repr) => {
+     |                          ^^^^ help: if this is intentional, prefix it with an underscore: `_repr`
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> smoltcp/src/storage/assembler.rs:330:22
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter {
+    |                      ^^^^^                          ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+330 |     pub fn iter_data(&self, first_offset: usize) -> AssemblerIter<'_> {
+    |                                                                  ++++
+
+warning: `smoltcp` (lib) generated 8 warnings (run `cargo fix --lib -p smoltcp` to apply 6 suggestions)
+   Compiling resolute-arm64-kernel v0.3.0 (/tmp/resolute-arm64-v02-j20cj08g)
+warning: function `rd64` is never used
+  --> src/hal.rs:34:8
+   |
+34 | pub fn rd64(addr: u64) -> u64 {
+   |        ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `resolute-arm64-kernel` (bin "resolute-arm64-kernel") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 13.23s
+ARM64 ROM built: /tmp/tmp.9Di26GMzSb/dist/resolute-arm64-v02.rom (74392 bytes, kernel 70296 bytes, sha256 80f7384a12d8c7e01efef53e4c9d070f236d7cf9d844a6cc2c5f9610a19fc48d)
+=== 3. Cross-compile #![no_std] EL0 aarch64-unknown-none-softfloat userspace ===
+   Compiling resolute-os-rt v0.9.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-rescue v0.9.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/12-Rust包管理与用户态/resolute-rescue)
+    Finished `release` profile [optimized] target(s) in 4.15s
+   Compiling resolute-corebox v0.9.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/12-Rust包管理与用户态/resolute-corebox)
+    Finished `release` profile [optimized] target(s) in 0.74s
+   Compiling typenum v1.20.1
+   Compiling const-oid v0.10.3
+   Compiling cpufeatures v0.3.1
+   Compiling cfg-if v1.0.5
+   Compiling twox-hash v2.1.5
+   Compiling resolute-nostd-core v1.0.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling ruzstd v0.9.1
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling lzma-rust2 v0.26.0
+   Compiling resolute-dpkg-pure v0.9.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/12-Rust包管理与用户态/resolute-dpkg-pure)
+    Finished `release` profile [optimized] target(s) in 8.35s
+warning: the following packages contain code that will be rejected by a future version of Rust: sha2 v0.11.3
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+   Compiling resolute-hello v2.10.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/12-Rust包管理与用户态/resolute-hello)
+    Finished `release` profile [optimized] target(s) in 0.14s
+   Compiling resolute-sysbox v1.0.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-sysbox)
+    Finished `release` profile [optimized] target(s) in 4.15s
+   Compiling resolute-apt v1.0.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-apt)
+    Finished `release` profile [optimized] target(s) in 3.78s
+   Compiling resolute-gpgv v1.0.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-gpgv)
+    Finished `release` profile [optimized] target(s) in 0.43s
+=== 4. Package arm64 hello-resolute_2.10-1_arm64.deb (-Zgzip) & populate 16 MiB rootfs.ext2 ===
+patching file src/main.rs
+   Compiling resolute-os-rt v0.9.0 (/tmp/tmp.9Di26GMzSb/terminal-build/resolute-os-rt)
+   Compiling resolute-rescue v0.9.0 (/tmp/tmp.9Di26GMzSb/terminal-build/resolute-rescue)
+warning: associated function `size` is never used
+  --> src/tty.rs:23:12
+   |
+11 | impl Tty {
+   | -------- associated function in this implementation
+...
+23 |     pub fn size() -> (usize, usize) {
+   |            ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `resolute-rescue` (bin "resolute-rescue") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 1.99s
+   Compiling resolute-os-rt v0.9.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling resolute-vi-arm64 v0.1.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/15-生产级可用性-arm64/vi)
+    Finished `release` profile [optimized] target(s) in 1.19s
+   Compiling resolute-nostd-core v1.0.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling vm-share v0.1.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/15-生产级可用性-arm64/vm-share)
+    Finished `release` profile [optimized] target(s) in 3.06s
+   Compiling zeroize v1.9.2
+   Compiling subtle v2.6.1
+   Compiling typenum v1.20.1
+   Compiling rand_core v0.10.1
+   Compiling cmov v0.5.4
+   Compiling const-oid v0.10.3
+   Compiling cpubits v0.1.1
+   Compiling base64ct v1.8.3
+   Compiling ctutils v0.4.8
+   Compiling autocfg v1.5.1
+   Compiling pem-rfc7468 v1.0.0
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.1
+   Compiling ff v0.14.0
+   Compiling hybrid-array v0.4.15
+   Compiling num-traits v0.2.19
+   Compiling der v0.8.3
+   Compiling group v0.14.0
+   Compiling base16ct v1.0.0
+   Compiling semver v1.0.28
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling spki v0.8.1
+   Compiling crypto-bigint v0.7.11
+   Compiling pkcs8 v0.11.0
+   Compiling digest v0.11.3
+   Compiling inout v0.2.6
+   Compiling hmac v0.13.0
+   Compiling signature v3.0.0
+   Compiling cipher v0.5.2
+   Compiling hkdf v0.13.0
+   Compiling universal-hash v0.6.1
+   Compiling rustc_version v0.4.1
+   Compiling sec1 v0.8.1
+   Compiling sha2 v0.11.3
+   Compiling curve25519-dalek v5.1.0
+   Compiling rustls-pki-types v1.16.0
+   Compiling polyval v0.7.3
+   Compiling aead v0.6.1
+   Compiling paste v1.0.15
+   Compiling getrandom v0.4.3
+   Compiling rustls v0.23.41
+   Compiling untrusted v0.9.0
+   Compiling rustls-webpki v0.103.17
+   Compiling ghash v0.6.0
+   Compiling chacha20 v0.10.2
+   Compiling ctr v0.10.1
+   Compiling aes v0.9.4
+   Compiling poly1305 v0.9.1
+   Compiling ed25519 v3.0.0
+   Compiling primefield v0.14.0
+   Compiling elliptic-curve v0.14.3
+   Compiling wnaf v0.14.1
+   Compiling rfc6979 v0.6.0
+   Compiling crypto-primes v0.7.2
+   Compiling ecdsa v0.17.0
+   Compiling primeorder v0.14.0
+   Compiling pkcs1 v0.8.0
+   Compiling once_cell v1.21.4
+   Compiling p384 v0.14.0
+   Compiling rsa v0.10.0
+   Compiling p256 v0.14.0
+   Compiling aes-gcm v0.11.1
+   Compiling ed25519-dalek v3.0.0
+   Compiling chacha20poly1305 v0.11.0
+   Compiling x25519-dalek v3.0.0
+   Compiling resolute-os-rt v0.9.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/12-Rust包管理与用户态/resolute-os-rt)
+   Compiling webpki-roots v1.0.12
+   Compiling resolute-nostd-core v1.0.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/resolute-nostd-core)
+   Compiling rustls-rustcrypto v0.1.0-pre.0
+   Compiling resolute-https-arm64 v0.1.0 (/workspace/work/resolute-rust-vm/Resolute-Rust-VM-Handoff/15-生产级可用性-arm64/resolute-https-arm64)
+    Finished `release` profile [optimized] target(s) in 34.69s
+warning: the following packages contain code that will be rejected by a future version of Rust: aes v0.9.4, polyval v0.7.3, sha2 v0.11.3
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+=== 5. Audit ARM64 ELFs (unstripped symbol table: 0 dynamic INTERP / 0 libc / aarch64 only) ===
+ARM64 ELF AUDIT PASSED: 12 AArch64 static no_std ELFs (incl. .deb hello), 0 unstripped undefined symbols, 0 libc/musl.
+path	size_bytes	pt_interp	unstripped_undef_syms	libc_syms	file_desc
+/usr/bin/apt-get	108768	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/corebox	18744	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg	139616	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/dpkg-query	139616	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/gpgv	20784	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sh	49504	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/sysbox	151976	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/vi	6008	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/bin/vm-share	31856	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/lib/resolute/resolute-https	672112	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/usr/sbin/init	49504	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+/var/cache/apt/archives/hello-resolute.deb:/usr/bin/hello	672	none	none	none	ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+RESOLUTE: 135/4096 files (0.0% non-contiguous), 653/4096 blocks
+=== 6. Boot & verify ARM64 EL0 QEMU virt-10.0 at 8 MiB and 16 MiB ===
+PASS ARM64 EL0 virt-10.0 8 MiB: boot1=0.08s boot2=0.09s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+PASS ARM64 EL0 virt-10.0 16 MiB: boot1=0.10s boot2=0.08s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+rom sha256: 80f7384a12d8c7e01efef53e4c9d070f236d7cf9d844a6cc2c5f9610a19fc48d (74392 bytes)
+base rootfs.ext2 sha256: 8c6eb8f5b83a0eee60cab7d349f71838538cd716d2ad59bc622b1a01b4025a88 (16777216 bytes)
+PASS ARM64 EL0 virt-10.0 8 MiB: boot1=0.08s boot2=0.09s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+PASS ARM64 EL0 virt-10.0 16 MiB: boot1=0.10s boot2=0.08s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
+8 MiB $ printf 'nameserver 10.0.2.2\n' > /etc/resolv.conf
+8 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+8 MiB $ /usr/lib/apt/apt-helper download-file http://mirror.resolute.test:35961/test-key.asc /etc/apt/test.asc SHA256:02d34af8c2b76cee92d959e5f856dafaf4cb248ade1e904af564a307ac712555
+8 MiB $ fetch http://mirror.resolute.test:35961/test-key.asc /tmp/fetched.asc SHA256:02d34af8c2b76cee92d959e5f856dafaf4cb248ade1e904af564a307ac712555
+8 MiB $ cmp /etc/apt/test.asc /tmp/fetched.asc
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://mirror.resolute.test:35961/bad check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://mirror.resolute.test:35961/bad-index check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://mirror.resolute.test:35961/repo check main' > /etc/apt/sources.list
+8 MiB $ apt-get update
+8 MiB $ /usr/lib/apt/apt-helper download-file http://mirror.resolute.test:35961/repo/dists/check/InRelease /tmp/InRelease
+8 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+8 MiB $ apt-get install -y hello-xz hello-zstd
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ apt-get install -y hello-stream
+8 MiB $ sha256sum /usr/share/hello-stream/data
+8 MiB $ hello && hello-xz && hello-zstd
+8 MiB $ apt-get remove -y hello-xz hello-zstd
+8 MiB $ dpkg-query -s hello-zstd
+8 MiB $ test -e /usr/bin/hello-xz
+8 MiB $ test -e /usr/bin/hello-zstd
+8 MiB $ sha256sum /usr/share/hello-stream/data
+PASS ARM64 8 MiB: boot 0.07s/0.14s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck, guest IPv4 DNS, 8 MiB Zstd window stream
+16 MiB $ printf 'nameserver 10.0.2.2\n' > /etc/resolv.conf
+16 MiB $ rm -f /var/cache/apt/archives/hello-resolute_2.10-1_arm64.deb
+16 MiB $ /usr/lib/apt/apt-helper download-file http://mirror.resolute.test:35961/test-key.asc /etc/apt/test.asc SHA256:02d34af8c2b76cee92d959e5f856dafaf4cb248ade1e904af564a307ac712555
+16 MiB $ fetch http://mirror.resolute.test:35961/test-key.asc /tmp/fetched.asc SHA256:02d34af8c2b76cee92d959e5f856dafaf4cb248ade1e904af564a307ac712555
+16 MiB $ cmp /etc/apt/test.asc /tmp/fetched.asc
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://mirror.resolute.test:35961/bad check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://mirror.resolute.test:35961/bad-index check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ printf '%s\n' 'deb [signed-by=/etc/apt/test.asc] http://mirror.resolute.test:35961/repo check main' > /etc/apt/sources.list
+16 MiB $ apt-get update
+16 MiB $ /usr/lib/apt/apt-helper download-file http://mirror.resolute.test:35961/repo/dists/check/InRelease /tmp/InRelease
+16 MiB $ gpgv --keyring /etc/apt/test.asc --status-fd 1 /tmp/InRelease
+16 MiB $ apt-get install -y hello-xz hello-zstd
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get install -y hello-stream
+16 MiB $ sha256sum /usr/share/hello-stream/data
+16 MiB $ hello && hello-xz && hello-zstd
+16 MiB $ apt-get remove -y hello-xz hello-zstd
+16 MiB $ dpkg-query -s hello-zstd
+16 MiB $ test -e /usr/bin/hello-xz
+16 MiB $ test -e /usr/bin/hello-zstd
+16 MiB $ sha256sum /usr/share/hello-stream/data
+PASS ARM64 16 MiB: boot 0.09s/0.11s, signed HTTP, BAD signature and index rejection, gzip/XZ/Zstd, persistence and e2fsck, guest IPv4 DNS, 8 MiB Zstd window stream
+STAGE 4 ARM64 EL0 KERNEL & WRITABLE EXT2 VERIFIED: /workspace/work/micro-ship

@@ -6,7 +6,7 @@ export RESOLUTE_TERMINAL_KERNEL=1
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 project=$(cd -- "$here/../.." && pwd)
 export PATH="/opt/cargo/bin:$PATH"
-export RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+export RUSTUP_HOME=${RUSTUP_HOME:-/opt/rustup} CARGO_HOME=${CARGO_HOME:-/opt/cargo}
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 out=${1:?probe output directory}
@@ -27,6 +27,8 @@ for patch_file in "$boot_src"/kernel/*.patch; do
 done
 patch --batch -d "$kernel" -p1 < "$here/renameat-arm64.patch"
 patch --batch -d "$kernel" -p1 < "$here/hvf-arm64.patch"
+patch --batch -d "$kernel" -p1 < "$here/pan-arm64.patch"
+patch --batch -d "$kernel" -p1 < "$here/adaptive-block-cache-arm64.patch"
 python3 "$boot_src/kernel/configure.py" "$kernel"
 cp "$kernel/osdk/src/base_crate/aarch64.ld.template" "$kernel/resolute-boot/aarch64.ld"
 linker="$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld"
@@ -45,6 +47,6 @@ export CARGO_PROFILE_RELEASE_LTO=thin CARGO_PROFILE_RELEASE_OPT_LEVEL=z CARGO_PR
     -Zbuild-std=core,alloc,compiler_builtins -Zbuild-std-features=compiler-builtins-mem)
 elf="$kernel/target/aarch64-unknown-none-softfloat/release/resolute-boot"
 cp "$elf" "$out/kernel.elf"
-/usr/lib/llvm-22/bin/llvm-objcopy -O binary "$elf" "$out/resolute-arm64-kernel"
+"${LLVM_OBJCOPY:-/usr/lib/llvm-22/bin/llvm-objcopy}" -O binary "$elf" "$out/resolute-arm64-kernel"
 readelf -h "$elf" | grep -E 'Machine:|Entry point'
 sha256sum "$out/resolute-arm64-kernel" "$out/vdso_aarch64.so"

@@ -1,0 +1,13 @@
+Resolute-Rust-VM-Handoff/15-生产级可用性-arm64/run_guest.py: OK
+Resolute-Rust-VM-Handoff/15-生产级可用性-arm64/share_bridge.py: OK
+Resolute-Rust-VM-Handoff/resolute-pure-rust-arm64/kernel.elf: OK
+Resolute-Rust-VM-Handoff/resolute-pure-rust-arm64/resolute-arm64-v02.rom: OK
+Resolute-Rust-VM-Handoff/resolute-pure-rust-arm64/rootfs.ext2: OK
+Resolute-Rust-VM-Handoff/resolute-ubuntu-arm64/kernel.elf: OK
+Resolute-Rust-VM-Handoff/resolute-ubuntu-arm64/resolute-arm64-kernel: OK
+Resolute-Rust-VM-Handoff/resolute-ubuntu-arm64/resolute-ubuntu-arm64.qcow2: OK
+Resolute-Rust-VM-Handoff/resolute-ubuntu-arm64/vdso_aarch64.so: OK
+scripts/start-macos-arm64.sh: OK
+start-macos-arm64-ubuntu.sh: OK
+start-macos-arm64.sh: OK
+使用指南-arm64.md: OK

@@ -1,0 +1,8 @@
+PASS pure   auto ready → hvf in 0.09s
+PASS ubuntu auto ready → hvf in 0.10s
+PASS ubuntu auto hang  → tcg in 3.24s
+PASS pure   auto crash → tcg in 0.09s
+PASS pure   hvf  hang  → hvf in 0.02s
+PASS ubuntu tcg  hang  → tcg in 0.03s
+PASS Ubuntu ARM64 reports its single-vCPU limit
+PASS VM_PORT binds TCP forwarding on the host loopback

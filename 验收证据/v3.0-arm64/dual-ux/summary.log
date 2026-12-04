@@ -1,0 +1,46 @@
+$ pure: date +%Y
+2026
+
+$ pure: exit 42
+
+PASS pure cortex-a53 8 MiB offline RTC and --run exit 0/42
+$ ubuntu: date +%Y
+2026
+
+$ ubuntu: exit 42
+
+PASS ubuntu max 64 MiB offline RTC and --run exit 0/42
+$ pure: date +%Y
+2026
+
+$ pure: exit 42
+
+PASS pure cortex-a53 16 MiB offline RTC and --run exit 0/42
+$ ubuntu: date +%Y
+2026
+
+$ ubuntu: exit 42
+
+PASS ubuntu cortex-a72 64 MiB offline RTC and --run exit 0/42
+$ pure: vm-share ls && vm-share pull host /tmp/shared && vm-share push /tmp/shared guest
+d host
+f host/a b.bin
+
+$ pure: mkdir -p /workspace; echo second >/workspace/second; vm-share sync /workspace
+
+PASS pure share tree SHA-256, permissions and bidirectional sync
+$ ubuntu: vm-share ls && vm-share pull host /tmp/shared && vm-share push /tmp/shared guest
+d host
+f host/a b.bin
+
+$ ubuntu: mkdir -p /workspace; echo second >/workspace/second; vm-share sync /workspace
+
+PASS ubuntu share tree SHA-256, permissions and bidirectional sync
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/resolute-storage-ut74ux75/data.ext2: 12/6144 files (0.0% non-contiguous), 394/6144 blocks
+PASS Ubuntu /data provision/reattach, vm-service lifecycle and retained ABI packages

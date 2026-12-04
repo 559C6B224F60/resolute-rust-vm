@@ -1,0 +1,26 @@
+--- a/ostd/src/arch/arm/boot/bsp_boot.S
++++ b/ostd/src/arch/arm/boot/bsp_boot.S
+@@ -27,6 +27,7 @@
+ MAIR_1DEVICE           = (0x00 << 8)  // Attr1: Device-nGnRnE memory
+ 
+ # System Control Register (SCTLR)
++SCTLR_SPAN             = 1 << 23      // Preserve PSTATE.PAN on exception entry
+ SCTLR_I                = 1 << 12      // Instruction access cacheability: Cacheable
+ SCTLR_C                = 1 <<  2      // Data access cacheability: Cacheable
+ SCTLR_M                = 1 <<  0      // MMU state: Enabled
+@@ -107,6 +108,15 @@
+ 
+     # Enable MMU and cache.
+     mov     x4, #(SCTLR_I | SCTLR_C | SCTLR_M)
++    # This kernel uses ordinary memory instructions for fallible user copies.
++    # On FEAT_PAN CPUs, preserve the cleared PAN state on EL0 exception entry.
++    # Guard MSR PAN for ARMv8.0 CPUs such as Cortex-A53 and Cortex-A72.
++    mrs     x5, id_aa64mmfr1_el1
++    ubfx    x5, x5, #20, #4
++    cbz     x5, 1f
++    orr     x4, x4, #SCTLR_SPAN
++    .inst   0xd500409f            // msr pan, #0
++1:
+     msr     sctlr_el1, x4
+     isb
+ 

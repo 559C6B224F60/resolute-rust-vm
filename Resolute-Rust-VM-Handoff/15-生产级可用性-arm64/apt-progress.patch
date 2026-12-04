@@ -1,0 +1,46 @@
+--- a/src/transport.rs
++++ b/src/transport.rs
+@@ -5,7 +5,7 @@
+ use resolute_os_rt::{
+     O_CLOEXEC, O_RDONLY, sys_close, sys_connect, sys_dup2, sys_execve, sys_exit,
+     sys_fork, sys_getrandom, sys_open, sys_pipe2, sys_read, sys_setsockopt, sys_socket, sys_waitpid,
+-    wait_exit_code, write_all,
++    wait_exit_code, write_all, write_str, write_u64,
+ };
+ 
+ use crate::trim_ws;
+@@ -212,6 +212,34 @@
+ }
+ 
+ pub fn fetch(
++    url: &[u8],
++    limit: usize,
++    mut output: impl FnMut(&[u8]) -> Option<()>,
++) -> Option<()> {
++    let mut bytes = 0usize;
++    let mut next_report = 1024 * 1024;
++    let result = fetch_body(url, limit, |chunk| {
++        output(chunk)?;
++        bytes += chunk.len();
++        if bytes >= next_report {
++            report_download(bytes);
++            next_report = bytes + 1024 * 1024;
++        }
++        Some(())
++    });
++    if result.is_some() && bytes > 0 {
++        report_download(bytes);
++    }
++    result
++}
++
++fn report_download(bytes: usize) {
++    write_str(2, b"Downloaded ");
++    write_u64(2, bytes as u64);
++    write_str(2, b" bytes\n");
++}
++
++fn fetch_body(
+     url: &[u8],
+     mut limit: usize,
+     output: impl FnMut(&[u8]) -> Option<()>,

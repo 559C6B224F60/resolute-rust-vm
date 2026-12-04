@@ -9,6 +9,21 @@ use crate::hal::*;
 use crate::mmu::{self, alloc_user_frame, free_user_frame, PAGE_SIZE, USER_BASE, USER_PAGES, USER_PTE_RW};
 use crate::trap::{self, TrapFrame};
 
+const PL031_RTCDR: u64 = 0x0901_0000;
+static mut CONSOLE_LFLAG: u32 = 0;
+static mut CONSOLE_ROWS_COLS: [u8; 8] = [0; 8];
+static mut CLOCK_BOOT: (u64, u64) = (0, 0);
+
+pub fn init_clock() {
+    let seconds = u64::from(rd32(PL031_RTCDR));
+    let counter = read_cntvct_el0();
+    unsafe {
+        CLOCK_BOOT = (seconds, counter);
+        CONSOLE_LFLAG = 8; // ECHO
+        CONSOLE_ROWS_COLS = [24, 0, 80, 0, 0, 0, 0, 0];
+    }
+}
+
 const MAX_PROCS: usize = 10;
 const MAX_FDS: usize = 16;
 const MAX_PIPES: usize = 8;
@@ -25,6 +40,7 @@ const EEXIST: isize = -17;
 const ENOTDIR: isize = -20;
 const EISDIR: isize = -21;
 const EINVAL: isize = -22;
+const ENOTTY: isize = -25;
 const EMFILE: isize = -24;
 const EPIPE: isize = -32;
 const ENOSYS: isize = -38;
@@ -110,6 +126,7 @@ impl Pipe {
 enum ProcState {
     Unused,
     Runnable,
+    Sleeping,
     WaitingChild,
     BlockedPipeRead,
     Zombie,
@@ -144,6 +161,7 @@ pub struct Proc {
     brk_base: u64,
     brk_cur: u64,
     mmap_next: u64,
+    wake_at: u64,
     wait_pid: isize,
     wait_status_ptr: u64,
     blocked_pipe_id: usize,
@@ -171,6 +189,7 @@ impl Proc {
             brk_base: 0,
             brk_cur: 0,
             mmap_next: 0,
+            wake_at: 0,
             wait_pid: 0,
             wait_status_ptr: 0,
             blocked_pipe_id: 0,
@@ -198,6 +217,7 @@ impl Proc {
             brk_base: USER_BASE,
             brk_cur: USER_BASE,
             mmap_next: 0x0068_0000,
+            wake_at: 0,
             wait_pid: -1,
             wait_status_ptr: 0,
             blocked_pipe_id: 0,
@@ -215,7 +235,6 @@ static mut PIPES: [Pipe; MAX_PIPES] = [Pipe::empty(); MAX_PIPES];
 static mut NEXT_PID: u16 = 0;
 static mut NEXT_OPEN_ID: usize = 0;
 static mut TOTAL_RAM_BYTES: u64 = 0;
-static mut ELF_SCRATCH: [u8; 262_144] = [0; 262_144];
 
 pub fn set_total_ram(bytes: u64) {
     unsafe {
@@ -312,25 +331,20 @@ fn read_user_cstr(pages: &[u64; USER_PAGES], vaddr: u64, out: &mut [u8]) -> Resu
     Err(EINVAL)
 }
 
-fn load_elf_from_ext2(path: &[u8], cwd_ino: u32) -> Option<usize> {
+fn executable(path: &[u8], cwd_ino: u32) -> Option<(u32, usize)> {
     let ino = ext2::resolve_path_at(cwd_ino, path, true)?;
     let inode = ext2::read_inode(ino)?;
-    let buf = unsafe { &mut *(&raw mut ELF_SCRATCH) };
-    if !inode.is_reg() || inode.size() as usize > buf.len() {
-        return None;
-    }
-    ext2::read_file(ino, 0, &mut buf[..inode.size() as usize])
+    inode.is_reg().then_some((ino, inode.size() as usize))
 }
 
 pub fn spawn_init() -> bool {
-    let Some(sz) = load_elf_from_ext2(b"/sbin/init", 2) else {
+    let Some((ino, size)) = executable(b"/sbin/init", 2) else {
         return false;
     };
-    let elf_bytes = unsafe { &(&*(&raw const ELF_SCRATCH))[..sz] };
     unsafe {
         let p = &mut PROCS[0];
         *p = Proc::empty();
-        let Some(loaded) = load_elf(elf_bytes, &mut p.pages) else {
+        let Some(loaded) = load_elf(ino, size, &mut p.pages) else {
             free_proc_pages(p);
             return false;
         };
@@ -674,8 +688,47 @@ fn handle_syscall(idx: usize) {
                 newfd as isize
             }
         }
-        // ioctl
-        29 => 0,
+        // Console termios and window size.
+        29 => {
+            let p = unsafe { &PROCS[idx] };
+            match p.fds.get(a0 as usize).map(|fd| fd.kind) {
+                None | Some(FdKind::None) => EBADF,
+                Some(FdKind::ConsoleIn | FdKind::ConsoleOut) => match a1 {
+                    0x5401 => {
+                        let mut termios = [0u8; 36];
+                        termios[12..16].copy_from_slice(&unsafe { CONSOLE_LFLAG }.to_le_bytes());
+                        termios[22] = 1; // VMIN
+                        if copy_to_user(&p.pages, a2, &termios) { 0 } else { EFAULT }
+                    }
+                    0x5402..=0x5404 => {
+                        let mut termios = [0u8; 36];
+                        if copy_from_user(&p.pages, a2, &mut termios) {
+                            unsafe {
+                                CONSOLE_LFLAG = u32::from_le_bytes(termios[12..16].try_into().unwrap());
+                            }
+                            0
+                        } else {
+                            EFAULT
+                        }
+                    }
+                    0x5413 => {
+                        let size = unsafe { CONSOLE_ROWS_COLS };
+                        if copy_to_user(&p.pages, a2, &size) { 0 } else { EFAULT }
+                    }
+                    0x5414 => {
+                        let mut size = [0u8; 8];
+                        if copy_from_user(&p.pages, a2, &mut size) {
+                            unsafe { CONSOLE_ROWS_COLS = size };
+                            0
+                        } else {
+                            EFAULT
+                        }
+                    }
+                    _ => ENOTTY,
+                },
+                _ => ENOTTY,
+            }
+        }
         32 => flock(idx, a0 as usize, a1),
         // mkdirat(dirfd, path, mode)
         34 => {
@@ -794,7 +847,18 @@ fn handle_syscall(idx: usize) {
             }
         }
         // fchmodat
-        53 => 0,
+        53 => {
+            let p = unsafe { &PROCS[idx] };
+            let mut path_buf = [0; 256];
+            read_user_cstr(&p.pages, a1, &mut path_buf).and_then(|n| {
+                let path = &path_buf[..n];
+                let base = resolve_dirfd_ino(p, a0 as isize, path)?;
+                let ino = ext2::resolve_path_at(base, path, true).ok_or(ENOENT)?;
+                let mut inode = ext2::read_inode(ino).ok_or(ENOENT)?;
+                inode.set_mode((inode.mode() & !0o7777) | (a2 as u16 & 0o7777));
+                if ext2::write_inode(ino, &inode) { Ok(0) } else { Err(-5) }
+            }).unwrap_or_else(|error| error)
+        }
         // openat(dirfd, path, flags, mode)
         56 => {
             let p = unsafe { &mut PROCS[idx] };
@@ -995,10 +1059,12 @@ fn handle_syscall(idx: usize) {
                             if ch == b'\r' {
                                 ch = b'\n';
                             }
-                            if ch == 8 || ch == 127 {
-                                put_bytes(b"\x08 \x08");
-                            } else if ch == b'\n' || (ch >= 32 && ch < 127) {
-                                put_bytes(&[ch]);
+                            if unsafe { CONSOLE_LFLAG } & 8 != 0 {
+                                if ch == 8 || ch == 127 {
+                                    put_bytes(b"\x08 \x08");
+                                } else if ch == b'\n' || (ch >= 32 && ch < 127) {
+                                    put_bytes(&[ch]);
+                                }
                             }
                             if copy_to_user(&p.pages, a1, &[ch]) {
                                 1
@@ -1226,18 +1292,45 @@ fn handle_syscall(idx: usize) {
         // set_tid_address
         96 => unsafe { PROCS[idx].pid as isize },
         // nanosleep
-        101 => 0,
+        101 => {
+            let p = unsafe { &mut PROCS[idx] };
+            let mut ts = [0u8; 16];
+            if !copy_from_user(&p.pages, a0, &mut ts) {
+                EFAULT
+            } else {
+                let seconds = u64::from_le_bytes(ts[..8].try_into().unwrap());
+                let nanos = u64::from_le_bytes(ts[8..].try_into().unwrap());
+                let hz = read_cntfrq_el0().max(1);
+                if seconds > i64::MAX as u64 / hz || nanos >= 1_000_000_000 {
+                    EINVAL
+                } else {
+                    let ticks = seconds * hz + (nanos * hz).div_ceil(1_000_000_000);
+                    p.wake_at = read_cntvct_el0().wrapping_add(ticks);
+                    p.state = ProcState::Sleeping;
+                    0
+                }
+            }
+        }
         // clock_gettime
         113 => {
             let p = unsafe { &PROCS[idx] };
-            let cnt = read_cntvct_el0();
-            let frq = read_cntfrq_el0().max(1);
-            let sec = (cnt / frq) as i64;
-            let nsec = (((cnt % frq) * 1_000_000_000) / frq) as i64;
-            let mut ts = [0u8; 16];
-            ts[0..8].copy_from_slice(&sec.to_le_bytes());
-            ts[8..16].copy_from_slice(&nsec.to_le_bytes());
-            if copy_to_user(&p.pages, a1, &ts) { 0 } else { EFAULT }
+            let (epoch, boot) = unsafe { CLOCK_BOOT };
+            let ticks = read_cntvct_el0().wrapping_sub(boot);
+            let hz = read_cntfrq_el0().max(1);
+            let seconds = match a0 {
+                0 | 5 => Some(epoch + ticks / hz), // REALTIME, REALTIME_COARSE
+                1 | 4 | 6 | 7 => Some(ticks / hz), // MONOTONIC and related clocks
+                _ => None,
+            };
+            if let Some(seconds) = seconds {
+                let nanos = (ticks % hz) * 1_000_000_000 / hz;
+                let mut ts = [0u8; 16];
+                ts[..8].copy_from_slice(&seconds.to_le_bytes());
+                ts[8..].copy_from_slice(&nanos.to_le_bytes());
+                if copy_to_user(&p.pages, a1, &ts) { 0 } else { EFAULT }
+            } else {
+                EINVAL
+            }
         }
         // kill
         129 => send_signal(a0 as i32, a1),
@@ -1457,7 +1550,7 @@ fn handle_syscall(idx: usize) {
                 unsafe { PROCS[idx].tf.x[0] = EFAULT as u64; }
                 return;
             };
-            let Some(elf_sz) = load_elf_from_ext2(&path_buf[..plen], p.cwd_ino) else {
+            let Some((ino, size)) = executable(&path_buf[..plen], p.cwd_ino) else {
                 unsafe { PROCS[idx].tf.x[0] = ENOENT as u64; }
                 return;
             };
@@ -1518,8 +1611,7 @@ fn handle_syscall(idx: usize) {
             }
 
             let mut new_pages = [0u64; USER_PAGES];
-            let elf_bytes = unsafe { &(&*(&raw const ELF_SCRATCH))[..elf_sz] };
-            let Some(loaded) = load_elf(elf_bytes, &mut new_pages) else {
+            let Some(loaded) = load_elf(ino, size, &mut new_pages) else {
                 for slot in new_pages.iter() {
                     if *slot != 0 {
                         free_user_frame(*slot & 0x0000_FFFF_FFFF_F000);
@@ -1674,19 +1766,22 @@ fn handle_syscall(idx: usize) {
                 }
             }
         }
-        // getrandom
+        // getrandom: never substitute a predictable counter for entropy.
         278 => {
             let p = unsafe { &PROCS[idx] };
             let n = (a1 as usize).min(256);
             let mut tmp = [0u8; 256];
-            let mut seed = read_cntvct_el0() ^ 0x9e37_79b9_7f4a_7c15;
-            for b in &mut tmp[..n] {
-                seed ^= seed << 13;
-                seed ^= seed >> 7;
-                seed ^= seed << 17;
-                *b = seed as u8;
+            if a2 & !3 != 0 {
+                EINVAL
+            } else if n == 0 {
+                0
+            } else {
+                match crate::random::read(&mut tmp[..n], a2 & 1 != 0) {
+                    Ok(read) if copy_to_user(&p.pages, a0, &tmp[..read]) => read as isize,
+                    Ok(_) => EFAULT,
+                    Err(code) => code,
+                }
             }
-            if copy_to_user(&p.pages, a0, &tmp[..n]) { n as isize } else { EFAULT }
         }
         _ => ENOSYS,
     };
@@ -1722,9 +1817,21 @@ pub fn run_scheduler() -> ! {
     let mut cursor = 0usize;
     loop {
         let mut ran = false;
+        let mut sleeping = false;
         for step in 0..MAX_PROCS {
             let idx = (cursor + step) % MAX_PROCS;
-            let runnable = unsafe { PROCS[idx].state == ProcState::Runnable };
+            let runnable = unsafe {
+                let process = &mut PROCS[idx];
+                if process.state == ProcState::Sleeping {
+                    let elapsed = read_cntvct_el0().wrapping_sub(process.wake_at) as i64;
+                    if elapsed >= 0 {
+                        process.state = ProcState::Runnable;
+                    } else {
+                        sleeping = true;
+                    }
+                }
+                process.state == ProcState::Runnable
+            };
             if !runnable {
                 continue;
             }
@@ -1763,7 +1870,11 @@ pub fn run_scheduler() -> ! {
             break;
         }
         if !ran {
-            wait_for_interrupt();
+            if sleeping {
+                core::hint::spin_loop();
+            } else {
+                wait_for_interrupt();
+            }
         }
     }
 }
