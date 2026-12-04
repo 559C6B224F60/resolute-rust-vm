@@ -1,0 +1,7 @@
+e1b8ef7194d125f752e2c33e201f00f2c6ae5572b0f6cd72eb66bca391149cce  ./resolute-apt-aarch64
+40fb553de18ed591c05b1f97aa51918c87a046dfb9be567675da3c97f37958b3  ./resolute-corebox-aarch64
+0e7f90a4de4570d7171d58aa5943f3859b2170b045518b412d415ef5c164eb55  ./resolute-dpkg-pure-aarch64
+bc73e461b3c2195823b65972b272abc1341db96eda90867ae269eb2e11fbf53b  ./resolute-gpgv-aarch64
+8988570e9c104bee19f646e935458616a3d8ce4facf034ca45a8a0df37101644  ./resolute-hello-aarch64
+e86672bfbe3f3b448d6c66a961afd0322db432bb550e9fa77c6ffe6f2c4f9f3c  ./resolute-rescue-aarch64
+e7a1b82463b34ca6fdadc3b8d24458c812447936f2f8b1cf17097d4ca3a7e2f5  ./resolute-sysbox-aarch64
