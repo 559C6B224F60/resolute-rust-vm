@@ -1,0 +1,238 @@
+{
+  "kind": "partial AArch64 instruction and peripheral model; not QEMU boot",
+  "rom_sha256": "067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b",
+  "unique_addresses_executed": 1387,
+  "total_decoded_instructions": 2105,
+  "runs": [
+    {
+      "case": "save on private disk",
+      "instructions_executed": 6349,
+      "unique_pc": 1182,
+      "minimum_sp": "0x403fff40",
+      "block_requests": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "serial": "Resolute Rust / ARM64\r\narm64> arch\r\naarch64\r\narm64> mem\r\nboot RAM bank: 32 MiB\r\narm64> disk\r\nprivate VirtIO block disk ready\r\narm64> load\r\nempty\r\narm64> save first\r\nsaved\r\narm64> "
+    },
+    {
+      "case": "reopen read and replace",
+      "instructions_executed": 7032,
+      "unique_pc": 676,
+      "minimum_sp": "0x403fff40",
+      "block_requests": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "serial": "Resolute Rust / ARM64\r\narm64> load\r\nfirst\r\narm64> save second\r\nsaved\r\narm64> "
+    },
+    {
+      "case": "reopen newest record",
+      "instructions_executed": 3836,
+      "unique_pc": 590,
+      "minimum_sp": "0x403fff40",
+      "block_requests": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "serial": "Resolute Rust / ARM64\r\narm64> load\r\nsecond\r\narm64> "
+    },
+    {
+      "case": "CRC fallback",
+      "instructions_executed": 3768,
+      "unique_pc": 585,
+      "minimum_sp": "0x403fff40",
+      "block_requests": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "serial": "Resolute Rust / ARM64\r\narm64> load\r\nfirst\r\narm64> "
+    },
+    {
+      "case": "generation wrap",
+      "instructions_executed": 7455,
+      "unique_pc": 688,
+      "minimum_sp": "0x403fff40",
+      "block_requests": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "serial": "Resolute Rust / ARM64\r\narm64> save zero\r\nsaved\r\narm64> load\r\nzero\r\narm64> "
+    },
+    {
+      "case": "foreign volume",
+      "instructions_executed": 1881,
+      "unique_pc": 480,
+      "minimum_sp": "0x403fff40",
+      "block_requests": [
+        [
+          0,
+          0
+        ]
+      ],
+      "serial": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> save x\r\ndisk I/O failed\r\narm64> "
+    },
+    {
+      "case": "read-only volume",
+      "instructions_executed": 1734,
+      "unique_pc": 334,
+      "minimum_sp": "0x403fff40",
+      "block_requests": [],
+      "serial": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> save x\r\ndisk I/O failed\r\narm64> "
+    },
+    {
+      "case": "wrong capacity",
+      "instructions_executed": 1754,
+      "unique_pc": 354,
+      "minimum_sp": "0x403fff40",
+      "block_requests": [],
+      "serial": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> save x\r\ndisk I/O failed\r\narm64> "
+    },
+    {
+      "case": "console without disk / 16 MiB DTB",
+      "instructions_executed": 4169,
+      "unique_pc": 901,
+      "minimum_sp": "0x403fff40",
+      "block_requests": [],
+      "serial": "Resolute Rust / ARM64\r\narm64> help\r\nhelp  arch  mem  echo TEXT  disk  save TEXT  load  pwd  cd [DIR]  ls [PATH]  cat FILE\r\narm64> meX\b \bm\r\nboot RAM bank: 16 MiB\r\narm64> echo text\r\ntext\r\narm64> load\r\ndisk I/O failed\r\narm64> "
+    },
+    {
+      "case": "64 MiB DTB",
+      "instructions_executed": 2181,
+      "unique_pc": 728,
+      "minimum_sp": "0x403fff50",
+      "block_requests": [],
+      "serial": "Resolute Rust / ARM64\r\narm64> mem\r\nboot RAM bank: 64 MiB\r\narm64> "
+    },
+    {
+      "case": "invalid DTB and overlong command",
+      "instructions_executed": 6014,
+      "unique_pc": 305,
+      "minimum_sp": "0x403fff70",
+      "block_requests": [],
+      "serial": "Resolute Rust / ARM64\r\narm64> mem\r\nboot RAM bank unknown\r\narm64> qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\r\nline too long\r\narm64> echo ok\r\nok\r\narm64> "
+    }
+  ]
+}

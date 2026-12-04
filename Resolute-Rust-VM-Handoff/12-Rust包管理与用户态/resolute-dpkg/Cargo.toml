@@ -1,0 +1,22 @@
+[package]
+name = "resolute-dpkg"
+version = "0.9.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "dpkg"
+path = "src/main.rs"
+
+[dependencies]
+flate2 = "=1.1.11"
+libc = "=0.2.191"
+ruzstd = "=0.9.1"
+lzma-rust2 = { version = "=0.26.0", default-features = false, features = ["std", "xz"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

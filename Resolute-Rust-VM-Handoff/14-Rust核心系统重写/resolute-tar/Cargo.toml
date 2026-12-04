@@ -1,0 +1,21 @@
+[package]
+name = "resolute-tar"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "tar"
+path = "src/main.rs"
+
+[dependencies]
+flate2 = "=1.1.11"
+ruzstd = "=0.9.1"
+lzma-rust2 = { version = "=0.26.0", default-features = false, features = ["std", "xz", "encoder"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,23 @@
+{
+  "target": "aarch64-unknown-none-softfloat",
+  "board": "virt-10.0",
+  "cpu": "cortex-a53",
+  "compiler": "rustc 1.99.0-nightly (87e5904f5 2026-07-20)",
+  "rustc_commit": "87e5904f5eb6398af6b22eac2802c78934260c48",
+  "reset_llvm": "22.1.8",
+  "reset_bytes": 16,
+  "initial_sp": 1077936128,
+  "reset_disassembly": [
+    "mov w8, #1077936128",
+    "mov sp, x8",
+    "mov w0, #4096",
+    "br x0"
+  ],
+  "kernel_offset": 4096,
+  "kernel_bytes": 8404,
+  "strings_offset": 65536,
+  "strings_bytes": 509,
+  "root_offset": 66560,
+  "root_bytes": 10240,
+  "rom_sha256": "067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b"
+}

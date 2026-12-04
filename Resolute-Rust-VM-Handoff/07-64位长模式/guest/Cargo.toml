@@ -1,0 +1,7 @@
+[workspace]
+members = ["entry32", "paging", "switch32", "long"]
+resolver = "3"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"

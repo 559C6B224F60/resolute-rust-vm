@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "rom_sha256": "067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b",
+  "vcpus": 1,
+  "guest_ram_mib": 8,
+  "separate_cold_boots": 7,
+  "cases": [
+    "first",
+    "second",
+    "newest",
+    "crc-fallback",
+    "foreign",
+    "no-disk",
+    "filesystem"
+  ]
+}

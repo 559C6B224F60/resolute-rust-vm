@@ -1,0 +1,14 @@
+--- a/kernel/core/src/net/socket/ip/common.rs
++++ b/kernel/core/src/net/socket/ip/common.rs
+@@ -15,7 +15,10 @@
+     endpoint: &IpEndpoint,
+     can_reuse: bool,
+ ) -> Result<(Arc<Iface>, BindPortConfig)> {
+-    check_port_privilege(endpoint.port)?;
++    // Port zero requests an ephemeral port rather than binding a reserved port.
++    if endpoint.port != 0 {
++        check_port_privilege(endpoint.port)?;
++    }
+ 
+     let iface = route::lookup_local_iface(endpoint.addr)?;
+ 

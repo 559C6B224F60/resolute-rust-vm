@@ -1,0 +1,35 @@
+[
+  {
+    "run": "qemu-spin-8",
+    "version_and_rom": [
+      "QEMU emulator version 10.0.2 (Debian 1:10.0.2+ds-2+deb13u1)",
+      "ROM SHA-256 e82ceb1ecdd127cc0e6338924814822ec9471f44c75b5ca62ada114ea5fd574e"
+    ],
+    "thread": "QEMU vCPU 0",
+    "wall_seconds": 1.000123,
+    "cpu_ticks": 100,
+    "clock_ticks_per_second": 100
+  },
+  {
+    "run": "qemu-wfi-8",
+    "version_and_rom": [
+      "QEMU emulator version 10.0.2 (Debian 1:10.0.2+ds-2+deb13u1)",
+      "ROM SHA-256 b25bb5f3ac6b970bb9322e4b22edc7e4b807c76bad6173ec5e4a68eb72c01445"
+    ],
+    "thread": "QEMU vCPU 0",
+    "wall_seconds": 1.001326,
+    "cpu_ticks": 0,
+    "clock_ticks_per_second": 100
+  },
+  {
+    "run": "qemu-8m",
+    "version_and_rom": [
+      "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+      "ROM SHA-256 067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b"
+    ],
+    "thread": "QEMU vCPU 0",
+    "wall_seconds": 1.000128,
+    "cpu_ticks": 0,
+    "clock_ticks_per_second": 100
+  }
+]

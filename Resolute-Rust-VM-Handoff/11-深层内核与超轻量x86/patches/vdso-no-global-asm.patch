@@ -1,0 +1,37 @@
+--- a/kernel/vdso/vdso.rs
++++ b/kernel/vdso/vdso.rs
+@@ -5,20 +5,6 @@
+     ptr,
+     sync::atomic::{compiler_fence, Ordering},
+ };
+-
+-// libc also exposes weak, unprefixed aliases at the same addresses.
+-core::arch::global_asm!(
+-    ".weak clock_gettime",
+-    ".set clock_gettime, __vdso_clock_gettime",
+-    ".weak clock_getres",
+-    ".set clock_getres, __vdso_clock_getres",
+-    ".weak time",
+-    ".set time, __vdso_time",
+-    ".weak gettimeofday",
+-    ".set gettimeofday, __vdso_gettimeofday",
+-    ".weak getcpu",
+-    ".set getcpu, __vdso_getcpu",
+-);
+ 
+ #[repr(C)]
+ pub struct Timespec {
+--- a/kernel/vdso/layout.ld
++++ b/kernel/vdso/layout.ld
+@@ -6,6 +6,11 @@
+ SECTIONS {
+   /* VdsoVmoLayout puts kernel data at offset 0x80, text at 4 pages. */
+   PROVIDE_HIDDEN(vvar_data = 0x80 - 0x4000);
++  clock_gettime = __vdso_clock_gettime;
++  clock_getres = __vdso_clock_getres;
++  time = __vdso_time;
++  gettimeofday = __vdso_gettimeofday;
++  getcpu = __vdso_getcpu;
+   . = SIZEOF_HEADERS;
+   .hash : { *(.hash) } :text
+   .gnu.hash : { *(.gnu.hash) }

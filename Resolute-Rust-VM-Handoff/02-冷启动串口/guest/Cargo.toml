@@ -1,0 +1,15 @@
+[package]
+name = "reset-probe"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["rlib"]
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+
+[features]
+alternate-byte = []
+com2 = []

@@ -1,0 +1,24 @@
+[package]
+name = "resolute-https-pure"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "resolute-https"
+path = "src/main.rs"
+
+[dependencies]
+getrandom = { version = "=0.4.3", default-features = false }
+rustls = { version = "=0.23.41", default-features = false }
+rustls-rustcrypto = { version = "=0.1.0-pre.0", default-features = false, features = ["alloc"] }
+webpki-roots = "1"
+resolute-os-rt = { path = "../../12-Rust包管理与用户态/resolute-os-rt" }
+resolute-nostd-core = { path = "../resolute-nostd-core" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = false

@@ -1,0 +1,8 @@
+[package]
+name = "resolute-nostd-core"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+resolute-os-rt = { path = "../../12-Rust包管理与用户态/resolute-os-rt" }

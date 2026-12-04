@@ -1,0 +1,38 @@
+--- a/ostd/src/task/kernel_stack.rs
++++ b/ostd/src/task/kernel_stack.rs
+@@ -33,7 +33,8 @@
+     };
+ 
+ /// The default kernel stack size of a task, specified in pages.
+-const DEFAULT_STACK_SIZE_IN_PAGES: u32 = 128;
++/// Tuned to 32 pages (128 KiB) for ultra-lightweight VMs.
++const DEFAULT_STACK_SIZE_IN_PAGES: u32 = 32;
+ 
+ const KERNEL_STACK_SIZE: usize = STACK_SIZE_IN_PAGES as usize * PAGE_SIZE;
+ 
+@@ -44,7 +45,7 @@
+     end_vaddr: Vaddr,
+ }
+ 
+-#[derive(Debug, Default)]
++#[derive(Clone, Copy, Debug, Default)]
+ struct KernelStackMeta;
+ 
+ impl_frame_meta_for!(KernelStackMeta);
+@@ -58,9 +59,13 @@
+     // non-negligible TLB and mapping overhead on task creation. This could
+     // be improved by caching/reusing kernel stacks with a pool.
+     pub(super) fn new_with_guard_page() -> Result<Self> {
+-        let pages = FrameAllocOptions::new()
+-            .zeroed(false)
+-            .alloc_segment_with(KERNEL_STACK_SIZE / PAGE_SIZE, |_| KernelStackMeta)?;
++        let num_pages = KERNEL_STACK_SIZE / PAGE_SIZE;
++        let mut options = FrameAllocOptions::new();
++        options.zeroed(false);
++        let mut pages = Vec::with_capacity(num_pages);
++        for _ in 0..num_pages {
++            pages.push(options.alloc_frame_with(KernelStackMeta)?);
++        }
+         let prop = PageProperty {
+             flags: PageFlags::RW,
+             cache: CachePolicy::Writeback,

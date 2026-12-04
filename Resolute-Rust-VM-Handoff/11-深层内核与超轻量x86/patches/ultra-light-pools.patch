@@ -1,0 +1,14 @@
+--- a/kernel/core/comps/block/src/bio.rs
++++ b/kernel/core/comps/block/src/bio.rs
+@@ -563,8 +563,9 @@
+ static BIO_SEGMENT_RPOOL: Once<Arc<BioSegmentPool>> = Once::new();
+ /// A pool of segments for write bio requests only.
+ static BIO_SEGMENT_WPOOL: Once<Arc<BioSegmentPool>> = Once::new();
+-/// The default number of blocks in each pool. (16MB each for now)
+-const POOL_DEFAULT_NBLOCKS: usize = 4096;
++/// Reserve 256 KiB per direction for ultra-lightweight VMs. Larger or
++/// concurrent requests still allocate direct DMA buffers in BioSegment::alloc_inner.
++const POOL_DEFAULT_NBLOCKS: usize = 64;
+ 
+ /// Initializes the bio segment pool.
+ pub fn bio_segment_pool_init() {

@@ -1,0 +1,117 @@
+--- a/kernel/core/src/fs/vfs/fs_apis/inode.rs
++++ b/kernel/core/src/fs/vfs/fs_apis/inode.rs
+@@ -438,6 +438,11 @@
+         None
+     }
+ 
++    /// Advises the filesystem that clean cached pages in a file range can be dropped.
++    fn advise_dontneed(&self, _offset: usize, _length: usize) -> Result<()> {
++        Ok(())
++    }
++
+     /// Creates a child inode.
+     ///
+     /// Use [`Inode::create_symlink`] to create symbolic links and
+--- a/kernel/core/src/fs/fs_impls/ext2/impl_for_vfs/inode.rs
++++ b/kernel/core/src/fs/fs_impls/ext2/impl_for_vfs/inode.rs
+@@ -136,6 +136,10 @@
+ 
+     fn page_cache(&self) -> Option<Arc<Vmo>> {
+         self.page_cache()
++    }
++
++    fn advise_dontneed(&self, offset: usize, length: usize) -> Result<()> {
++        self.evict_file_cache(offset, length, PAGE_SIZE)
+     }
+ 
+     fn open(
+--- a/kernel/core/src/fs/fs_impls/ext2/inode/mod.rs
++++ b/kernel/core/src/fs/fs_impls/ext2/inode/mod.rs
+@@ -211,6 +211,34 @@
+     /// Returns a reference to the pipe if this is a named-pipe inode.
+     pub(in ext2) fn pipe(&self) -> Option<&Pipe> {
+         self.pipe.as_ref()
++    }
++
++    /// Drops clean pages under the inode lock that also serializes writes and truncate.
++    pub(super) fn evict_file_cache(
++        &self,
++        offset: usize,
++        length: usize,
++        page_size: usize,
++    ) -> Result<()> {
++        if self.type_ != InodeType::File {
++            return Ok(());
++        }
++        let inner = self.inner.write();
++        let size = inner.file_size();
++        if offset >= size {
++            return Ok(());
++        }
++        let start = offset.div_ceil(page_size) * page_size;
++        let requested_end = if length == 0 { size } else { offset.saturating_add(length) };
++        let end = if requested_end >= size {
++            size.div_ceil(page_size) * page_size
++        } else {
++            requested_end / page_size * page_size
++        };
++        if start < end {
++            inner.page_cache().evict_range(start..end)?;
++        }
++        Ok(())
+     }
+ 
+     /// Returns a clone of the data page cache for this inode if it has one.
+--- a/kernel/core/src/vm/page_cache/mod.rs
++++ b/kernel/core/src/vm/page_cache/mod.rs
+@@ -313,7 +313,6 @@
+     /// pages are left in place. This is useful for invalidating cached data that
+     /// is no longer needed and can be re-read from the backend if necessary
+     /// (e.g., before direct I/O operations).
+-    #[cfg_attr(not(ktest), expect(dead_code))]
+     pub(crate) fn evict_range(&self, range: Range<usize>) -> Result<()> {
+         let Some(vmo) = self.0.as_backed_vmo() else {
+             return Ok(());
+--- a/kernel/core/src/syscall/fadvise64.rs
++++ b/kernel/core/src/syscall/fadvise64.rs
+@@ -2,7 +2,10 @@
+ 
+ use super::SyscallReturn;
+ use crate::{
+-    fs::file::file_table::{RawFileDesc, get_file_fast},
++    fs::file::{
++        InodeHandle, InodeType,
++        file_table::{RawFileDesc, get_file_fast},
++    },
+     prelude::*,
+ };
+ 
+@@ -32,8 +35,12 @@
+         raw_fd, offset, len, behavior
+     );
+ 
++    if offset > isize::MAX as usize || len > isize::MAX as usize {
++        return_errno_with_message!(Errno::EINVAL, "negative fadvise offset or length");
++    }
++
+     let mut file_table = ctx.thread_local.borrow_file_table_mut();
+-    let _file = get_file_fast!(&mut file_table, raw_fd.try_into()?);
++    let file = get_file_fast!(&mut file_table, raw_fd.try_into()?);
+ 
+     match behavior {
+         FadviseBehavior::Normal => {
+@@ -49,7 +56,13 @@
+             warn!("POSIX_FADV_WILLNEED is ignored");
+         }
+         FadviseBehavior::Dontneed => {
+-            warn!("POSIX_FADV_DONTNEED is ignored");
++            if let Some(handle) = file.downcast_ref::<InodeHandle>() {
++                let inode = handle.path().inode();
++                if inode.type_() == InodeType::NamedPipe {
++                    return_errno_with_message!(Errno::ESPIPE, "fadvise requires a seekable file");
++                }
++                inode.advise_dontneed(offset, len)?;
++            }
+         }
+         FadviseBehavior::Noreuse => {
+             warn!("POSIX_FADV_NOREUSE is ignored");

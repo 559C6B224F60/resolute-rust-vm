@@ -1,0 +1,77 @@
+diff -ruN a/ostd/src/arch/x86/boot/multiboot/mod.rs b/ostd/src/arch/x86/boot/multiboot/mod.rs
+--- a/ostd/src/arch/x86/boot/multiboot/mod.rs	2026-12-03 15:53:58.628480009 +0000
++++ b/ostd/src/arch/x86/boot/multiboot/mod.rs	2026-12-03 15:53:58.629335053 +0000
+@@ -13,8 +13,11 @@
+ // boot protocol: loaders such as QEMU's direct kernel loader probe for the
+ // Multiboot v1 magic before the PVH ELF note, so a PVH image must not
+ // contain the header.
++const MB_MAGIC: u32 = 0x1BAD_B002;
+ #[cfg(not(feature = "pvh_boot"))]
+-core::arch::global_asm!(include_str!("header.S"));
++#[unsafe(link_section = ".multiboot_header")]
++#[used]
++static MULTIBOOT_HEADER: [u32; 3] = [MB_MAGIC, 0, 0u32.wrapping_sub(MB_MAGIC)];
+ 
+ const MULTIBOOT_ENTRY_MAGIC: u32 = 0x2BADB002;
+ 
+diff -ruN a/ostd/src/arch/x86/boot/multiboot2/mod.rs b/ostd/src/arch/x86/boot/multiboot2/mod.rs
+--- a/ostd/src/arch/x86/boot/multiboot2/mod.rs	2026-12-03 15:53:58.629902514 +0000
++++ b/ostd/src/arch/x86/boot/multiboot2/mod.rs	2026-12-03 15:53:58.629956430 +0000
+@@ -1,7 +1,5 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use core::arch::global_asm;
+-
+ use multiboot2::{BootInformation, BootInformationHeader, MemoryAreaType};
+ 
+ use super::ToEarlyBootInfo;
+@@ -13,7 +11,35 @@
+     mm::{Paddr, kspace::paddr_to_vaddr},
+ };
+ 
+-global_asm!(include_str!("header.S"));
++#[repr(C, align(8))]
++struct Multiboot2Header {
++    magic: u32,
++    arch: u32,
++    header_len: u32,
++    checksum: u32,
++    info_type: u16,
++    info_flags: u16,
++    info_size: u32,
++    req_mmap: u32,
++    req_acpi: u32,
++    end_type: u16,
++    end_flags: u16,
++    end_size: u32,
++}
++
++const MB2_MAGIC: u32 = 0xE852_50D6;
++const MB2_LEN: u32 = core::mem::size_of::<Multiboot2Header>() as u32;
++
++#[unsafe(link_section = ".multiboot2_header")]
++#[used]
++static MULTIBOOT2_HEADER: Multiboot2Header = Multiboot2Header {
++    magic: MB2_MAGIC,
++    arch: 0,
++    header_len: MB2_LEN,
++    checksum: 0u32.wrapping_sub(MB2_MAGIC.wrapping_add(MB2_LEN)),
++    info_type: 1, info_flags: 0, info_size: 16, req_mmap: 6, req_acpi: 15,
++    end_type: 0, end_flags: 0, end_size: 8,
++};
+ 
+ unsafe fn make_str_vaddr_static(str: &str) -> &'static str {
+     let vaddr = paddr_to_vaddr(str.as_ptr() as Paddr);
+diff -ruN a/ostd/src/arch/x86/boot/pvh/mod.rs b/ostd/src/arch/x86/boot/pvh/mod.rs
+--- a/ostd/src/arch/x86/boot/pvh/mod.rs	2026-12-03 15:53:58.630406348 +0000
++++ b/ostd/src/arch/x86/boot/pvh/mod.rs	2026-12-03 15:53:58.630454848 +0000
+@@ -26,8 +26,7 @@
+     mm::{Paddr, kspace::paddr_to_vaddr},
+ };
+ 
+-#[cfg(feature = "pvh_boot")]
+-core::arch::global_asm!(include_str!("note.S"));
++// PVH ELF note omitted in Resolute builds (feature "pvh_boot" disabled).
+ 
+ /// The magic value of [`HvmStartInfoV0::magic`], which is "xEn3" in ASCII.
+ const HVM_START_MAGIC_VALUE: u32 = 0x336e_c578;

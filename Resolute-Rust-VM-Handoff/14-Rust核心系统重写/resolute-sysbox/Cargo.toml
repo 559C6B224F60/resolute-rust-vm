@@ -1,0 +1,20 @@
+[package]
+name = "resolute-sysbox"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "resolute-sysbox"
+path = "src/main.rs"
+
+[dependencies]
+resolute-os-rt = { path = "../../12-Rust包管理与用户态/resolute-os-rt" }
+resolute-nostd-core = { path = "../resolute-nostd-core" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

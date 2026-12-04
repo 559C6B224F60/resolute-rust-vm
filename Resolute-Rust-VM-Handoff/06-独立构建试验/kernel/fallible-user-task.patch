@@ -1,0 +1,198 @@
+--- a/ostd/src/task/mod.rs
++++ b/ostd/src/task/mod.rs
+@@ -9,6 +9,7 @@
+ pub mod scheduler;
+ mod utils;
+ 
++use alloc::sync::Weak;
+ use core::{
+     any::Any,
+     borrow::Borrow,
+@@ -173,8 +174,21 @@
+         self
+     }
+ 
++    /// Builds a task whose data can keep a weak reference to the task itself.
++    ///
++    /// Reserves the guarded kernel stack before constructing the cyclic data.
++    /// If stack allocation fails, `options` is never called.
++    pub fn build_cyclic(options: impl FnOnce(&Weak<Task>) -> Self) -> Result<Arc<Task>> {
++        let kstack = KernelStack::new_with_guard_page()?;
++        Ok(Arc::new_cyclic(|weak| options(weak).build_with_stack(kstack)))
++    }
++
+     /// Builds a new task without running it immediately.
+     pub fn build(self) -> Result<Task> {
++        Ok(self.build_with_stack(KernelStack::new_with_guard_page()?))
++    }
++
++    fn build_with_stack(self, kstack: KernelStack) -> Task {
+         // All tasks will enter this function. It is meant to execute the `task_fn` in `Task`.
+         //
+         // We provide an assembly wrapper for this function as the end of call stack so we
+@@ -210,8 +224,6 @@
+             scheduler::exit_current();
+         }
+ 
+-        let kstack = KernelStack::new_with_guard_page()?;
+-
+         let mut ctx = TaskContext::new();
+         ctx.set_instruction_pointer(
+             crate::arch::task::kernel_task_entry_wrapper as *const () as usize,
+@@ -227,7 +239,7 @@
+         // we only need to align the stack pointer to 16 bytes.
+         ctx.set_stack_pointer(kstack.end_vaddr() - 16);
+ 
+-        let new_task = Task {
++        Task {
+             func: ForceSync::new(Cell::new(self.func)),
+             data: self.data.unwrap_or_else(|| Box::new(())),
+             local_data: ForceSync::new(self.local_data.unwrap_or_else(|| Box::new(()))),
+@@ -237,9 +249,7 @@
+             schedule_info: TaskScheduleInfo {
+                 cpu: AtomicCpuId::default(),
+             },
+-        };
+-
+-        Ok(new_task)
++        }
+     }
+ 
+     /// Builds a new task and runs it immediately.
+--- a/kernel/core/src/thread/task.rs
++++ b/kernel/core/src/thread/task.rs
+@@ -23,12 +23,12 @@
+     vm::vmar::is_userspace_vaddr,
+ };
+ 
+-/// create new task with userspace and parent process
+-pub(crate) fn create_new_user_task(
++/// Prepares the entry point and data for a new userspace task.
++pub(crate) fn user_task_options(
+     user_ctx: Box<UserContext>,
+     thread_ref: Arc<Thread>,
+     thread_local: ThreadLocal,
+-) -> Task {
++) -> TaskOptions {
+     let user_task_entry = move |user_ctx: UserContext| {
+         let current_task = Task::current().unwrap();
+         let current_thread = current_task.as_thread().unwrap();
+@@ -131,8 +131,6 @@
+     })
+     .data(thread_ref)
+     .local_data(thread_local)
+-    .build()
+-    .expect("spawn task failed")
+ }
+ 
+ impl UserModeHooks for Context<'_> {
+--- a/kernel/core/src/process/posix_thread/builder.rs
++++ b/kernel/core/src/process/posix_thread/builder.rs
+@@ -8,7 +8,7 @@
+     arch::cpu::context::{FpuContext, UserContext},
+     cpu::CpuSet,
+     sync::RwArc,
+-    task::Task,
++    task::{Task, TaskOptions},
+ };
+ use spin::Once;
+ 
+@@ -148,7 +148,7 @@
+         self
+     }
+ 
+-    pub(crate) fn build(self) -> Arc<Task> {
++    pub(crate) fn build(self) -> Result<Arc<Task>> {
+         let Self {
+             tid,
+             user_ctx,
+@@ -178,7 +178,7 @@
+         let fs = fs
+             .unwrap_or_else(|| Arc::new(ThreadFsInfo::new(ns_proxy.mnt_ns().new_path_resolver())));
+ 
+-        Arc::new_cyclic(|weak_task| {
++        TaskOptions::build_cyclic(|weak_task| {
+             let posix_thread = {
+                 let prof_clock = ProfClock::new();
+                 let virtual_timer_manager = TimerManager::new(prof_clock.user_clock().clone());
+@@ -228,7 +228,8 @@
+                 ns_proxy,
+             );
+ 
+-            task::create_new_user_task(user_ctx, thread, thread_local)
++            task::user_task_options(user_ctx, thread, thread_local)
+         })
++        .map_err(Into::into)
+     }
+ }
+--- a/kernel/core/src/process/clone.rs
++++ b/kernel/core/src/process/clone.rs
+@@ -463,13 +463,13 @@
+             thread_builder = thread_builder.fs_base(child_fs_base).gs_base(child_gs_base);
+         }
+ 
+-        // Deal with SETTID/CLEARTID flags
+-        clone_parent_settid(child_tid, clone_args.parent_tid, clone_flags)?;
++        // Prepare the child-side TID operations.
+         thread_builder = clone_child_cleartid(thread_builder, clone_args.child_tid, clone_flags);
+         thread_builder = clone_child_settid(thread_builder, clone_args.child_tid, clone_flags);
+ 
+-        thread_builder.build()
++        thread_builder.build()?
+     };
++    clone_parent_settid(child_tid, clone_args.parent_tid, clone_flags)?;
+ 
+     process
+         .tasks()
+@@ -601,8 +601,7 @@
+                 .gs_base(child_gs_base);
+         }
+ 
+-        // Deal with SETTID/CLEARTID flags
+-        clone_parent_settid(child_tid, clone_args.parent_tid, clone_flags)?;
++        // Prepare the child-side TID operations.
+         child_thread_builder =
+             clone_child_cleartid(child_thread_builder, clone_args.child_tid, clone_flags);
+         child_thread_builder =
+@@ -617,8 +616,9 @@
+             child_sig_dispositions,
+             child_user_ns,
+             child_thread_builder,
+-        )
++        )?
+     };
++    clone_parent_settid(child_tid, clone_args.parent_tid, clone_flags)?;
+ 
+     clone_pidfd(ctx, &child, clone_flags, clone_args.pidfd)?;
+ 
+@@ -840,7 +840,7 @@
+     sig_dispositions: Arc<Mutex<SigDispositions>>,
+     user_ns: Arc<UserNamespace>,
+     thread_builder: PosixThreadBuilder,
+-) -> Arc<Process> {
++) -> Result<Arc<Process>> {
+     let child_proc = Process::new(
+         pid,
+         vmar,
+@@ -851,10 +851,10 @@
+         user_ns,
+     );
+ 
+-    let child_task = thread_builder.process(Arc::downgrade(&child_proc)).build();
++    let child_task = thread_builder.process(Arc::downgrade(&child_proc)).build()?;
+     child_proc.tasks().lock().insert(child_task).unwrap();
+ 
+-    child_proc
++    Ok(child_proc)
+ }
+ 
+ fn set_parent_and_group(clone_flags: CloneFlags, parent: &Arc<Process>, child: &Arc<Process>) {
+--- a/kernel/core/src/process/process/init_proc.rs
++++ b/kernel/core/src/process/process/init_proc.rs
+@@ -129,5 +129,5 @@
+         PosixThreadBuilder::new(tid, thread_name, Box::new(user_ctx), credentials, vmar)
+             .process(Arc::downgrade(process))
+             .fs(Arc::new(fs));
+-    Ok(thread_builder.build())
++    thread_builder.build()
+ }

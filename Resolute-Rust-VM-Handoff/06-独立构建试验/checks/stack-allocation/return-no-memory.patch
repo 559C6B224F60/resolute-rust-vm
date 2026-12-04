@@ -1,0 +1,29 @@
+--- a/ostd/src/task/mod.rs
++++ b/ostd/src/task/mod.rs
+@@ -178,8 +178,13 @@
+     ///
+     /// Reserves the guarded kernel stack before constructing the cyclic data.
+     /// If stack allocation fails, `options` is never called.
+-    pub fn build_cyclic(options: impl FnOnce(&Weak<Task>) -> Self) -> Result<Arc<Task>> {
+-        let kstack = KernelStack::new_with_guard_page()?;
++    pub fn build_cyclic(deny_test_stack: bool, options: impl FnOnce(&Weak<Task>) -> Self) -> Result<Arc<Task>> {
++        // This branch exists only in the separately built QA kernel.
++        let kstack = if deny_test_stack {
++            Err(crate::Error::NoMemory)
++        } else {
++            KernelStack::new_with_guard_page()
++        }?;
+         Ok(Arc::new_cyclic(|weak| options(weak).build_with_stack(kstack)))
+     }
+ 
+--- a/kernel/core/src/process/posix_thread/builder.rs
++++ b/kernel/core/src/process/posix_thread/builder.rs
+@@ -178,7 +178,7 @@
+         let fs = fs
+             .unwrap_or_else(|| Arc::new(ThreadFsInfo::new(ns_proxy.mnt_ns().new_path_resolver())));
+ 
+-        TaskOptions::build_cyclic(|weak_task| {
++        TaskOptions::build_cyclic(thread_name.as_bytes() == b"rrvm-stack-test", |weak_task| {
+             let posix_thread = {
+                 let prof_clock = ProfClock::new();
+                 let virtual_timer_manager = TimerManager::new(prof_clock.user_clock().clone());

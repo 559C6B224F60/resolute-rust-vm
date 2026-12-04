@@ -1,0 +1,21 @@
+--- a/osdk/deps/frame-allocator/src/cache.rs
++++ b/osdk/deps/frame-allocator/src/cache.rs
+@@ -51,10 +51,16 @@
+         }
+ 
+         let nr_to_alloc = COUNT * 2 / 3;
+-        let allocated = super::pools::alloc(
++        let batch = super::pools::alloc(
+             guard,
+             Layout::from_size_align(nr_to_alloc * Self::segment_size(), PAGE_SIZE).unwrap(),
+-        )?;
++        );
++        // Fragmented guests may still have enough contiguous frames for the
++        // caller's segment even when the cache's larger refill cannot fit.
++        let Some(allocated) = batch else {
++            let layout = Layout::from_size_align(Self::segment_size(), PAGE_SIZE).unwrap();
++            return super::pools::alloc(guard, layout);
++        };
+ 
+         for i in 1..nr_to_alloc {
+             self.push_front(allocated + i * Self::segment_size());

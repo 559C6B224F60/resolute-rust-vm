@@ -1,0 +1,23 @@
+--- a/rebuild.sh
++++ b/rebuild.sh
+@@ -11,6 +11,9 @@
+ fi
+ mkdir -p "$build_dir"
+ build_dir=$(cd "$build_dir" && pwd)
++# Keep the caller's permissions on the outer directory. Staged system files
++# need the same read and execute modes on every build host.
++umask 022
+ mkdir -p "$build_dir/asterinas" "$build_dir/image" "$build_dir/deps"
+ 
+ BASE_TAR="$build_dir/ubuntu-base-26.04-base-amd64.tar.gz"
+--- a/tools/build-packages.py
++++ b/tools/build-packages.py
+@@ -11,6 +11,8 @@
+ BASE = Path(__file__).resolve().parents[1]
+ source, out = map(lambda v: Path(v).resolve(), sys.argv[1:])
+ out.mkdir(parents=True, exist_ok=True)
++# DEBIAN/control and payloads must also be usable when built standalone.
++os.umask(0o022)
+ if hashlib.sha256(source.read_bytes()).hexdigest() != "046fcabb7f16f45a80ae11824664f2a07e01386c6fb1ed9dc1e225a66a6553a2":
+     raise ValueError("Expected Ubuntu Base 26.04 amd64 release archive")
+ epoch = dict(os.environ, SOURCE_DATE_EPOCH="1777507200")

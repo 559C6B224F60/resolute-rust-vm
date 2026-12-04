@@ -1,0 +1,155 @@
+--- a/kernel/core/src/process/program_loader/mod.rs
++++ b/kernel/core/src/process/program_loader/mod.rs
+@@ -63,7 +63,7 @@
+         // Reference: <https://elixir.bootlin.com/linux/v6.8/source/fs/binfmt_script.c#L93>
+         let script_path = match self.script_path {
+             ShebangScriptPath::Accessible(path) => path,
+-            ShebangScriptPath::Inaccessible => {
++            ShebangScriptPath::Inaccessible(_) => {
+                 return_errno_with_message!(
+                     Errno::ENOENT,
+                     "the script path is inaccessible after closing close-on-exec file descriptors"
+@@ -114,7 +114,7 @@
+     /// A path accessible to the interpreter after exec.
+     Accessible(CString),
+     /// A path inaccessible to the interpreter after exec.
+-    Inaccessible,
++    Inaccessible(CString),
+ }
+ 
+ /// Represents an executable file that is ready to be loaded into memory and executed.
+@@ -124,6 +124,7 @@
+ pub(super) struct ProgramToLoad {
+     elf_file: Arc<dyn FileLike>,
+     elf_headers: ElfHeaders,
++    execfn: CString,
+     argv: Vec<CString>,
+     envp: Vec<CString>,
+ }
+@@ -142,6 +143,12 @@
+         // If the interpreter is a shebang, then recursion will be triggered. If it loops, we
+         // should fail. We follow the same limit as Linux.
+         let mut recursive_limit = 5;
++        // Retain the name passed to exec before any shebang rewrites the argument list.
++        let execfn = match &executable.script_path {
++            ShebangScriptPath::Accessible(name) | ShebangScriptPath::Inaccessible(name) => {
++                name.clone()
++            }
++        };
+ 
+         let (elf_file, elf_headers) = loop {
+             let (mut new_argv, current_script_path) = match executable.detect_format()? {
+@@ -182,6 +189,7 @@
+         Ok(Self {
+             elf_file,
+             elf_headers,
++            execfn,
+             argv,
+             envp,
+         })
+@@ -205,6 +213,7 @@
+             self.elf_file,
+             path_resolver,
+             self.elf_headers,
++            &self.execfn,
+             self.argv,
+             self.envp,
+         )
+--- a/kernel/core/src/syscall/execve.rs
++++ b/kernel/core/src/syscall/execve.rs
+@@ -116,15 +116,16 @@
+             false
+         };
+ 
++        let path = if filename.is_empty() {
++            format!("/dev/fd/{dfd}")
++        } else {
++            format!("/dev/fd/{dfd}/{filename}")
++        };
++        let path = CString::new(path).unwrap();
+         if is_cloexec {
+-            ShebangScriptPath::Inaccessible
++            ShebangScriptPath::Inaccessible(path)
+         } else {
+-            let path = if filename.is_empty() {
+-                format!("/dev/fd/{dfd}")
+-            } else {
+-                format!("/dev/fd/{dfd}/{filename}")
+-            };
+-            ShebangScriptPath::Accessible(CString::new(path).unwrap())
++            ShebangScriptPath::Accessible(path)
+         }
+     };
+ 
+--- a/kernel/core/src/process/program_loader/elf/load_elf.rs
++++ b/kernel/core/src/process/program_loader/elf/load_elf.rs
+@@ -57,6 +57,7 @@
+     elf_file: Arc<dyn FileLike>,
+     path_resolver: &PathResolver,
+     elf_headers: ElfHeaders,
++    execfn: &CStr,
+     argv: Vec<CString>,
+     envp: Vec<CString>,
+ ) -> Result<ElfLoadInfo> {
+@@ -81,7 +82,7 @@
+     }
+ 
+     vmar.process_vm()
+-        .map_and_write_init_stack(vmar, argv, envp, aux_vec)?;
++        .map_and_write_init_stack(vmar, execfn, argv, envp, aux_vec)?;
+     vmar.process_vm().map_and_init_heap(
+         vmar,
+         elf_mapped_info.data_range.len(),
+--- a/kernel/core/src/process/process_vm/mod.rs
++++ b/kernel/core/src/process/process_vm/mod.rs
+@@ -138,11 +138,12 @@
+     pub(super) fn map_and_write_init_stack(
+         &self,
+         vmar: &Vmar,
++        execfn: &CStr,
+         argv: Vec<CString>,
+         envp: Vec<CString>,
+         aux_vec: AuxVec,
+     ) -> Result<()> {
+-        self.init_stack().map_and_write(vmar, argv, envp, aux_vec)
++        self.init_stack().map_and_write(vmar, execfn, argv, envp, aux_vec)
+     }
+ 
+     /// Maps and initializes the heap virtual memory.
+--- a/kernel/core/src/process/process_vm/init_stack/mod.rs
++++ b/kernel/core/src/process/process_vm/init_stack/mod.rs
+@@ -174,6 +174,7 @@
+     pub(super) fn map_and_write(
+         &self,
+         vmar: &Vmar,
++        execfn: &CStr,
+         argv: Vec<CString>,
+         envp: Vec<CString>,
+         auxvec: AuxVec,
+@@ -202,7 +203,7 @@
+             auxvec,
+             map_addr: self.initial_top - self.max_size,
+         };
+-        let (auxv_range, argv_range, envp_range) = writer.write()?;
++        let (auxv_range, argv_range, envp_range) = writer.write(execfn)?;
+ 
+         *self.auxv_range.lock() = auxv_range;
+         *self.argv_range.lock() = argv_range;
+@@ -253,7 +254,7 @@
+     /// Writes the content to the init stack.
+     ///
+     /// Returns the range of auxv, argv and envp in the init stack.
+-    fn write(mut self) -> Result<(Range<Vaddr>, Range<Vaddr>, Range<Vaddr>)> {
++    fn write(mut self, execfn: &CStr) -> Result<(Range<Vaddr>, Range<Vaddr>, Range<Vaddr>)> {
+         // FIXME: Some OSes may put the first page of the executable file here
+         // for interpreting ELF headers.
+ 
+@@ -273,6 +274,8 @@
+             self.write_bytes(&random_value)?
+         };
+         self.auxvec.set(AuxKey::AT_RANDOM, random_value_pointer);
++        let filename_addr = self.write_bytes(execfn.to_bytes_with_nul())?;
++        self.auxvec.set(AuxKey::AT_EXECFN, filename_addr);
+ 
+         self.adjust_stack_alignment(&envp_pointers, &argv_pointers)?;
+         let auxv_end = self.pos();

@@ -1,0 +1,132 @@
+[
+  {
+    "result": "PASS",
+    "engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "rom_sha256": "067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b",
+    "vcpus": 1,
+    "guest_ram_mib": 8,
+    "separate_cold_boots": 7,
+    "cases": [
+      "first",
+      "second",
+      "newest",
+      "crc-fallback",
+      "foreign",
+      "no-disk",
+      "filesystem"
+    ],
+    "serial_transcripts": {
+      "first": "Resolute Rust / ARM64\r\narm64> arch\r\naarch64\r\narm64> mem\r\nboot RAM bank: 8 MiB\r\narm64> disk\r\nprivate VirtIO block disk ready\r\narm64> load\r\nempty\r\narm64> save cold-boot\r\nsaved\r\narm64> ",
+      "second": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> save replacement\r\nsaved\r\narm64> ",
+      "newest": "Resolute Rust / ARM64\r\narm64> load\r\nreplacement\r\narm64> ",
+      "crc-fallback": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> ",
+      "foreign": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> save x\r\ndisk I/O failed\r\narm64> ",
+      "no-disk": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> ",
+      "filesystem": "Resolute Rust / ARM64\r\narm64> pwd\r\n/\r\narm64> ls\r\netc/\r\nusr/\r\narm64> cd /etc\r\narm64> pwd\r\n/etc\r\narm64> ls\r\nmotd\r\nos-release\r\narm64> cat os-release\r\nNAME=\"Resolute Rust\"\r\nID=resolute-rust\r\nPRETTY_NAME=\"Resolute Rust ARM64 prototype\"\r\narm64> cat ../etc/./motd\r\nResolute Rust ARM64\r\nType help for console commands.\r\narm64> ls /etc/motd\r\n/etc/motd\r\narm64> cd os-release\r\nnot a directory\r\narm64> cat /etc/motd/..\r\nnot a directory\r\narm64> ls /missing/../etc\r\npath not found\r\narm64> pwd\r\n/etc\r\narm64> cat .\r\nis a directory\r\narm64> cd ../../..\r\narm64> pwd\r\n/\r\narm64> "
+    }
+  },
+  {
+    "result": "PASS",
+    "engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "rom_sha256": "067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b",
+    "vcpus": 1,
+    "guest_ram_mib": 16,
+    "separate_cold_boots": 7,
+    "cases": [
+      "first",
+      "second",
+      "newest",
+      "crc-fallback",
+      "foreign",
+      "no-disk",
+      "filesystem"
+    ],
+    "serial_transcripts": {
+      "first": "Resolute Rust / ARM64\r\narm64> arch\r\naarch64\r\narm64> mem\r\nboot RAM bank: 16 MiB\r\narm64> disk\r\nprivate VirtIO block disk ready\r\narm64> load\r\nempty\r\narm64> save cold-boot\r\nsaved\r\narm64> ",
+      "second": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> save replacement\r\nsaved\r\narm64> ",
+      "newest": "Resolute Rust / ARM64\r\narm64> load\r\nreplacement\r\narm64> ",
+      "crc-fallback": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> ",
+      "foreign": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> save x\r\ndisk I/O failed\r\narm64> ",
+      "no-disk": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> ",
+      "filesystem": "Resolute Rust / ARM64\r\narm64> pwd\r\n/\r\narm64> ls\r\netc/\r\nusr/\r\narm64> cd /etc\r\narm64> pwd\r\n/etc\r\narm64> ls\r\nmotd\r\nos-release\r\narm64> cat os-release\r\nNAME=\"Resolute Rust\"\r\nID=resolute-rust\r\nPRETTY_NAME=\"Resolute Rust ARM64 prototype\"\r\narm64> cat ../etc/./motd\r\nResolute Rust ARM64\r\nType help for console commands.\r\narm64> ls /etc/motd\r\n/etc/motd\r\narm64> cd os-release\r\nnot a directory\r\narm64> cat /etc/motd/..\r\nnot a directory\r\narm64> ls /missing/../etc\r\npath not found\r\narm64> pwd\r\n/etc\r\narm64> cat .\r\nis a directory\r\narm64> cd ../../..\r\narm64> pwd\r\n/\r\narm64> "
+    }
+  },
+  {
+    "result": "PASS",
+    "engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "rom_sha256": "067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b",
+    "vcpus": 1,
+    "guest_ram_mib": 32,
+    "separate_cold_boots": 7,
+    "cases": [
+      "first",
+      "second",
+      "newest",
+      "crc-fallback",
+      "foreign",
+      "no-disk",
+      "filesystem"
+    ],
+    "serial_transcripts": {
+      "first": "Resolute Rust / ARM64\r\narm64> arch\r\naarch64\r\narm64> mem\r\nboot RAM bank: 32 MiB\r\narm64> disk\r\nprivate VirtIO block disk ready\r\narm64> load\r\nempty\r\narm64> save cold-boot\r\nsaved\r\narm64> ",
+      "second": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> save replacement\r\nsaved\r\narm64> ",
+      "newest": "Resolute Rust / ARM64\r\narm64> load\r\nreplacement\r\narm64> ",
+      "crc-fallback": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> ",
+      "foreign": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> save x\r\ndisk I/O failed\r\narm64> ",
+      "no-disk": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> ",
+      "filesystem": "Resolute Rust / ARM64\r\narm64> pwd\r\n/\r\narm64> ls\r\netc/\r\nusr/\r\narm64> cd /etc\r\narm64> pwd\r\n/etc\r\narm64> ls\r\nmotd\r\nos-release\r\narm64> cat os-release\r\nNAME=\"Resolute Rust\"\r\nID=resolute-rust\r\nPRETTY_NAME=\"Resolute Rust ARM64 prototype\"\r\narm64> cat ../etc/./motd\r\nResolute Rust ARM64\r\nType help for console commands.\r\narm64> ls /etc/motd\r\n/etc/motd\r\narm64> cd os-release\r\nnot a directory\r\narm64> cat /etc/motd/..\r\nnot a directory\r\narm64> ls /missing/../etc\r\npath not found\r\narm64> pwd\r\n/etc\r\narm64> cat .\r\nis a directory\r\narm64> cd ../../..\r\narm64> pwd\r\n/\r\narm64> "
+    }
+  },
+  {
+    "result": "PASS",
+    "engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "rom_sha256": "067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b",
+    "vcpus": 1,
+    "guest_ram_mib": 64,
+    "separate_cold_boots": 7,
+    "cases": [
+      "first",
+      "second",
+      "newest",
+      "crc-fallback",
+      "foreign",
+      "no-disk",
+      "filesystem"
+    ],
+    "serial_transcripts": {
+      "first": "Resolute Rust / ARM64\r\narm64> arch\r\naarch64\r\narm64> mem\r\nboot RAM bank: 64 MiB\r\narm64> disk\r\nprivate VirtIO block disk ready\r\narm64> load\r\nempty\r\narm64> save cold-boot\r\nsaved\r\narm64> ",
+      "second": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> save replacement\r\nsaved\r\narm64> ",
+      "newest": "Resolute Rust / ARM64\r\narm64> load\r\nreplacement\r\narm64> ",
+      "crc-fallback": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> ",
+      "foreign": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> save x\r\ndisk I/O failed\r\narm64> ",
+      "no-disk": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> ",
+      "filesystem": "Resolute Rust / ARM64\r\narm64> pwd\r\n/\r\narm64> ls\r\netc/\r\nusr/\r\narm64> cd /etc\r\narm64> pwd\r\n/etc\r\narm64> ls\r\nmotd\r\nos-release\r\narm64> cat os-release\r\nNAME=\"Resolute Rust\"\r\nID=resolute-rust\r\nPRETTY_NAME=\"Resolute Rust ARM64 prototype\"\r\narm64> cat ../etc/./motd\r\nResolute Rust ARM64\r\nType help for console commands.\r\narm64> ls /etc/motd\r\n/etc/motd\r\narm64> cd os-release\r\nnot a directory\r\narm64> cat /etc/motd/..\r\nnot a directory\r\narm64> ls /missing/../etc\r\npath not found\r\narm64> pwd\r\n/etc\r\narm64> cat .\r\nis a directory\r\narm64> cd ../../..\r\narm64> pwd\r\n/\r\narm64> "
+    }
+  },
+  {
+    "result": "PASS",
+    "engine": "QEMU emulator version 10.0.2 (Debian 1:10.0.2+ds-2+deb13u1)",
+    "rom_sha256": "067126a1efe1d1d89f5e70ff858b41bc8f91c0ce6c32a7aedee628cddfbebe7b",
+    "vcpus": 1,
+    "guest_ram_mib": 8,
+    "separate_cold_boots": 7,
+    "cases": [
+      "first",
+      "second",
+      "newest",
+      "crc-fallback",
+      "foreign",
+      "no-disk",
+      "filesystem"
+    ],
+    "serial_transcripts": {
+      "first": "Resolute Rust / ARM64\r\narm64> arch\r\naarch64\r\narm64> mem\r\nboot RAM bank: 8 MiB\r\narm64> disk\r\nprivate VirtIO block disk ready\r\narm64> load\r\nempty\r\narm64> save cold-boot\r\nsaved\r\narm64> ",
+      "second": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> save replacement\r\nsaved\r\narm64> ",
+      "newest": "Resolute Rust / ARM64\r\narm64> load\r\nreplacement\r\narm64> ",
+      "crc-fallback": "Resolute Rust / ARM64\r\narm64> load\r\ncold-boot\r\narm64> ",
+      "foreign": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> save x\r\ndisk I/O failed\r\narm64> ",
+      "no-disk": "Resolute Rust / ARM64\r\narm64> disk\r\nprivate VirtIO block disk unavailable\r\narm64> ",
+      "filesystem": "Resolute Rust / ARM64\r\narm64> pwd\r\n/\r\narm64> ls\r\netc/\r\nusr/\r\narm64> cd /etc\r\narm64> pwd\r\n/etc\r\narm64> ls\r\nmotd\r\nos-release\r\narm64> cat os-release\r\nNAME=\"Resolute Rust\"\r\nID=resolute-rust\r\nPRETTY_NAME=\"Resolute Rust ARM64 prototype\"\r\narm64> cat ../etc/./motd\r\nResolute Rust ARM64\r\nType help for console commands.\r\narm64> ls /etc/motd\r\n/etc/motd\r\narm64> cd os-release\r\nnot a directory\r\narm64> cat /etc/motd/..\r\nnot a directory\r\narm64> ls /missing/../etc\r\npath not found\r\narm64> pwd\r\n/etc\r\narm64> cat .\r\nis a directory\r\narm64> cd ../../..\r\narm64> pwd\r\n/\r\narm64> "
+    }
+  }
+]
