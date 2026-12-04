@@ -1,0 +1,119 @@
+ARM64 boot: 0.50s at 32 MiB
+$ cat /etc/resolv.conf
+cat /etc/resolv.conf
+nameserver 10.0.2.3
+
+$ printf 'Types: deb\nURIs: http://10.0.2.2:41809\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/ubuntu.sources
+printf 'Types: deb\nURIs: http://10.0.2.2:41809\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/ubuntu.sources
+
+$ /usr/bin/apt-get -o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=- update
+127.0.0.1 - - [04/Dec/2026 07:02:19] "GET /dists/resolute/InRelease HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 07:02:19] "GET /dists/resolute/main/binary-arm64/Packages.gz HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 07:02:22] "GET /dists/resolute/universe/binary-arm64/Packages.gz HTTP/1.1" 200 -
+/usr/bin/apt-get -o Dir::Etc::sourcelist=/tmp/ubuntu.sources -o Dir::Etc::sourceparts=- update
+[GNUPG:] GOODSIG 871920d1991bc93c
+Reading package lists... Done
+
+$ /usr/bin/apt-cache policy tree
+/usr/bin/apt-cache policy tree
+tree:
+  Installed: (none)
+  Candidate: 2.3.1-1
+
+$ /usr/bin/apt-get -s install jq
+/usr/bin/apt-get -s install jq
+Inst libonig5 (6.9.10-1build1)
+Inst libjq1 (1.8.1-4ubuntu1)
+Inst jq (1.8.1-4ubuntu1)
+
+$ cat /proc/meminfo
+cat /proc/meminfo
+MemTotal:	26692 kB
+MemFree:	20020 kB
+MemAvailable:	20020 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	560 kB
+
+$ /usr/bin/apt-get -y install jq tree hello
+127.0.0.1 - - [04/Dec/2026 07:03:18] "GET /pool/main/libo/libonig/libonig5_6.9.10-1build1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 07:03:18] "GET /pool/main/j/jq/libjq1_1.8.1-4ubuntu1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 07:03:18] "GET /pool/main/j/jq/jq_1.8.1-4ubuntu1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 07:03:18] "GET /pool/universe/t/tree/tree_2.3.1-1_arm64.deb HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 07:03:18] "GET /pool/main/h/hello/hello_2.10-5build1_arm64.deb HTTP/1.1" 200 -
+/usr/bin/apt-get -y install jq tree hello
+Unpacking libonig5 (6.9.10-1build1) ...
+Setting up libonig5 (6.9.10-1build1) ...
+Unpacking libjq1 (1.8.1-4ubuntu1) ...
+Setting up libjq1 (1.8.1-4ubuntu1) ...
+Unpacking jq (1.8.1-4ubuntu1) ...
+Setting up jq (1.8.1-4ubuntu1) ...
+Unpacking tree (2.3.1-1) ...
+Setting up tree (2.3.1-1) ...
+Unpacking hello (2.10-5build1) ...
+Setting up hello (2.10-5build1) ...
+
+$ jq --version && tree --version && hello
+jq --version && tree --version && hello
+jq-1.8.1
+tree v2.3.1 © 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+Hello, world!
+
+$ /usr/lib/apt/apt-helper download-file http://10.0.2.2:41809/pool/main/b/base-passwd/base-passwd_3.6.8_arm64.deb /tmp/base-passwd_3.6.8_arm64.deb SHA256:c339cecc1657dbfb18c6bd561d4be786c82a07607af7787e334ab4537951f73c
+127.0.0.1 - - [04/Dec/2026 07:03:20] "GET /pool/main/b/base-passwd/base-passwd_3.6.8_arm64.deb HTTP/1.1" 200 -
+/usr/lib/apt/apt-helper download-file http://10.0.2.2:41809/pool/main/b/base-passwd/base-passwd_3.6.8_arm64.deb /tmp/base-passwd_3.6.8_arm64.deb SHA256:c339cecc1657dbfb18c6bd561d4be786c82a07607af7787e334ab4537951f73c
+
+$ dpkg -i /tmp/base-passwd_3.6.8_arm64.deb && /usr/sbin/update-passwd --dry-run && dpkg-query -W base-passwd
+Traceback (most recent call last):
+  File "/project/git/复验/arm64/verify_ubuntu.py", line 126, in <module>
+    if __name__ == "__main__":
+        ^^^^^^
+  File "/project/git/复验/arm64/verify_ubuntu.py", line 116, in main
+    try:
+    
+  File "/project/git/复验/arm64/verify_ubuntu.py", line 79, in verify_archive
+    print(f"$ {cmd}", flush=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_pure_rust_apt.py", line 150, in run_cmd
+    p.expect(r"resolute(?:-recovery)?# ")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 354, in expect
+    return self.expect_list(compiled_pattern_list,
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+            timeout, searchwindowsize, async_)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 383, in expect_list
+    return exp.expect_loop(timeout)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 181, in expect_loop
+    return self.timeout(e)
+           ~~~~~~~~~~~~^^^
+  File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 144, in timeout
+    raise exc
+pexpect.exceptions.TIMEOUT: Timeout exceeded.
+<pexpect.pty_spawn.spawn object at 0x7f16f111af90>
+command: /usr/bin/qemu-system-aarch64
+args: [b'/usr/bin/qemu-system-aarch64', b'-machine', b'virt-10.0,gic-version=3', b'-accel', b'tcg', b'-cpu', b'cortex-a72', b'-smp', b'1', b'-m', b'32M', b'-nodefaults', b'-no-user-config', b'-no-reboot', b'-display', b'none', b'-monitor', b'none', b'-serial', b'file:/project/git/\xe9\xaa\x8c\xe6\x94\xb6\xe8\xaf\x81\xe6\x8d\xae/v2.0/S2/arm64-http/kernel-arm64-32MiB.log', b'-device', b'virtio-serial-device', b'-chardev', b'stdio,id=guest,signal=off', b'-device', b'virtconsole,chardev=guest', b'-kernel', b'/project/s2-ubuntu-arm64/resolute-arm64-kernel', b'-append', b'earlycon loglevel=3 console=hvc0 root=/dev/vda rootfstype=ext2 rw init=/usr/local/sbin/vm-init', b'-global', b'virtio-mmio.force-legacy=false', b'-drive', b'if=none,id=root,format=qcow2,file=/tmp/tmpnj0lhj4x/verify.qcow2', b'-device', b'virtio-blk-device,drive=root', b'-netdev', b'user,id=net0', b'-device', b'virtio-net-device,netdev=net0', b'-device', b'virtio-rng-device']
+buffer (last 100 chars): '& dpkg-query -W base-passwd\r\nUnpacking base-passwd (3.6.8) ...\r\nSetting up base-passwd (3.6.8) ...\r\n'
+before (last 100 chars): '& dpkg-query -W base-passwd\r\nUnpacking base-passwd (3.6.8) ...\r\nSetting up base-passwd (3.6.8) ...\r\n'
+after: <class 'pexpect.exceptions.TIMEOUT'>
+match: None
+match_index: None
+exitstatus: None
+flag_eof: False
+pid: 45
+child_fd: 6
+closed: False
+timeout: 180
+delimiter: <class 'pexpect.exceptions.EOF'>
+logfile: None
+logfile_read: <_io.TextIOWrapper name='/project/git/验收证据/v2.0/S2/arm64-http/ubuntu-32MiB-serial.log' mode='a' encoding='utf-8'>
+logfile_send: None
+maxread: 2000
+ignorecase: False
+searchwindowsize: None
+delaybeforesend: 0.05
+delayafterclose: 0.1
+delayafterterminate: 0.1
+searcher: searcher_re:
+    0: re.compile('resolute(?:-recovery)?# ')

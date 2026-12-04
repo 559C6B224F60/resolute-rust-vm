@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_terminal.py", line 139, in <module>
+    verify(args.dist, args.variant, args.evidence)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_terminal.py", line 84, in verify
+    run_cmd(vm, "/usr/bin/kill -0 $$", 0)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_pure_rust_apt.py", line 157, in run_cmd
+    raise RuntimeError(f"cmd={cmd!r} rc={rc} (want {want_rc}) marker={marker!r}\n{out}")
+RuntimeError: cmd='/usr/bin/kill -0 $$' rc=2 (want 0) marker=None
+/usr/bin/kill -0 $$
+kill: invalid PID
+

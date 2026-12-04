@@ -1,0 +1,14 @@
+Signed local repository: Rust APT verified the signature and package hash, installed and removed Hello, and rejected the modified signature and index.
+PASS signed_apt (10.2s); qcow2 overlay clean
+PASS UEFI handoff at 64 MiB
+PASS UEFI handoff at 96 MiB
+PASS UEFI handoff at 256 MiB
+Rust UEFI: tested command line, persistence, package installation and 2 vCPUs.
+PASS rust_uefi (13.5s); qcow2 overlay clean
+64 MiB: packaged Rust DSO loaded by Ubuntu update-passwd; protocol and formatted callbacks passed; Rust version operations independent of native dpkg.
+PASS package_runtime (7.4s); qcow2 overlay clean
+dpkg -i /tmp/version.deb && sha256sum -c /tmp/wrapper
+Selecting previously unselected package resolute-dpkg-version.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5589 files and directories currently installed.)
+Preparing to unpack /tmp/version.deb ...
+
