@@ -1,0 +1,72 @@
+$ resolute-sysbox nproc
+resolute-sysbox nproc
+4
+  [0.21s]
+$ cat /proc/meminfo
+cat /proc/meminfo
+MemTotal:	519996 kB
+MemFree:	484452 kB
+MemAvailable:	484452 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	880 kB
+  [1.48s]
+$ printf 'Types: deb\nURIs: http://10.0.2.2:34313\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/stress.sources
+printf 'Types: deb\nURIs: http://10.0.2.2:34313\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/stress.sources
+  [0.16s]
+$ apt-get -o Dir::Etc::sourcelist=/tmp/stress.sources -o Dir::Etc::sourceparts=- update
+apt-get -o Dir::Etc::sourcelist=/tmp/stress.sources -o Dir::Etc::sourceparts=- update
+[GNUPG:] GOODSIG 871920d1991bc93c
+Reading package lists... Done
+  [33.70s]
+Traceback (most recent call last):
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_profiles.py", line 134, in <module>
+    verify(options, selected)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_profiles.py", line 101, in verify
+    outputs = exercise(args.launcher, env, commands, evidence / "serial.log")
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_profiles.py", line 39, in exercise
+    output = run_cmd(guest, command, 0, marker)
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_pure_rust_apt.py", line 150, in run_cmd
+    p.expect(r"resolute(?:-recovery)?# ")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 354, in expect
+    return self.expect_list(compiled_pattern_list,
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+            timeout, searchwindowsize, async_)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 383, in expect_list
+    return exp.expect_loop(timeout)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 179, in expect_loop
+    return self.eof(e)
+           ~~~~~~~~^^^
+  File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 122, in eof
+    raise exc
+pexpect.exceptions.EOF: End Of File (EOF). Exception style platform.
+<pexpect.pty_spawn.spawn object at 0x7f79cfa73e00>
+command: /usr/bin/sh
+args: [b'/usr/bin/sh', b'/project/git/start-macos-x86-ubuntu.sh']
+buffer (last 100 chars): ''
+before (last 100 chars): ', layout = Layout {\r\r\n    size: 0x200000,\r\r\n    align: 8 (1 << 3),\r\r\n}\x1b[0m\r\r\n\r\nQEMU exit status 65\r\n'
+after: <class 'pexpect.exceptions.EOF'>
+match: None
+match_index: None
+exitstatus: 65
+flag_eof: True
+pid: 63793
+child_fd: 7
+closed: False
+timeout: 150
+delimiter: <class 'pexpect.exceptions.EOF'>
+logfile: None
+logfile_read: <_io.TextIOWrapper name='/project/git/验收证据/v2.0/回归复验/amd64-heavy-targeted/heavy/serial.log' mode='w' encoding='utf-8'>
+logfile_send: None
+maxread: 2000
+ignorecase: False
+searchwindowsize: None
+delaybeforesend: 0.05
+delayafterclose: 0.1
+delayafterterminate: 0.1
+searcher: searcher_re:
+    0: re.compile('resolute(?:-recovery)?# ')

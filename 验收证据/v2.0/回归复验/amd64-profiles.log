@@ -1,0 +1,149 @@
+$ resolute-sysbox nproc
+resolute-sysbox nproc
+2
+  [0.32s]
+$ cat /proc/meminfo
+cat /proc/meminfo
+MemTotal:	257852 kB
+MemFree:	232228 kB
+MemAvailable:	232228 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	720 kB
+  [2.71s]
+$ printf 'Types: deb\nURIs: http://10.0.2.2:45969\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/stress.sources
+printf 'Types: deb\nURIs: http://10.0.2.2:45969\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/stress.sources
+  [0.20s]
+$ apt-get -o Dir::Etc::sourcelist=/tmp/stress.sources -o Dir::Etc::sourceparts=- update
+apt-get -o Dir::Etc::sourcelist=/tmp/stress.sources -o Dir::Etc::sourceparts=- update
+[GNUPG:] GOODSIG 871920d1991bc93c
+Reading package lists... Done
+  [41.75s]
+$ /bin/bash -ec 'resolute-sysbox dd if=/dev/zero of=/root/stress-0 bs=65536 count=512 & p0=$!; resolute-sysbox dd if=/dev/zero of=/root/stress-1 bs=65536 count=512 & p1=$!; apt-get -y install jq tree; wait "$p0"; wait "$p1"; sync'
+/bin/bash -ec 'resolute-sysbox dd if=/dev/zero of=/root/stress-0 bs=65536 count=512 & p0=$!; resolute-sysbox dd if=/dev/zero of=/root/stress-1 bs=65536 count=512 & p1=$!; apt-get -y install jq tree; wait "$p0"; wait "$p1"; sync'
+Unpacking libonig5 (6.9.10-1build1) ...
+Setting up libonig5 (6.9.10-1build1) ...
+Unpacking libjq1 (1.8.1-4ubuntu1) ...
+Setting up libjq1 (1.8.1-4ubuntu1) ...
+Unpacking jq (1.8.1-4ubuntu1) ...
+Setting up jq (1.8.1-4ubuntu1) ...
+Unpacking tree (2.3.1-1) ...
+Setting up tree (2.3.1-1) ...
+  [44.28s]
+$ printf '42\n' | jq -M . && tree --version
+printf '42\n' | jq -M . && tree --version
+42
+tree v2.3.1 © 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+  [0.69s]
+$ sha256sum /root/stress-0
+sha256sum /root/stress-0
+83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302  /root/stress-0
+  [2.74s]
+$ sha256sum /root/stress-1
+sha256sum /root/stress-1
+83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302  /root/stress-1
+  [2.29s]
+$ cat /proc/meminfo
+cat /proc/meminfo
+MemTotal:	257852 kB
+MemFree:	162492 kB
+MemAvailable:	162492 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	1580 kB
+  [0.21s]
+$ printf '42\n' | jq -M . && tree --version
+printf '42\n' | jq -M . && tree --version
+42
+tree v2.3.1 © 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+  [1.98s]
+$ sha256sum /root/stress-0
+sha256sum /root/stress-0
+83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302  /root/stress-0
+  [6.50s]
+$ sha256sum /root/stress-1
+sha256sum /root/stress-1
+83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302  /root/stress-1
+  [6.67s]
+$ rm /root/stress-0 /root/stress-1 && sync && cat /proc/meminfo
+rm /root/stress-0 /root/stress-1 && sync && cat /proc/meminfo
+MemTotal:	257852 kB
+MemFree:	230100 kB
+MemAvailable:	230100 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	940 kB
+  [2.41s]
+PASS x86_64 256 MiB / 2 vCPU: 2 concurrent 32 MiB files, official signed batch install, reboot hashes and e2fsck
+$ resolute-sysbox nproc
+resolute-sysbox nproc
+4
+  [0.31s]
+$ cat /proc/meminfo
+cat /proc/meminfo
+MemTotal:	519996 kB
+MemFree:	484296 kB
+MemAvailable:	484296 kB
+SwapTotal:	0 kB
+SwapFree:	0 kB
+Slab:	860 kB
+  [2.70s]
+$ printf 'Types: deb\nURIs: http://10.0.2.2:42989\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/stress.sources
+printf 'Types: deb\nURIs: http://10.0.2.2:42989\nSuites: resolute\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' > /tmp/stress.sources
+  [0.19s]
+$ apt-get -o Dir::Etc::sourcelist=/tmp/stress.sources -o Dir::Etc::sourceparts=- update
+apt-get -o Dir::Etc::sourcelist=/tmp/stress.sources -o Dir::Etc::sourceparts=- update
+[GNUPG:] GOODSIG 871920d1991bc93c
+Reading package lists... Done
+  [43.47s]
+Traceback (most recent call last):
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_profiles.py", line 134, in <module>
+    verify(options, selected)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_profiles.py", line 101, in verify
+    outputs = exercise(args.launcher, env, commands, evidence / "serial.log")
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_profiles.py", line 39, in exercise
+    output = run_cmd(guest, command, 0, marker)
+  File "/project/git/Resolute-Rust-VM-Handoff/14-Rust核心系统重写/verify_pure_rust_apt.py", line 150, in run_cmd
+    p.expect(r"resolute(?:-recovery)?# ")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 354, in expect
+    return self.expect_list(compiled_pattern_list,
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+            timeout, searchwindowsize, async_)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 383, in expect_list
+    return exp.expect_loop(timeout)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 179, in expect_loop
+    return self.eof(e)
+           ~~~~~~~~^^^
+  File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 122, in eof
+    raise exc
+pexpect.exceptions.EOF: End Of File (EOF). Exception style platform.
+<pexpect.pty_spawn.spawn object at 0x7fc1a5de9450>
+command: /usr/bin/sh
+args: [b'/usr/bin/sh', b'/project/git/start-macos-x86-ubuntu.sh']
+buffer (last 100 chars): ''
+before (last 100 chars): 'nt=512 & p3=$!; apt-get -y install jq tree; wait "$p0"; wait "$p1"; wait "$p2"; wait "$p3"; sync\'\r\r\n'
+after: <class 'pexpect.exceptions.EOF'>
+match: None
+match_index: None
+exitstatus: None
+flag_eof: True
+pid: 56052
+child_fd: 7
+closed: False
+timeout: 150
+delimiter: <class 'pexpect.exceptions.EOF'>
+logfile: None
+logfile_read: <_io.TextIOWrapper name='/project/git/验收证据/v2.0/回归复验/amd64-profiles/heavy/serial.log' mode='w' encoding='utf-8'>
+logfile_send: None
+maxread: 2000
+ignorecase: False
+searchwindowsize: None
+delaybeforesend: 0.05
+delayafterclose: 0.1
+delayafterterminate: 0.1
+searcher: searcher_re:
+    0: re.compile('resolute(?:-recovery)?# ')
