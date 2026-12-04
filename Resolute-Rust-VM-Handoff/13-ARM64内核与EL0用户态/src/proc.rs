@@ -14,6 +14,8 @@ const MAX_FDS: usize = 16;
 const MAX_PIPES: usize = 8;
 
 const ENOENT: isize = -2;
+const ESRCH: isize = -3;
+const EINTR: isize = -4;
 const EBADF: isize = -9;
 const ECHILD: isize = -10;
 const EAGAIN: isize = -11;
@@ -113,12 +115,29 @@ enum ProcState {
     Zombie,
 }
 
+const TRAP_SIGNALS: [u64; 2] = [2, 15];
+const SA_RESTORER: u64 = 0x0400_0000;
+
+#[derive(Clone, Copy)]
+struct SignalAction {
+    handler: u64,
+    restorer: u64,
+}
+
+impl SignalAction {
+    const DEFAULT: Self = Self { handler: 0, restorer: 0 };
+}
+
 #[derive(Clone, Copy)]
 pub struct Proc {
     state: ProcState,
     pid: u16,
     ppid: u16,
     exit_code: i32,
+    termination_signal: i32,
+    signal_actions: [SignalAction; 2],
+    pending_signals: u8,
+    signal_frame: Option<TrapFrame>,
     cwd_ino: u32,
     cwd_path: [u8; 256],
     cwd_len: usize,
@@ -142,6 +161,10 @@ impl Proc {
             pid: 0,
             ppid: 0,
             exit_code: 0,
+            termination_signal: 0,
+            signal_actions: [SignalAction::DEFAULT; 2],
+            pending_signals: 0,
+            signal_frame: None,
             cwd_ino: 0,
             cwd_path: [0; 256],
             cwd_len: 0,
@@ -165,6 +188,10 @@ impl Proc {
             pid: 0,
             ppid: 0,
             exit_code: 0,
+            termination_signal: 0,
+            signal_actions: [SignalAction::DEFAULT; 2],
+            pending_signals: 0,
+            signal_frame: None,
             cwd_ino: 2,
             cwd_path: [0; 256],
             cwd_len: 1,
@@ -385,7 +412,11 @@ fn try_reap_child(parent_idx: usize) -> Option<(u16, i32, usize)> {
             if PROCS[c].state == ProcState::Zombie && PROCS[c].ppid == ppid {
                 if target == -1 || target == PROCS[c].pid as isize {
                     let cpid = PROCS[c].pid;
-                    let st = (PROCS[c].exit_code & 0xff) << 8;
+                    let st = if PROCS[c].termination_signal != 0 {
+                        PROCS[c].termination_signal
+                    } else {
+                        (PROCS[c].exit_code & 0xff) << 8
+                    };
                     return Some((cpid, st, c));
                 }
             }
@@ -437,6 +468,109 @@ fn terminate_proc(idx: usize, code: i32) {
     }
     wake_blocked_pipe_readers();
     wake_waiting_parents();
+}
+
+fn signal_action(idx: usize, signal: u64, new: u64, old: u64, sigset_size: u64) -> isize {
+    let Some(slot) = TRAP_SIGNALS.iter().position(|&number| number == signal) else {
+        return EINVAL;
+    };
+    if sigset_size != 8 {
+        return EINVAL;
+    }
+    let p = unsafe { &mut PROCS[idx] };
+    let previous = p.signal_actions[slot];
+    let proposed = if new != 0 {
+        let mut bytes = [0u8; 32];
+        if !copy_from_user(&p.pages, new, &mut bytes) {
+            return EFAULT;
+        }
+        let handler = u64::from_le_bytes(bytes[0..8].try_into().unwrap());
+        let flags = u64::from_le_bytes(bytes[8..16].try_into().unwrap());
+        let restorer = u64::from_le_bytes(bytes[16..24].try_into().unwrap());
+        if handler > 1 && (flags & SA_RESTORER == 0 || restorer == 0) {
+            return EINVAL;
+        }
+        Some(SignalAction { handler, restorer })
+    } else {
+        None
+    };
+    if old != 0 {
+        let mut bytes = [0u8; 32];
+        bytes[..8].copy_from_slice(&previous.handler.to_le_bytes());
+        if previous.handler > 1 {
+            bytes[8..16].copy_from_slice(&SA_RESTORER.to_le_bytes());
+            bytes[16..24].copy_from_slice(&previous.restorer.to_le_bytes());
+        }
+        if !copy_to_user(&p.pages, old, &bytes) {
+            return EFAULT;
+        }
+    }
+    if let Some(action) = proposed {
+        p.signal_actions[slot] = action;
+        if action.handler == 1 {
+            p.pending_signals &= !(1 << slot);
+        }
+    }
+    0
+}
+
+fn send_signal(pid: i32, signal: u64) -> isize {
+    if pid <= 0 || !matches!(signal, 0 | 2 | 9 | 15) {
+        return EINVAL;
+    }
+    let Some(idx) = (0..MAX_PROCS).find(|&idx| unsafe {
+        PROCS[idx].state != ProcState::Unused && i32::from(PROCS[idx].pid) == pid
+    }) else {
+        return ESRCH;
+    };
+    if signal == 0 || unsafe { PROCS[idx].state == ProcState::Zombie } {
+        return 0;
+    }
+    let action = TRAP_SIGNALS.iter().position(|&number| number == signal);
+    if let Some(slot) = action {
+        let p = unsafe { &mut PROCS[idx] };
+        match p.signal_actions[slot].handler {
+            1 => return 0,
+            0 => {}
+            _ => {
+                p.pending_signals |= 1 << slot;
+                if p.state != ProcState::Runnable {
+                    p.tf.x[0] = EINTR as u64;
+                    p.state = ProcState::Runnable;
+                }
+                return 0;
+            }
+        }
+    }
+    unsafe { PROCS[idx].termination_signal = signal as i32 };
+    terminate_proc(idx, 128 + signal as i32);
+    0
+}
+
+fn prepare_signal(idx: usize) -> bool {
+    let p = unsafe { &mut PROCS[idx] };
+    if p.pending_signals == 0 || p.signal_frame.is_some() {
+        return true;
+    }
+    let slot = p.pending_signals.trailing_zeros() as usize;
+    let signal = TRAP_SIGNALS[slot];
+    p.pending_signals &= !(1 << slot);
+    let action = p.signal_actions[slot];
+    match action.handler {
+        0 => {
+            p.termination_signal = signal as i32;
+            terminate_proc(idx, 128 + signal as i32);
+            false
+        }
+        1 => true,
+        _ => {
+            p.signal_frame = Some(p.tf);
+            p.tf.x[0] = signal;
+            p.tf.x[30] = action.restorer;
+            p.tf.elr_el1 = action.handler;
+            true
+        }
+    }
 }
 
 fn format_meminfo(out: &mut [u8]) -> usize {
@@ -1105,6 +1239,19 @@ fn handle_syscall(idx: usize) {
             ts[8..16].copy_from_slice(&nsec.to_le_bytes());
             if copy_to_user(&p.pages, a1, &ts) { 0 } else { EFAULT }
         }
+        // kill
+        129 => send_signal(a0 as i32, a1),
+        // rt_sigaction
+        134 => signal_action(idx, a0, a1, a2, a3),
+        // rt_sigreturn
+        139 => {
+            let p = unsafe { &mut PROCS[idx] };
+            if let Some(frame) = p.signal_frame.take() {
+                p.tf = frame;
+                return;
+            }
+            EINVAL
+        }
         // reboot
         142 => {
             if a0 == 0xfee1_dead
@@ -1265,6 +1412,8 @@ fn handle_syscall(idx: usize) {
                 child.brk_base = parent.brk_base;
                 child.brk_cur = parent.brk_cur;
                 child.mmap_next = parent.mmap_next;
+                child.signal_actions = parent.signal_actions;
+                child.signal_frame = parent.signal_frame;
                 child.tf = parent.tf;
                 child.tf.x[0] = 0; // Child returns 0
                 if a1 != 0 {
@@ -1404,6 +1553,12 @@ fn handle_syscall(idx: usize) {
             p.brk_base = loaded.brk;
             p.brk_cur = loaded.brk;
             p.mmap_next = 0x0068_0000;
+            p.signal_frame = None;
+            for action in &mut p.signal_actions {
+                if action.handler > 1 {
+                    *action = SignalAction::DEFAULT;
+                }
+            }
             p.tf = TrapFrame::empty();
             p.tf.elr_el1 = loaded.entry;
             p.tf.sp_el0 = sp;
@@ -1574,6 +1729,9 @@ pub fn run_scheduler() -> ! {
                 continue;
             }
             ran = true;
+            if !prepare_signal(idx) {
+                continue;
+            }
             unsafe {
                 mmu::activate_user_pages(&PROCS[idx].pages);
                 trap::run_el0(&mut PROCS[idx].tf);

@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 import pexpect
 
@@ -45,30 +46,29 @@ def verify(dist, variant, evidence):
             else:
                 command = qemu_cmd(disk, dist)
 
-        prefix = "resolute-sysbox " if variant.endswith("ubuntu") else ""
         tests = [
-            (f"printf 'b\\na\\nb\\n' | {prefix}sort -u", ["a", "b"]),
-            (f"printf '2\\n10\\n1\\n' | {prefix}sort -nr", ["10", "2", "1"]),
-            (f"printf 'a\\na\\nb\\n' | {prefix}uniq -c", ["2 a", "1 b"]),
-            (f"printf 'a,b,c\\n' | {prefix}cut -d, -f2-", ["b,c"]),
-            (f"printf 'alpha\\n' | {prefix}tr a-z A-Z", ["ALPHA"]),
-            (f"printf 'one' | {prefix}tee /tmp/io && printf 'two' | {prefix}tee -a /tmp/io", []),
+            (f"printf 'b\\na\\nb\\n' | sort -u", ["a", "b"]),
+            (f"printf '2\\n10\\n1\\n' | sort -nr", ["10", "2", "1"]),
+            (f"printf 'a\\na\\nb\\n' | uniq -c", ["2 a", "1 b"]),
+            (f"printf 'a,b,c\\n' | cut -d, -f2-", ["b,c"]),
+            (f"printf 'alpha\\n' | tr a-z A-Z", ["ALPHA"]),
+            (f"printf 'one' | tee /tmp/io && printf 'two' | tee -a /tmp/io", []),
             ("cat /tmp/io; echo", ["onetwo"]),
-            (f"{prefix}dd if=/tmp/io of=/tmp/copied bs=3 count=1 && cat /tmp/copied; echo", ["one"]),
-            (f"{prefix}stat -c %s /tmp/copied", ["3"]),
-            (f"{prefix}df /", ["Filesystem"]),
-            (f"{prefix}du -s /tmp", ["/tmp"]),
-            (f"{prefix}basename /tmp/file.txt .txt", ["file"]),
-            (f"{prefix}dirname /tmp/file.txt", ["/tmp"]),
+            (f"dd if=/tmp/io of=/tmp/copied bs=3 count=1 && cat /tmp/copied; echo", ["one"]),
+            (f"stat -c %s /tmp/copied", ["3"]),
+            (f"df /", ["Filesystem"]),
+            (f"du -s /tmp", ["/tmp"]),
+            (f"basename /tmp/file.txt .txt", ["file"]),
+            (f"dirname /tmp/file.txt", ["/tmp"]),
             ("ln -s /tmp/copied /tmp/test-link", []),
-            (f"{prefix}readlink /tmp/test-link", ["/tmp/copied"]),
-            (f"{prefix}realpath /tmp/../tmp/test-link", ["/tmp/copied"]),
-            (f"{prefix}seq 1 2 5", ["1", "3", "5"]),
-            (f"{prefix}yes confirmed | head -n 1", ["confirmed"]),
-            (f"{prefix}expr 8 + 2", ["10"]),
-            (f"printf 'a,b,c\\nd,e,f\\n' | {prefix}awk -F, '{{print NR, $2, $NF}}'", ["1 b c", "2 e f"]),
-            (f"printf 'note\\nitem3\\n' | {prefix}awk '/^item/ {{print $0}}'", ["item3"]),
-            (f"printf 'a\\nentry=old\\n.\\n1s/old/new/\\nwq\\n' | {prefix}ed -s /tmp/edited && cat /tmp/edited",
+            (f"readlink /tmp/test-link", ["/tmp/copied"]),
+            (f"realpath /tmp/../tmp/test-link", ["/tmp/copied"]),
+            (f"seq 1 2 5", ["1", "3", "5"]),
+            (f"yes confirmed | head -n 1", ["confirmed"]),
+            (f"expr 8 + 2", ["10"]),
+            (f"printf 'a,b,c\\nd,e,f\\n' | awk -F, '{{print NR, $2, $NF}}'", ["1 b c", "2 e f"]),
+            (f"printf 'note\\nitem3\\n' | awk '/^item/ {{print $0}}'", ["item3"]),
+            (f"printf 'a\\nentry=old\\n.\\n1s/old/new/\\nwq\\n' | ed -s /tmp/edited && cat /tmp/edited",
              ["entry=new"]),
             (": > /tmp/empty && test -e /tmp/empty", []),
         ]
@@ -78,17 +78,27 @@ def verify(dist, variant, evidence):
         ) as vm:
             vm.logfile_read = log
             vm.expect(r"resolute(?:-recovery)?# ")
+            if variant.endswith("ubuntu"):
+                run_cmd(vm, "/usr/bin/readlink /usr/bin/awk", 0, "../local/bin/resolute-sysbox")
+                run_cmd(vm, "/usr/bin/kill -0 1", 0)
+                run_cmd(vm, "/usr/bin/kill -l 15", 0, "TERM")
+                run_cmd(vm, "/usr/bin/date -u -d @951782400 '+%F %a %j %z'", 0, "2000-02-29 Tue 060 +0000")
+                run_cmd(vm, "/usr/bin/date -u -d @-1 '+%F %T'", 0, "1969-12-31 23:59:59")
+                started = time.monotonic()
+                run_cmd(vm, "/usr/bin/sleep .10 0.2s", 0)
+                assert time.monotonic() - started >= 0.285, "sleep returned before the requested time"
             for stmt, expected in tests:
                 print(f"$ {stmt}", flush=True)
                 out = run_cmd(vm, stmt)
                 lines = [line for line in out.splitlines() if line and line != stmt]
-                if stmt.startswith(f"{prefix}df "):
+                if stmt.startswith(f"df "):
                     assert lines and lines[0].startswith(expected[0]) and len(lines) >= 2, out
-                elif stmt.startswith(f"{prefix}du "):
+                elif stmt.startswith(f"du "):
                     assert lines and lines[0].endswith("\t" + expected[0]), out
                 elif expected and lines != expected:
                     raise RuntimeError(f"unexpected terminal output for {stmt}: {out!r}")
             if variant.endswith("micro"):
+                run_cmd(vm, "mkdir -p /tmp/glob/a /tmp/glob/b && echo a >/tmp/glob/a/x1 && echo b >/tmp/glob/b/x2")
                 scripts = [
                     ('render() { printf "%s:%s\\n" "$1" "$2"; return 7; }; render first second',
                      "", 7, "first:second"),
@@ -98,13 +108,19 @@ def verify(dist, variant, evidence):
                      "", 6, "exit=6"),
                     ("""printf '%s\\n' '$HOME'""", "", 0, "$HOME"),
                     ("f() { echo pipeline; }; f | wc -l", "", 0, "1"),
+                    ("cat /tmp/glob/*/x?", "", 0, "a\nb"),
+                    ("""printf '%s\\n' '/tmp/glob/*/x?'""", "", 0, "/tmp/glob/*/x?"),
+                    ("""export ITEM='/tmp/glob/*/x?'; printf '%s\\n' "$ITEM" """, "", 0, "/tmp/glob/*/x?"),
+                    ("trap 'echo signal-int' INT; /usr/bin/kill -INT $$", "", 0, "signal-int"),
+                    ("trap 'echo signal-term' TERM; /usr/bin/kill -TERM $$", "", 0, "signal-term"),
+                    ("trap 'echo unexpected' TERM; trap - TERM; /usr/bin/kill -TERM $$", "", 143, ""),
                 ]
                 for script, operands, rc, expected in scripts:
                     stmt = "/bin/sh -c " + quote(script) + operands
                     print(f"$ {stmt}", flush=True)
-                    output = run_cmd(vm, stmt, rc, expected)
+                    output = run_cmd(vm, stmt, rc, expected or None)
                     lines = [line for line in output.splitlines() if line and line != stmt]
-                    if lines != [expected]:
+                    if lines != expected.splitlines():
                         raise RuntimeError(f"unexpected shell output for {stmt}: {output!r}")
             vm.sendline("exit")
             vm.expect(pexpect.EOF)
@@ -116,7 +132,7 @@ def verify(dist, variant, evidence):
             subprocess.run(["e2fsck", "-fn", disk], check=True)
         else:
             subprocess.run(["qemu-img", "check", "-q", disk], check=True)
-        print(f"PASS {variant}: 18 Rust terminal applets, shell execution, and clean shutdown", flush=True)
+        print(f"PASS {variant}: {len(tests)} command scenarios, shell execution, and clean shutdown", flush=True)
 
 
 if __name__ == "__main__":

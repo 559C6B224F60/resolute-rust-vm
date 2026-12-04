@@ -72,7 +72,7 @@ done
 
 cp "$OUT/resolute-sysbox-aarch64" "$RF/usr/bin/sysbox"
 chmod 0755 "$RF/usr/bin/sysbox"
-for app in sort uniq cut tr tee dd stat df du basename dirname realpath readlink seq yes expr awk ed grep egrep fgrep sed diff cmp find xargs tar gzip gunzip zcat sha256sum sha512sum md5sum dpkg-divert hostname which run-parts ischroot tempfile clear nproc free uptime pgrep pkill vmstat; do
+for app in sort uniq cut tr tee dd stat df du basename dirname realpath readlink seq yes expr awk ed grep egrep fgrep sed diff cmp find xargs tar gzip gunzip zcat sha256sum sha512sum md5sum dpkg-divert hostname which run-parts ischroot tempfile clear nproc free uptime pgrep pkill vmstat kill; do
     ln -sf sysbox "$RF/usr/bin/$app"
 done
 
@@ -174,7 +174,7 @@ python3 -Bu "$A/verify_arm64.py" --rom "$OUT/resolute-arm64-v02.rom" --disk "$OU
 cat "$EV/arm64-summary.log"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY
 python3 -Bu "$A/verify_arm64_net.py" --rom "$OUT/resolute-arm64-v02.rom" \
-    --disk "$OUT/rootfs.ext2" --evidence "$EV/network" --wide-window | tee "$EV/arm64-network-summary.log"
+    --disk "$OUT/rootfs.ext2" --evidence "$EV/network" --wide-window --dns | tee "$EV/arm64-network-summary.log"
 (
     cd "$OUT"
     sha256sum -- ./*-aarch64

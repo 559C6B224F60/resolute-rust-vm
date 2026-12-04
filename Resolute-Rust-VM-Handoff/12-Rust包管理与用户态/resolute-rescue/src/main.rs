@@ -3,6 +3,8 @@
 #![no_main]
 
 mod control;
+mod glob;
+mod signals;
 
 use core::arch::global_asm;
 use resolute_os_rt::*;
@@ -123,6 +125,9 @@ struct Shell {
     returning: Option<i32>,
     exit_trap: [u8; 512],
     exit_trap_len: usize,
+    signal_traps: [[u8; 512]; 2],
+    signal_trap_lens: [usize; 2],
+    handling_signal: bool,
 }
 
 impl Shell {
@@ -137,6 +142,9 @@ impl Shell {
             returning: None,
             exit_trap: [0; 512],
             exit_trap_len: 0,
+            signal_traps: [[0; 512]; 2],
+            signal_trap_lens: [0; 2],
+            handling_signal: false,
         }
     }
 
@@ -271,6 +279,7 @@ fn tokenize<'a>(line: &'a [u8], scratch: &'a mut [u8], tokens: &mut [&'a [u8]; 6
         let mut sub_depth = 0usize;
         while i < line.len() {
             let b = line[i];
+            let quoted_expansion = dq && b == b'$' && sub_depth == 0;
             if !sq && !dq && sub_depth == 0 && (b.is_ascii_whitespace() || matches!(b, b';' | b'|' | b'&' | b'<' | b'>' | b'#')) {
                 break;
             }
@@ -367,6 +376,10 @@ fn tokenize<'a>(line: &'a [u8], scratch: &'a mut [u8], tokens: &mut [&'a [u8]; 6
                 scratch[su] = 0;
                 su += 1;
             }
+            if quoted_expansion && su + 2 <= scratch.len() {
+                scratch[su] = 1;
+                su += 1;
+            }
             if su < scratch.len() {
                 scratch[su] = b;
                 su += 1;
@@ -429,7 +442,9 @@ fn parse_redirs<'a>(raw: &[&'a [u8]], argv_out: &mut [&'a [u8]; 48]) -> (usize, 
 }
 
 fn apply_redirs(redir: &Redir<'_>) -> bool {
+    let mut path = [0; 512];
     if let Some(in_path) = redir.stdin {
+        let Some(in_path) = glob::literal(in_path, &mut path) else { return false };
         let fd = sys_open(in_path, O_RDONLY, 0);
         if fd < 0 {
             write_str(2, b"sh: cannot open input\n");
@@ -441,6 +456,7 @@ fn apply_redirs(redir: &Redir<'_>) -> bool {
         }
     }
     if let Some(out_path) = redir.stdout {
+        let Some(out_path) = glob::literal(out_path, &mut path) else { return false };
         let flags = O_WRONLY | O_CREAT | if redir.append { O_APPEND } else { O_TRUNC };
         let fd = sys_open(out_path, flags, 0o644);
         if fd < 0 {
@@ -455,6 +471,7 @@ fn apply_redirs(redir: &Redir<'_>) -> bool {
     if redir.stderr_to_stdout {
         let _ = sys_dup2(1, 2);
     } else if let Some(err_path) = redir.stderr {
+        let Some(err_path) = glob::literal(err_path, &mut path) else { return false };
         let flags = O_WRONLY | O_CREAT | if redir.stderr_append { O_APPEND } else { O_TRUNC };
         let fd = sys_open(err_path, flags, 0o644);
         if fd < 0 {
@@ -548,16 +565,49 @@ fn parse_exit_code(s: &[u8]) -> i32 {
     v & 0xff
 }
 
-fn expand_tok<'a>(tok: &[u8], buf: &'a mut [u8], env: &EnvTable, last_status: i32) -> &'a [u8] {
+fn copy_expansion(value: &[u8], buf: &mut [u8], protect_glob: bool) -> usize {
+    if !protect_glob {
+        let len = value.len().min(buf.len());
+        buf[..len].copy_from_slice(&value[..len]);
+        return len;
+    }
+    let mut used = 0;
+    for &byte in value {
+        let glob = matches!(byte, b'*' | b'?');
+        if used + 1 + usize::from(glob) > buf.len() {
+            break;
+        }
+        if glob {
+            buf[used] = 0;
+            used += 1;
+        }
+        buf[used] = byte;
+        used += 1;
+    }
+    used
+}
+
+fn expand_tok<'a>(
+    tok: &[u8], buf: &'a mut [u8], env: &EnvTable, last_status: i32, preserve_glob: bool,
+) -> &'a [u8] {
     let mut u = 0usize;
     let mut i = 0usize;
     while i < tok.len() && u < buf.len() {
         if tok[i] == 0 && i + 1 < tok.len() {
+            if preserve_glob && matches!(tok[i + 1], b'*' | b'?') {
+                if u + 1 == buf.len() {
+                    break;
+                }
+                buf[u] = 0;
+                u += 1;
+            }
             buf[u] = tok[i + 1];
             u += 1;
             i += 2;
             continue;
         }
+        let quoted = tok[i] == 1 && tok.get(i + 1) == Some(&b'$');
+        i += usize::from(quoted);
         if tok[i] == b'$' && i + 1 < tok.len() {
             if tok[i + 1] == b'(' {
                 let mut depth = 1usize;
@@ -569,15 +619,17 @@ fn expand_tok<'a>(tok: &[u8], buf: &'a mut [u8], env: &EnvTable, last_status: i3
                 if depth == 0 {
                     let mut cap = [0u8; 512];
                     let clen = eval_capture(&tok[i + 2..j - 1], env, last_status, &mut cap);
-                    let take = clen.min(buf.len() - u);
-                    buf[u..u + take].copy_from_slice(&cap[..take]);
-                    u += take;
+                    u += copy_expansion(&cap[..clen], &mut buf[u..], quoted && preserve_glob);
                     i = j;
                     continue;
                 }
-            } else if tok[i + 1] == b'?' {
-                let mut nbuf = [0u8; 12];
-                let mut v = last_status.unsigned_abs();
+            } else if matches!(tok[i + 1], b'?' | b'$') {
+                let mut nbuf = [0u8; 20];
+                let mut v = if tok[i + 1] == b'$' {
+                    sys_getpid().unsigned_abs() as u64
+                } else {
+                    u64::from(last_status.unsigned_abs())
+                };
                 let mut p = nbuf.len();
                 loop {
                     p -= 1;
@@ -601,9 +653,7 @@ fn expand_tok<'a>(tok: &[u8], buf: &'a mut [u8], env: &EnvTable, last_status: i3
                 }
                 if ke > ks {
                     if let Some(val) = env.get(&tok[ks..ke]) {
-                        let take = val.len().min(buf.len() - u);
-                        buf[u..u + take].copy_from_slice(&val[..take]);
-                        u += take;
+                        u += copy_expansion(val, &mut buf[u..], quoted && preserve_glob);
                     }
                     i = ke;
                     continue;
@@ -653,6 +703,67 @@ fn invoke_function(shell: &mut Shell, args: &[&[u8]], tested: bool) -> Option<i3
     Some(result)
 }
 
+fn trap(shell: &mut Shell, args: &[&[u8]]) -> i32 {
+    let [action, events @ ..] = args else { return 2 };
+    if events.is_empty() || action.len() > shell.exit_trap.len()
+        || events.iter().any(|event| !matches!(*event, b"EXIT" | b"0" | b"INT" | b"SIGINT"
+            | b"2" | b"TERM" | b"SIGTERM" | b"15"))
+    {
+        write_str(2, b"usage: trap COMMAND|'-' EXIT|INT|TERM ...\n");
+        return 2;
+    }
+    for &event in events {
+        let index = match event {
+            b"INT" | b"SIGINT" | b"2" => 0,
+            b"TERM" | b"SIGTERM" | b"15" => 1,
+            _ => {
+                shell.exit_trap_len = if *action == b"-" { 0 } else { action.len() };
+                shell.exit_trap[..shell.exit_trap_len].copy_from_slice(&action[..shell.exit_trap_len]);
+                continue;
+            }
+        };
+        if !signals::set(signals::NUMBERS[index], action) {
+            write_str(2, b"sh: signal action unavailable\n");
+            return 1;
+        }
+        let len = if *action == b"-" { 0 } else { action.len() };
+        shell.signal_traps[index][..len].copy_from_slice(&action[..len]);
+        shell.signal_trap_lens[index] = len;
+    }
+    0
+}
+
+fn run_signal_traps(shell: &mut Shell) {
+    if shell.handling_signal {
+        return;
+    }
+    let pending = signals::take();
+    shell.handling_signal = true;
+    for (index, signal) in signals::NUMBERS.into_iter().enumerate() {
+        let len = shell.signal_trap_lens[index];
+        if pending & (1 << signal) != 0 && len != 0 && shell.running() {
+            let action = shell.signal_traps[index];
+            let status = shell.last_status;
+            eval_script(shell, &action[..len]);
+            if shell.running() {
+                shell.last_status = status;
+            }
+        }
+    }
+    shell.handling_signal = false;
+}
+
+fn wait_child(shell: &mut Shell, pid: isize) -> i32 {
+    let mut status = 0;
+    loop {
+        match sys_waitpid(pid, &mut status) {
+            -4 => run_signal_traps(shell),
+            result if result >= 0 => return wait_exit_code(status),
+            _ => return 1,
+        }
+    }
+}
+
 fn exec_pipeline(shell: &mut Shell, raw_tokens: &[&[u8]], tested: bool) -> i32 {
     let mut exp_arena = [0u8; 2048];
     let mut exp_used = 0usize;
@@ -661,7 +772,7 @@ fn exec_pipeline(shell: &mut Shell, raw_tokens: &[&[u8]], tested: bool) -> i32 {
     for &t in raw_tokens {
         if net >= exp_toks.len() { break; }
         if t.contains(&b'$') || t.contains(&0) {
-            let s = expand_tok(t, &mut exp_arena[exp_used..], &shell.env, shell.last_status);
+            let s = expand_tok(t, &mut exp_arena[exp_used..], &shell.env, shell.last_status, true);
             let len = s.len();
             exp_toks[net] = unsafe { core::slice::from_raw_parts(exp_arena.as_ptr().add(exp_used), len) };
             exp_used += len;
@@ -697,7 +808,13 @@ fn exec_pipeline(shell: &mut Shell, raw_tokens: &[&[u8]], tested: bool) -> i32 {
         if argc == 0 {
             return 0;
         }
-        let args = &argv_buf[..argc];
+        let mut names = [0; glob::ARG_BYTES];
+        let mut argv = [&b""[..]; 48];
+        let Some(argc) = glob::expand(&argv_buf[..argc], &mut names, &mut argv) else {
+            write_str(2, b"sh: too many or too long pathname matches\n");
+            return 2;
+        };
+        let args = &argv[..argc];
         match args[0] {
             b"cd" => {
                 let target = args.get(1).copied().or_else(|| shell.env.get(b"HOME")).unwrap_or(b"/");
@@ -741,19 +858,7 @@ fn exec_pipeline(shell: &mut Shell, raw_tokens: &[&[u8]], tested: bool) -> i32 {
                 return code;
             }
             b"trap" => {
-                if let [_, action, b"EXIT" | b"0"] = args {
-                    if *action == b"-" {
-                        shell.exit_trap_len = 0;
-                    } else if let Some(out) = shell.exit_trap.get_mut(..action.len()) {
-                        out.copy_from_slice(action);
-                        shell.exit_trap_len = action.len();
-                    } else {
-                        return 2;
-                    }
-                    return 0;
-                }
-                write_str(2, b"sh: use trap COMMAND EXIT or trap - EXIT\n");
-                return 2;
+                return trap(shell, &args[1..]);
             }
             b"poweroff" => {
                 let _ = sys_reboot_poweroff();
@@ -795,9 +900,7 @@ fn exec_pipeline(shell: &mut Shell, raw_tokens: &[&[u8]], tested: bool) -> i32 {
             write_str(2, b"sh: fork failed\n");
             return 1;
         }
-        let mut status = 0i32;
-        let _ = sys_waitpid(pid, &mut status);
-        return wait_exit_code(status);
+        return wait_child(shell, pid);
     }
 
     let mut pids = [-1isize; 8];
@@ -809,6 +912,10 @@ fn exec_pipeline(shell: &mut Shell, raw_tokens: &[&[u8]], tested: bool) -> i32 {
             if let Some(r) = prev_read {
                 let _ = sys_close(r);
             }
+            for &child in &pids[..idx] {
+                wait_child(shell, child);
+            }
+            write_str(2, b"sh: pipe failed\n");
             return 1;
         }
         let pid = sys_fork();
@@ -831,10 +938,16 @@ fn exec_pipeline(shell: &mut Shell, raw_tokens: &[&[u8]], tested: bool) -> i32 {
             if !apply_redirs(&redir) {
                 sys_exit(1);
             }
-            if let Some(status) = invoke_function(shell, &argv_buf[..argc], true) {
+            let mut argv = [&b""[..]; 48];
+            let mut names = [0; glob::ARG_BYTES];
+            let Some(argc) = glob::expand(&argv_buf[..argc], &mut names, &mut argv) else {
+                write_str(2, b"sh: too many or too long pathname matches\n");
+                sys_exit(2);
+            };
+            if let Some(status) = invoke_function(shell, &argv[..argc], true) {
                 sys_exit(status as usize);
             }
-            run_single_in_child(&argv_buf[..argc], &shell.env);
+            run_single_in_child(&argv[..argc], &shell.env);
         }
         if let Some(r) = prev_read {
             let _ = sys_close(r);
@@ -845,16 +958,22 @@ fn exec_pipeline(shell: &mut Shell, raw_tokens: &[&[u8]], tested: bool) -> i32 {
         } else {
             prev_read = None;
         }
+        if pid < 0 {
+            if let Some(r) = prev_read {
+                let _ = sys_close(r);
+            }
+            for &child in &pids[..idx] {
+                wait_child(shell, child);
+            }
+            write_str(2, b"sh: fork failed\n");
+            return 1;
+        }
         pids[idx] = pid;
     }
 
     let mut last_code = 0;
-    for idx in 0..nstages {
-        if pids[idx] > 0 {
-            let mut st = 0i32;
-            let _ = sys_waitpid(pids[idx], &mut st);
-            last_code = wait_exit_code(st);
-        }
+    for &pid in &pids[..nstages] {
+        last_code = wait_child(shell, pid);
     }
     last_code
 }
@@ -864,6 +983,10 @@ fn eval_tokens(shell: &mut Shell, toks: &[&[u8]], tested: bool) {
     let mut run_next = true;
 
     while i < toks.len() && shell.running() {
+        run_signal_traps(shell);
+        if !shell.running() {
+            break;
+        }
         while i < toks.len() && toks[i] == b";" {
             i += 1;
         }
@@ -885,7 +1008,7 @@ fn eval_tokens(shell: &mut Shell, toks: &[&[u8]], tested: bool) {
         if toks[i] == b"case" {
             let mut storage = [0; 512];
             if let Some(word) = toks.get(i + 1) {
-                let value = expand_tok(word, &mut storage, &shell.env, shell.last_status);
+                let value = expand_tok(word, &mut storage, &shell.env, shell.last_status, false);
                 if let Some((end, branch)) = control::case_branch(&toks[i..], value) {
                     if run_next {
                         shell.last_status = 0;
@@ -1033,6 +1156,7 @@ fn eval_line(shell: &mut Shell, line: &[u8]) {
     let mut tokens: [&[u8]; 64] = [b""; 64];
     let ntok = tokenize(line, &mut scratch, &mut tokens, &shell.env, shell.last_status, false);
     eval_tokens(shell, &tokens[..ntok], false);
+    run_signal_traps(shell);
 }
 
 fn eval_script(shell: &mut Shell, script: &[u8]) {
@@ -1136,7 +1260,11 @@ unsafe extern "C" fn entry_main(stack: *const usize) -> ! {
     }
 
     let mut line_buf = [0u8; 1024];
-    loop {
+    'prompt: loop {
+        run_signal_traps(&mut shell);
+        if shell.should_exit.is_some() {
+            finish_shell(&mut shell);
+        }
         if interactive {
             let prompt = shell.env.get(b"PS1").unwrap_or(b"resolute-rescue# ");
             write_str(1, prompt);
@@ -1147,6 +1275,9 @@ unsafe extern "C" fn entry_main(stack: *const usize) -> ! {
             let mut ch = [0u8; 1];
             let n = sys_read(0, &mut ch);
             if n == -4 {
+                if signals::pending() {
+                    continue 'prompt;
+                }
                 continue;
             }
             if n <= 0 {
@@ -1155,6 +1286,12 @@ unsafe extern "C" fn entry_main(stack: *const usize) -> ! {
             }
             if ch[0] == b'\n' || ch[0] == b'\r' {
                 break;
+            }
+            if interactive && ch[0] == 3 {
+                shell.last_status = 130;
+                signals::interrupt();
+                write_str(1, b"\n");
+                continue 'prompt;
             }
             if len < line_buf.len() {
                 line_buf[len] = ch[0];
