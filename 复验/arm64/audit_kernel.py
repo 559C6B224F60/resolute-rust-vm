@@ -13,9 +13,10 @@ ACCESS = re.compile(r"^(ldrb|ldrh|ldr|strb|strh|str) ([wx]\d+), \[x\d+\]$")
 ACCESSOR = re.compile(r"::hal::(rd|wr)(8|16|32|64)$|::io_mem::(read|write)_once::<[ui](8|16|32|64)>$")
 
 
-def audit(objdump, variant, elf):
+def audit(objdump, variant, elf, require_pan=False):
     symbols = {}
     registers = []
+    pan_setup = []
     current = None
     command = [objdump, "-d", "--demangle", "--no-show-raw-insn", elf]
     with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as proc:
@@ -32,6 +33,8 @@ def audit(objdump, variant, elf):
                             or current.endswith("::sync_user_code")
                             or current in {"memcpy_load", "memcpy_store"}):
                 symbols.setdefault(current, []).append((insn[1], code))
+            if current == "die_exception_level":
+                pan_setup.append((insn[1], code))
             if any(r in code for r in ("cntv_ctl_el0", "cntv_cval_el0", "cntv_tval_el0",
                                        "cntvct_el0", "cpacr_el1", "cntp_ctl_el0",
                                        "cntp_cval_el0", "cntp_tval_el0")):
@@ -61,6 +64,19 @@ def audit(objdump, variant, elf):
         assert {"memcpy_load", "memcpy_store"} <= symbols.keys()
         assert any("cntv_ctl_el0" in code for _, code in registers)
         assert any(re.search(r"cntv_(cval|tval)_el0", code) for _, code in registers)
+    if variant == "compat" and require_pan:
+        expected = [
+            r"mrs x5, id_aa64mmfr1_el1", r"ubfx x5, x5, #(?:20|0x14), #(?:4|0x4)",
+            r"cbz x5, 0x([a-f0-9]+).*", r"orr x4, x4, #0x800000",
+            r"msr pan, #(?:0|0x0)", r"msr sctlr_el1, x4", r"isb",
+        ]
+        start = next(i for i, (_, code) in enumerate(pan_setup) if re.fullmatch(expected[0], code))
+        block = pan_setup[start:start + len(expected)]
+        matches = [re.fullmatch(pattern, code) for pattern, (_, code) in zip(expected, block, strict=True)]
+        assert all(matches), block
+        assert int(matches[2][1], 16) == int(block[5][0], 16), block
+        for pc, code in block:
+            print(f"{variant}\tFEAT_PAN boot\t{pc}\t{code}")
     assert any("cpacr_el1" in code for _, code in registers)
     assert any("cntvct_el0" in code for _, code in registers)
     assert all("cntp_" not in code for _, code in registers)
@@ -83,12 +99,13 @@ def audit(objdump, variant, elf):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--objdump", default="llvm-objdump")
+    parser.add_argument("--require-pan", action="store_true", help="check the guarded Asterinas FEAT_PAN boot sequence")
     parser.add_argument("pure", type=Path)
     parser.add_argument("compat", type=Path)
     args = parser.parse_args()
     print("variant\tsymbol\taddress\tinstruction or hash")
     audit(args.objdump, "pure", args.pure)
-    audit(args.objdump, "compat", args.compat)
+    audit(args.objdump, "compat", args.compat, args.require_pan)
 
 
 if __name__ == "__main__":

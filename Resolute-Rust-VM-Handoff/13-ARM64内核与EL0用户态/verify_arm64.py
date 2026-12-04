@@ -31,6 +31,7 @@ def board_cmd(qemu: str, rom: Path, disk: Path, memory: int, cpu: str = "cortex-
         "-no-reboot", "-monitor", "none", "-serial", "stdio",
         "-bios", str(rom),
         "-global", "virtio-mmio.force-legacy=false",
+        "-device", "virtio-rng-device", "-rtc", "base=utc",
         "-drive", f"if=none,id=root,format=raw,cache=writeback,file={esc(disk)}",
         "-device", "virtio-blk-device,drive=root",
     ]

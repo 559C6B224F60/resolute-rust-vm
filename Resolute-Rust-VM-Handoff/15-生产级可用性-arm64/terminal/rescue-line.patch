@@ -1,0 +1,37 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -7,6 +7,9 @@
+ mod signals;
+ 
+ use core::arch::global_asm;
++mod line;
++mod tty;
++
+ use resolute_os_rt::*;
+ 
+ #[cfg(target_arch = "x86_64")]
+@@ -1269,6 +1272,24 @@
+             let prompt = shell.env.get(b"PS1").unwrap_or(b"resolute-rescue# ");
+             write_str(1, prompt);
+         }
++        if interactive {
++            let prompt = shell.env.get(b"PS1").unwrap_or(b"resolute-rescue# ");
++            match line::read_line(prompt, &mut line_buf) {
++                Some(line::ReadLine::Line(len)) => {
++                    if len != 0 {
++                        eval_line(&mut shell, &line_buf[..len]);
++                    }
++                    continue;
++                }
++                Some(line::ReadLine::Interrupt) => {
++                    shell.last_status = 130;
++                    signals::interrupt();
++                    continue;
++                }
++                Some(line::ReadLine::End) => finish_shell(&mut shell),
++                None => {}
++            }
++        }
+         let mut len = 0usize;
+         let mut eof = false;
+         loop {

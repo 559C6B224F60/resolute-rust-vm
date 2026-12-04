@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-use crate::mmu::*;
+use crate::{ext2, mmu::*};
 
 pub const USER_STACK_TOP: u64 = USER_END;
 const USER_STACK_PAGES: usize = 32; // Commit 128 KiB initially.
@@ -26,23 +26,25 @@ fn rd64(b: &[u8], o: usize) -> u64 {
     ])
 }
 
-pub fn load_elf(elf: &[u8], pages: &mut [u64; USER_PAGES]) -> Option<LoadedElf> {
-    if elf.len() < 64
+pub fn load_elf(inode: u32, size: usize, pages: &mut [u64; USER_PAGES]) -> Option<LoadedElf> {
+    let mut elf = [0u8; 64];
+    if size < elf.len()
+        || ext2::read_file(inode, 0, &mut elf)? != elf.len()
         || &elf[0..7] != b"\x7fELF\x02\x01\x01"
-        || rd16(elf, 16) != 2 // ET_EXEC
-        || rd16(elf, 18) != 183 // EM_AARCH64
+        || rd16(&elf, 16) != 2 // ET_EXEC
+        || rd16(&elf, 18) != 183 // EM_AARCH64
     {
         return None;
     }
-    let entry = rd64(elf, 24);
-    let phoff = usize::try_from(rd64(elf, 32)).ok()?;
-    let phent = rd16(elf, 54);
-    let phnum = rd16(elf, 56);
+    let entry = rd64(&elf, 24);
+    let phoff = usize::try_from(rd64(&elf, 32)).ok()?;
+    let phent = rd16(&elf, 54);
+    let phnum = rd16(&elf, 56);
     if phent != 56
         || (phnum as usize)
             .checked_mul(56)
             .and_then(|n| phoff.checked_add(n))
-            .is_none_or(|e| e > elf.len())
+            .is_none_or(|e| e > size)
     {
         return None;
     }
@@ -54,19 +56,26 @@ pub fn load_elf(elf: &[u8], pages: &mut [u64; USER_PAGES]) -> Option<LoadedElf> 
     let mut phdr_vaddr = 0u64;
 
     for i in 0..phnum as usize {
-        let p = phoff + i * 56;
-        let p_type = rd32(elf, p);
-        let p_flags = rd32(elf, p + 4);
-        let p_offset = rd64(elf, p + 8) as usize;
-        let p_vaddr = rd64(elf, p + 16);
-        let p_filesz = rd64(elf, p + 32) as usize;
-        let p_memsz = rd64(elf, p + 40) as usize;
+        let offset = u32::try_from(phoff + i * 56).ok()?;
+        let mut ph = [0u8; 56];
+        if ext2::read_file(inode, offset, &mut ph)? != ph.len() {
+            return None;
+        }
+        let p_type = rd32(&ph, 0);
+        let p_flags = rd32(&ph, 4);
+        let p_offset = rd64(&ph, 8) as usize;
+        let p_vaddr = rd64(&ph, 16);
+        let p_filesz = rd64(&ph, 32) as usize;
+        let p_memsz = rd64(&ph, 40) as usize;
 
+        if p_type == 3 { // PT_INTERP
+            return None;
+        }
         if p_type != 1 || p_memsz == 0 {
             continue;
         }
         if p_filesz > p_memsz
-            || p_offset.checked_add(p_filesz).is_none_or(|e| e > elf.len())
+            || p_offset.checked_add(p_filesz).is_none_or(|e| e > size)
             || p_vaddr < USER_BASE
             || p_vaddr.checked_add(p_memsz as u64).is_none_or(|e| e > USER_STACK_GUARD)
         {
@@ -120,12 +129,11 @@ pub fn load_elf(elf: &[u8], pages: &mut [u64; USER_PAGES]) -> Option<LoadedElf> 
                 let dst_off = (copy_start - va_start) as usize;
                 let src_off = p_offset + (copy_start - p_vaddr) as usize;
                 let len = (copy_end - copy_start) as usize;
-                unsafe {
-                    core::ptr::copy_nonoverlapping(
-                        elf.as_ptr().add(src_off),
-                        (paddr as *mut u8).add(dst_off),
-                        len,
-                    );
+                // Each destination frame has just been allocated or is owned
+                // by this loader and has not been published in the CPU page table.
+                let dst = unsafe { core::slice::from_raw_parts_mut((paddr as *mut u8).add(dst_off), len) };
+                if ext2::read_file(inode, u32::try_from(src_off).ok()?, dst)? != len {
+                    return None;
                 }
             }
         }

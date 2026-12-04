@@ -1,0 +1,126 @@
+--- a/kernel/core/comps/block/src/bio.rs
++++ b/kernel/core/comps/block/src/bio.rs
+@@ -507,19 +507,30 @@
+ // TODO: Replace this wrapper with `DmaArenaPool` directly once the BIO
+ // direction and block-oriented allocation API can be represented there.
+ struct BioSegmentPool {
+-    arena_pool: Arc<DmaArenaPool<FromAndToDevice>>,
++    arena_pools: Vec<Arc<DmaArenaPool<FromAndToDevice>>>,
+     direction: BioDirection,
+ }
+ 
+ impl BioSegmentPool {
+     /// Allocates and maps a pool for one I/O direction.
+     fn new(direction: BioDirection, blocks: usize) -> Self {
+-        Self {
+-            arena_pool: DmaArenaPool::new(blocks)
+-                .or_else(|_| DmaArenaPool::new(SMALL_POOL_BLOCKS))
+-                .unwrap(),
+-            direction,
+-        }
++        // Scale the pool using independent 1 MiB DMA regions. Each segment
++        // remains physically contiguous and uses the existing DMA API.
++        const ARENA_BLOCKS: usize = 256;
++        let mut arena_pools = Vec::new();
++        let mut remaining = blocks;
++        while remaining > 0 {
++            let capacity = remaining.min(ARENA_BLOCKS);
++            let Ok(pool) = DmaArenaPool::new(capacity) else {
++                break;
++            };
++            arena_pools.push(pool);
++            remaining -= capacity;
++        }
++        if arena_pools.is_empty() {
++            arena_pools.extend(DmaArenaPool::new(SMALL_POOL_BLOCKS).ok());
++        }
++        Self { arena_pools, direction }
+     }
+ 
+     /// Allocates a bio segment with the given count `nblocks`
+@@ -548,7 +559,7 @@
+                 && offset_within_first_block + len <= nblocks * BLOCK_SIZE
+         );
+ 
+-        let arena = self.arena_pool.alloc(nblocks)?;
++        let arena = self.arena_pools.iter().find_map(|pool| pool.alloc(nblocks))?;
+         Some(BioSegmentInner {
+             storage: Slice::new(
+                 DmaBuffer::Arena(arena),
+@@ -573,7 +584,7 @@
+         .sum();
+     // A small VM reserves 256 KiB per direction. Scale larger guests up to
+     // 4 MiB per direction while preserving the direct DMA allocation fallback.
+-    let blocks = if usable < 64 * 1024 * 1024 {
++    let blocks = if usable < 128 * 1024 * 1024 {
+         SMALL_POOL_BLOCKS
+     } else {
+         (usable / (512 * 1024)).min(1024)
+--- a/kernel/core/src/vm/page_cache/vmo/mod.rs
++++ b/kernel/core/src/vm/page_cache/vmo/mod.rs
+@@ -867,6 +867,19 @@
+ impl<'a> BackedVmo<'a> {
+     /// Writes back dirty pages in the specified byte range to the backend storage.
+     pub(super) fn flush_dirty_pages(&self, range: &Range<usize>) -> Result<()> {
++        // Bound the vectors of page references even for multi-gigabyte files.
++        const BATCH_BYTES: usize = 4096 * PAGE_SIZE;
++        let end = range.end.min(self.size());
++        let mut start = range.start;
++        while start < end {
++            let next = (start & !(PAGE_SIZE - 1)).saturating_add(BATCH_BYTES).min(end);
++            self.flush_dirty_pages_batch(&(start..next))?;
++            start = next;
++        }
++        Ok(())
++    }
++
++    fn flush_dirty_pages_batch(&self, range: &Range<usize>) -> Result<()> {
+         if range.start >= self.size() {
+             return Ok(());
+         }
+@@ -946,6 +959,19 @@
+     /// Only pages in the `UpToDate` state are removed. Dirty and uninitialized
+     /// pages are left in place.
+     pub(super) fn evict_up_to_date_pages(&self, range: &Range<usize>) -> Result<()> {
++        // Bound the vectors of page references even for multi-gigabyte files.
++        const BATCH_BYTES: usize = 4096 * PAGE_SIZE;
++        let end = range.end.min(self.size());
++        let mut start = range.start;
++        while start < end {
++            let next = (start & !(PAGE_SIZE - 1)).saturating_add(BATCH_BYTES).min(end);
++            self.evict_up_to_date_pages_batch(&(start..next))?;
++            start = next;
++        }
++        Ok(())
++    }
++
++    fn evict_up_to_date_pages_batch(&self, range: &Range<usize>) -> Result<()> {
+         if range.start >= self.size() {
+             return Ok(());
+         }
+--- a/kernel/core/src/fs/fs_impls/ext2/inode/io_range.rs
++++ b/kernel/core/src/fs/fs_impls/ext2/inode/io_range.rs
+@@ -47,7 +47,8 @@
+         }
+ 
+         let start_iblock = self.range.start;
+-        let max_blocks = self.range.len() as u32;
++        // Limit each direct-I/O DMA bounce buffer to 128 KiB.
++        let max_blocks = self.range.len().min(32) as u32;
+         let device_block_range = self
+             .block_ptr_tree
+             .lookup_block_range(start_iblock, max_blocks)?;
+--- a/osdk/deps/frame-allocator/src/pools/balancing.rs
++++ b/osdk/deps/frame-allocator/src/pools/balancing.rs
+@@ -18,7 +18,10 @@
+ ///
+ /// It depends on the size of the global free pool.
+ fn cache_expected_size(global_size: usize) -> usize {
+-    global_size / num_cpus() / CACHE_EXPECTED_PORTION
++    let size = global_size / num_cpus() / CACHE_EXPECTED_PORTION;
++    // Keep large buddy chunks in the global pool instead of tying the
++    // CPU-local working set to the amount of installed RAM.
++    size.min(8 * 1024 * 1024)
+ }
+ 
+ /// Controls the minimal size of cache for each CPU-local free pool.
