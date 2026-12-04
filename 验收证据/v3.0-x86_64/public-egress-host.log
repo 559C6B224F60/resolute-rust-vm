@@ -1,0 +1,8 @@
+Cloud host direct request
+curl: (7) Failed to connect to archive.ubuntu.com port 443 after 2190 ms: Could not connect to server
+HTTP 000
+Cloud host direct request with the DNS answer pinned
+curl: (7) Failed to connect to archive.ubuntu.com port 443 after 1029 ms: Could not connect to server
+HTTP 000
+Cloud host using the inherited managed egress
+HTTP 200

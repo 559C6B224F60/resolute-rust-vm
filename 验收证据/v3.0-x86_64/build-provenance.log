@@ -1,0 +1,11 @@
+4f8bbc339327ded52510a80a89bab21820e7cdd7
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+qemu-img version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+e2fsck 1.47.2 (1-Jan-2025)
+	Using EXT2FS Library version 1.47.2, 1-Jan-2025
+3561592 /workspace/work/v3-release-candidate/resolute-pure-rust-x86_64/resolute-kernel
+3561592 /workspace/work/v3-release-candidate/resolute-ubuntu-x86_64/resolute-kernel
+7123184 total
+a44015ff1932d64b1d1b4db5c50aa1c484277e2c04403dacf52131ea666184cf  /workspace/work/v3-release-candidate/resolute-pure-rust-x86_64/resolute-kernel
+b72381517b39c1636389ef952d8e22ea8265f9996fb9a0e694e09539a7e101b0  /workspace/work/v3-release-candidate/resolute-ubuntu-x86_64/resolute-kernel
+de46f256c7ec956f82db344e49ecf8224957df48f75d634e9d0e9401c933e30d  Resolute-Rust-VM-v3.0-x86_64.zip
