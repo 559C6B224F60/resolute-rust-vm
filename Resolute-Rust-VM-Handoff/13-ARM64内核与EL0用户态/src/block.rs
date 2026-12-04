@@ -142,12 +142,12 @@ fn do_io(op: u32, sector: u64, len: u32) -> bool {
     dma_fence();
     wr32(base + 0x50, 0);
     let frq = read_cntfrq_el0();
-    let start_cnt = if frq != 0 { read_cntpct_el0() } else { 0 };
+    let start_cnt = if frq != 0 { read_cntvct_el0() } else { 0 };
     let max_ticks = frq.saturating_mul(5);
     let mut waits = 0u64;
     while rd16(USED + 2) == old {
         if frq != 0 {
-            if read_cntpct_el0().wrapping_sub(start_cnt) >= max_ticks {
+            if read_cntvct_el0().wrapping_sub(start_cnt) >= max_ticks {
                 fail_device(base);
                 return false;
             }

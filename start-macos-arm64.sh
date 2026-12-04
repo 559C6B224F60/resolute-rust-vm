@@ -51,25 +51,6 @@ if ! command -v "$qemu" >/dev/null 2>&1; then
     exit 127
 fi
 
-accel=${VM_ACCEL:-auto}
-if [ "$accel" = auto ]; then
-    accel=tcg
-    if [ "$(uname -s)" = Darwin ] && [ "$(uname -m)" = arm64 ]; then
-        if printf '%s\n' '{"execute":"qmp_capabilities"}' '{"execute":"quit"}' |
-            "$qemu" -machine "$machine" -accel hvf -cpu host -m 64M -smp 1 \
-                -nodefaults -no-user-config -display none -monitor none -serial none \
-                -S -qmp stdio 2>/dev/null | grep '"return"' >/dev/null; then
-            accel=hvf
-        else
-            printf '%s\n' 'HVF unavailable. Starting with QEMU TCG.' >&2
-        fi
-    fi
-fi
-case "$accel" in
-    hvf|kvm) default_cpu=host ;;
-    tcg) default_cpu=$emulated_cpu ;;
-    *) printf '%s\n' 'VM_ACCEL must be auto, hvf, kvm, or tcg.' >&2; exit 2 ;;
-esac
 ram=${VM_RAM:-$default_ram}
 smp=${VM_SMP:-$default_smp}
 if [ "$variant" = pure ] && [ "$smp" != 1 ]; then
@@ -78,13 +59,12 @@ if [ "$variant" = pure ] && [ "$smp" != 1 ]; then
 fi
 escape_path() { printf '%s' "$1" | sed 's/,/,,/g'; }
 if [ "$variant" = pure ]; then
-    set -- -bios "$dist/resolute-arm64-v02.rom" \
-        -chardev stdio,id=guest,signal=off -serial chardev:guest "$@"
+    set -- -bios "$dist/resolute-arm64-v02.rom" -serial chardev:guest "$@"
 else
     init='loglevel=3 console=hvc0 root=/dev/vda rootfstype=ext2 rw init=/usr/local/sbin/vm-init'
     set -- -kernel "$dist/resolute-arm64-kernel" -append "$init" \
         -serial none -device virtio-serial-device \
-        -chardev stdio,id=guest,signal=off -device virtconsole,chardev=guest \
+        -device virtconsole,chardev=guest \
         -device virtio-rng-device "$@"
 fi
 
@@ -106,11 +86,62 @@ case "${VM_NET:-nat}" in
     off) set -- "$@" -nic none ;;
     *) printf '%s\n' 'VM_NET must be nat or off.' >&2; exit 2 ;;
 esac
-if [ "${VM_SNAPSHOT:-0}" = 1 ]; then set -- "$@" -snapshot; fi
-if [ -t 1 ]; then printf '%s\n' 'Type exit in the guest to sync the disk and power off.' >&2; fi
-
-exec "$qemu" -machine "$machine" -accel "$accel" -cpu "${VM_CPU:-$default_cpu}" \
+set -- -machine "$machine" \
     -m "${ram}M" -smp "$smp" -nodefaults -no-user-config -display none -monitor none -no-reboot \
     -global virtio-mmio.force-legacy=false \
     -drive "if=none,id=root,format=$disk_format,cache=writeback,file=$(escape_path "$disk")" \
     -device virtio-blk-device,drive=root "$@"
+
+probe_hvf() (
+    probe_dir=$(mktemp -d "${TMPDIR:-/tmp}/resolute-hvf.XXXXXXXX") || exit 1
+    probe_pid=
+    cleanup() {
+        if [ -n "$probe_pid" ]; then
+            kill -KILL "$probe_pid" 2>/dev/null || :
+            wait "$probe_pid" 2>/dev/null || :
+        fi
+        rm -rf -- "$probe_dir"
+    }
+    trap cleanup 0
+    trap 'exit 1' HUP INT TERM
+    TMPDIR="$probe_dir" "$qemu" -accel hvf -cpu "${VM_CPU:-host}" \
+        -snapshot -chardev "file,id=guest,path=$(escape_path "$probe_dir/serial")" \
+        "$@" </dev/null >/dev/null 2>&1 &
+    probe_pid=$!
+    # Wait about three seconds at most for the guest's interactive shell.
+    polls=0
+    while [ "$polls" -lt 60 ]; do
+        if grep -qF 'resolute# ' "$probe_dir/serial" 2>/dev/null; then
+            kill -0 "$probe_pid" 2>/dev/null
+            exit $?
+        fi
+        if ! kill -0 "$probe_pid" 2>/dev/null; then
+            exit 1
+        fi
+        sleep 0.05
+        polls=$((polls + 1))
+    done
+    exit 1
+)
+
+accel=${VM_ACCEL:-auto}
+if [ "$accel" = auto ]; then
+    accel=tcg
+    if [ "$(uname -s)" = Darwin ] && [ "$(uname -m)" = arm64 ]; then
+        if probe_hvf "$@"; then
+            accel=hvf
+        else
+            printf '%s\n' 'HVF did not reach the guest shell. Starting with QEMU TCG.' >&2
+        fi
+    fi
+fi
+case "$accel" in
+    hvf|kvm) default_cpu=host ;;
+    tcg) default_cpu=$emulated_cpu ;;
+    *) printf '%s\n' 'VM_ACCEL must be auto, hvf, kvm, or tcg.' >&2; exit 2 ;;
+esac
+if [ "${VM_SNAPSHOT:-0}" = 1 ]; then set -- "$@" -snapshot; fi
+if [ -t 1 ]; then printf '%s\n' 'Type exit in the guest to sync the disk and power off.' >&2; fi
+
+exec "$qemu" -accel "$accel" -cpu "${VM_CPU:-$default_cpu}" \
+    -chardev stdio,id=guest,signal=off "$@"

@@ -1,0 +1,210 @@
+diff --git a/ostd/src/arch/arm/io/io_mem.rs b/ostd/src/arch/arm/io/io_mem.rs
+index 6a6c2ce..1971826 100644
+--- a/ostd/src/arch/arm/io/io_mem.rs
++++ b/ostd/src/arch/arm/io/io_mem.rs
+@@ -2,6 +2,8 @@
+ 
+ //! I/O memory utilities.
+ 
++use core::{arch::asm, mem::transmute_copy};
++
+ use crate::{
+     arch::mm::__memcpy_fallible,
+     io::io_mem::util::{copy_from_mmio_val, copy_to_mmio_val, for_aligned_chunks, memset_mmio_val},
+@@ -25,11 +27,40 @@ use crate::{
+ /// and the kernel has to handle such exceptions
+ /// by decoding the faulting CPU instruction.
+ /// As such, the kernel must be compiled to emit simple load/store CPU instructions.
++#[inline(never)]
+ pub(crate) unsafe fn read_once<T: PodOnce>(ptr: *const T) -> T {
+-    // TODO: Use arch-specific single-instruction load for ARM.
+-    // For detail, see https://github.com/asterinas/asterinas/issues/2948.
+-    // SAFETY: The caller upholds the preconditions of `read_volatile`.
+-    unsafe { core::ptr::read_volatile(ptr) }
++    const { assert!(matches!(size_of::<T>(), 1 | 2 | 4 | 8)) };
++    // SAFETY: The caller provides an aligned and valid MMIO pointer. Each
++    // branch copies exactly size_of::<T>() bytes into the POD result.
++    unsafe {
++        match size_of::<T>() {
++            1 => {
++                let value: u32;
++                asm!("ldrb {value:w}, [{ptr}]", value = out(reg) value, ptr = in(reg) ptr,
++                    options(nostack, preserves_flags));
++                transmute_copy(&(value as u8))
++            }
++            2 => {
++                let value: u32;
++                asm!("ldrh {value:w}, [{ptr}]", value = out(reg) value, ptr = in(reg) ptr,
++                    options(nostack, preserves_flags));
++                transmute_copy(&(value as u16))
++            }
++            4 => {
++                let value: u32;
++                asm!("ldr {value:w}, [{ptr}]", value = out(reg) value, ptr = in(reg) ptr,
++                    options(nostack, preserves_flags));
++                transmute_copy(&value)
++            }
++            8 => {
++                let value: u64;
++                asm!("ldr {value}, [{ptr}]", value = out(reg) value, ptr = in(reg) ptr,
++                    options(nostack, preserves_flags));
++                transmute_copy(&value)
++            }
++            _ => unreachable!(),
++        }
++    }
+ }
+ 
+ /// Writes to a pointer with a non-tearing memory store.
+@@ -41,11 +72,24 @@ pub(crate) unsafe fn read_once<T: PodOnce>(ptr: *const T) -> T {
+ /// # Guarantee
+ ///
+ /// Refer to the "Guarantee" section of [`read_once`].
++#[inline(never)]
+ pub(crate) unsafe fn write_once<T: PodOnce>(ptr: *mut T, val: T) {
+-    // TODO: Use arch-specific single-instruction store for ARM.
+-    // For detail, see https://github.com/asterinas/asterinas/issues/2948.
+-    // SAFETY: The caller upholds the preconditions of `write_volatile`.
+-    unsafe { core::ptr::write_volatile(ptr, val) }
++    const { assert!(matches!(size_of::<T>(), 1 | 2 | 4 | 8)) };
++    // SAFETY: The caller provides an aligned and valid MMIO pointer. Each
++    // branch copies exactly size_of::<T>() bytes from the POD input.
++    unsafe {
++        match size_of::<T>() {
++            1 => asm!("strb {value:w}, [{ptr}]", value = in(reg) u32::from(transmute_copy::<T, u8>(&val)),
++                ptr = in(reg) ptr, options(nostack, preserves_flags)),
++            2 => asm!("strh {value:w}, [{ptr}]", value = in(reg) u32::from(transmute_copy::<T, u16>(&val)),
++                ptr = in(reg) ptr, options(nostack, preserves_flags)),
++            4 => asm!("str {value:w}, [{ptr}]", value = in(reg) transmute_copy::<T, u32>(&val),
++                ptr = in(reg) ptr, options(nostack, preserves_flags)),
++            8 => asm!("str {value}, [{ptr}]", value = in(reg) transmute_copy::<T, u64>(&val),
++                ptr = in(reg) ptr, options(nostack, preserves_flags)),
++            _ => unreachable!(),
++        }
++    }
+ }
+ 
+ /// Copies from MMIO to regular memory.
+diff --git a/ostd/src/arch/arm/mm/memcpy_fallible.S b/ostd/src/arch/arm/mm/memcpy_fallible.S
+index 84c7a8f..1872645 100644
+--- a/ostd/src/arch/arm/mm/memcpy_fallible.S
++++ b/ostd/src/arch/arm/mm/memcpy_fallible.S
+@@ -14,9 +14,11 @@ __memcpy_fallible: # (dst: *mut u8, src: *const u8, size: usize) -> usize
+ memcpy_loop:
+     cbz     x2, memcpy_exit
+ memcpy_load:
+-    ldrb    w3, [x1], #1
++    ldrb    w3, [x1]
+ memcpy_store:
+-    strb    w3, [x0], #1
++    strb    w3, [x0]
++    add     x1, x1, #1
++    add     x0, x0, #1
+     add     x2, x2, #-1
+     b       memcpy_loop
+ memcpy_exit:
+diff --git a/ostd/src/arch/arm/mm/mod.rs b/ostd/src/arch/arm/mm/mod.rs
+index c7b5d76..676ba88 100644
+--- a/ostd/src/arch/arm/mm/mod.rs
++++ b/ostd/src/arch/arm/mm/mod.rs
+@@ -8,14 +8,32 @@ pub(crate) use util::{
+ 
+ use crate::mm::{
+     PAGE_SIZE, Paddr, PagingConstsTrait, PagingLevel, PodOnce, Vaddr,
++    kspace::paddr_to_vaddr,
+     page_prop::{
+         CachePolicy, PageFlags, PageProperty, PageTableFlags, PrivilegedPageFlags as PrivFlags,
+     },
++    page_size,
+     page_table::{PteScalar, PteTrait},
+ };
+ 
+ mod util;
+ 
++#[inline(never)]
++fn sync_user_icache(paddr: Paddr, size: usize) {
++    let ctr: usize;
++    // SAFETY: The caller provides a tracked RAM frame in the linear map.
++    unsafe { asm!("mrs {}, ctr_el0", out(reg) ctr, options(nostack, preserves_flags)) };
++    let line_size = 4 << ((ctr >> 16) & 0xf);
++    let start = paddr_to_vaddr(paddr);
++    for addr in (start..start + size).step_by(line_size) {
++        // SAFETY: addr is within the frame's kernel linear mapping.
++        unsafe { asm!("dc cvau, {}", in(reg) addr, options(nostack, preserves_flags)) };
++    }
++    // Use an inner-shareable invalidate to cover EL0 virtual aliases of the
++    // frames written through the kernel mapping.
++    unsafe { asm!("dsb ish", "ic ialluis", "dsb ish", "isb", options(nostack, preserves_flags)) };
++}
++
+ #[derive(Clone, Debug, Default)]
+ pub(crate) struct PagingConsts {}
+ 
+@@ -300,6 +318,15 @@ impl PageTableEntry {
+             )
+             | parse_flags!(prop.flags.bits(), PageFlags::AVAIL2, PteFlags::HIGH_IGN2);
+         if prop.priv_flags.contains(PrivFlags::USER) {
++            // UserPtConfig reserves AVAIL1 for untracked I/O memory. Prepare
++            // normal executable frames before publishing their PTE, including
++            // ELF/vDSO faults and pages becoming executable via mprotect.
++            if prop.flags.contains(PageFlags::X)
++                && !prop.priv_flags.contains(PrivFlags::AVAIL1)
++                && prop.cache == CachePolicy::Writeback
++            {
++                sync_user_icache(paddr, page_size::<PagingConsts>(level));
++            }
+             flags |= PteFlags::NO_EXECUTE_KERN.bits()
+                 | parse_flags!(!prop.flags.bits(), PageFlags::X, PteFlags::NO_EXECUTE_USER);
+         } else {
+diff --git a/ostd/src/arch/arm/serial.rs b/ostd/src/arch/arm/serial.rs
+index f7cd08c..a58502c 100644
+--- a/ostd/src/arch/arm/serial.rs
++++ b/ostd/src/arch/arm/serial.rs
+@@ -8,7 +8,10 @@ use bitflags::bitflags;
+ use fdt::node::FdtNode;
+ use spin::Once;
+ 
+-use super::boot::DEVICE_TREE;
++use super::{
++    boot::DEVICE_TREE,
++    io::io_mem::{read_once, write_once},
++};
+ use crate::{
+     boot::EarlyCmdline,
+     mm::paddr_to_vaddr,
+@@ -65,8 +68,8 @@ impl Pl011Uart {
+         // SAFETY: `base + OFFSET_UARTIMSC` is a valid register of the serial port.
+         unsafe {
+             let uartimsc = self.base.byte_add(Self::OFFSET_UARTIMSC);
+-            let val = uartimsc.read_volatile();
+-            uartimsc.write_volatile(val | RXIM | RTIM);
++            let val = read_once(uartimsc);
++            write_once(uartimsc, val | RXIM | RTIM);
+         }
+     }
+ 
+@@ -89,21 +92,17 @@ impl Pl011Uart {
+ 
+     fn write_data(&mut self, data: u8) {
+         // SAFETY: `base + OFFSET_UARTDR` is a valid register of the serial port.
+-        unsafe {
+-            self.base
+-                .byte_add(Self::OFFSET_UARTDR)
+-                .write_volatile(data as u32);
+-        }
++        unsafe { write_once(self.base.byte_add(Self::OFFSET_UARTDR), data as u32) };
+     }
+ 
+     fn read_data(&mut self) -> u8 {
+         // SAFETY: `base + OFFSET_UARTDR` is a valid register of the serial port.
+-        unsafe { self.base.byte_add(Self::OFFSET_UARTDR).read_volatile() as u8 }
++        unsafe { read_once(self.base.byte_add(Self::OFFSET_UARTDR)) as u8 }
+     }
+ 
+     fn read_status(&self) -> Status {
+         // SAFETY: `base + OFFSET_UARTFR` is a valid register of the serial port.
+-        let raw = unsafe { self.base.byte_add(Self::OFFSET_UARTFR).read_volatile() };
++        let raw = unsafe { read_once(self.base.byte_add(Self::OFFSET_UARTFR)) };
+         Status::from_bits_truncate(raw)
+     }
+ }

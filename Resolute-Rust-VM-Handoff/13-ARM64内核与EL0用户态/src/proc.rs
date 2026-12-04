@@ -1096,7 +1096,7 @@ fn handle_syscall(idx: usize) {
         // clock_gettime
         113 => {
             let p = unsafe { &PROCS[idx] };
-            let cnt = read_cntpct_el0();
+            let cnt = read_cntvct_el0();
             let frq = read_cntfrq_el0().max(1);
             let sec = (cnt / frq) as i64;
             let nsec = (((cnt % frq) * 1_000_000_000) / frq) as i64;
@@ -1283,6 +1283,7 @@ fn handle_syscall(idx: usize) {
                         child.pages[pg] = new_pa | perm;
                     }
                 }
+                mmu::sync_user_code(&child.pages);
                 for fd in 0..MAX_FDS {
                     child.fds[fd] = parent.fds[fd];
                     match child.fds[fd].kind {
@@ -1523,7 +1524,7 @@ fn handle_syscall(idx: usize) {
             let p = unsafe { &PROCS[idx] };
             let n = (a1 as usize).min(256);
             let mut tmp = [0u8; 256];
-            let mut seed = read_cntpct_el0() ^ 0x9e37_79b9_7f4a_7c15;
+            let mut seed = read_cntvct_el0() ^ 0x9e37_79b9_7f4a_7c15;
             for b in &mut tmp[..n] {
                 seed ^= seed << 13;
                 seed ^= seed >> 7;

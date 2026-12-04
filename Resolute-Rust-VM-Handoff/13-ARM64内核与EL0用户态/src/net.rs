@@ -8,7 +8,7 @@ use smoltcp::{
     wire::{EthernetAddress, IpAddress, IpCidr, IpEndpoint, Ipv4Address},
 };
 
-use crate::{hal::{read_cntfrq_el0, read_cntpct_el0}, virtio_net::VirtioNet};
+use crate::{hal::{read_cntfrq_el0, read_cntvct_el0}, virtio_net::VirtioNet};
 
 const SOCK_STREAM: u64 = 1;
 const SOCK_DGRAM: u64 = 2;
@@ -60,7 +60,7 @@ static mut QUEUES: MaybeUninit<[SocketStorage<'static>; CAPACITY]> = MaybeUninit
 static mut BUFFERS: MaybeUninit<[Buffers; CAPACITY]> = MaybeUninit::uninit();
 
 fn now_ms() -> i64 {
-    let ticks = read_cntpct_el0();
+    let ticks = read_cntvct_el0();
     let frequency = read_cntfrq_el0().max(1);
     ((ticks / frequency) * 1000 + (ticks % frequency) * 1000 / frequency) as i64
 }
@@ -68,7 +68,7 @@ fn now_ms() -> i64 {
 pub fn init() -> bool {
     let Some((mut nic, mac)) = VirtioNet::open() else { return false };
     let mut config = Config::new(EthernetAddress(mac).into());
-    config.random_seed = read_cntpct_el0();
+    config.random_seed = read_cntvct_el0();
     let mut iface = Interface::new(config, &mut nic, Instant::from_millis(now_ms()));
     iface.update_ip_addrs(|addrs| addrs.push(IpCidr::new(IpAddress::Ipv4(IP), 24)).unwrap());
     iface.routes_mut().add_default_ipv4_route(GATEWAY).unwrap();
@@ -79,7 +79,7 @@ pub fn init() -> bool {
         let queues = &mut *queues;
         (&raw mut NETWORK).cast::<Network>().write(Network {
             nic, iface, sockets: SocketSet::new(queues.as_mut_slice()), slots: [None; CAPACITY],
-            next_port: 49152 + ((read_cntpct_el0() as u16) & 0x3fff),
+            next_port: 49152 + ((read_cntvct_el0() as u16) & 0x3fff),
         });
         NETWORK_READY = true;
     }

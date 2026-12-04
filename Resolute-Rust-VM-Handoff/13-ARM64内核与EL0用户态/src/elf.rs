@@ -131,6 +131,8 @@ pub fn load_elf(elf: &[u8], pages: &mut [u64; USER_PAGES]) -> Option<LoadedElf> 
         }
     }
 
+    sync_user_code(pages);
+
     // Allocate stack pages at top of user region
     for pg in (USER_PAGES - USER_STACK_PAGES)..USER_PAGES {
         if pages[pg] == 0 {

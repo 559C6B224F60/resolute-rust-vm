@@ -1,37 +1,82 @@
 // SPDX-License-Identifier: MIT
 use core::arch::asm;
 
-#[inline(always)]
+// Device accesses must use a single register and an unmodified base. Stage-2
+// data aborts for writeback or pair instructions have no syndrome for HVF.
+#[inline(never)]
 pub fn rd8(addr: u64) -> u8 {
-    unsafe { core::ptr::read_volatile(addr as *const u8) }
+    let value: u32;
+    unsafe {
+        asm!("ldrb {value:w}, [{addr}]", value = out(reg) value, addr = in(reg) addr,
+            options(nostack, preserves_flags));
+    }
+    value as u8
 }
-#[inline(always)]
+#[inline(never)]
 pub fn rd16(addr: u64) -> u16 {
-    unsafe { core::ptr::read_volatile(addr as *const u16) }
+    let value: u32;
+    unsafe {
+        asm!("ldrh {value:w}, [{addr}]", value = out(reg) value, addr = in(reg) addr,
+            options(nostack, preserves_flags));
+    }
+    value as u16
 }
-#[inline(always)]
+#[inline(never)]
 pub fn rd32(addr: u64) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u32) }
+    let value;
+    unsafe {
+        asm!("ldr {value:w}, [{addr}]", value = out(reg) value, addr = in(reg) addr,
+            options(nostack, preserves_flags));
+    }
+    value
 }
-#[inline(always)]
+#[inline(never)]
 pub fn rd64(addr: u64) -> u64 {
-    unsafe { core::ptr::read_volatile(addr as *const u64) }
+    let value;
+    unsafe {
+        asm!("ldr {value}, [{addr}]", value = out(reg) value, addr = in(reg) addr,
+            options(nostack, preserves_flags));
+    }
+    value
 }
-#[inline(always)]
+#[inline(never)]
 pub fn wr8(addr: u64, value: u8) {
-    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+    unsafe {
+        asm!("strb {value:w}, [{addr}]", value = in(reg) u32::from(value), addr = in(reg) addr,
+            options(nostack, preserves_flags));
+    }
 }
-#[inline(always)]
+#[inline(never)]
 pub fn wr16(addr: u64, value: u16) {
-    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+    unsafe {
+        asm!("strh {value:w}, [{addr}]", value = in(reg) u32::from(value), addr = in(reg) addr,
+            options(nostack, preserves_flags));
+    }
 }
-#[inline(always)]
+#[inline(never)]
 pub fn wr32(addr: u64, value: u32) {
-    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+    unsafe {
+        asm!("str {value:w}, [{addr}]", value = in(reg) value, addr = in(reg) addr,
+            options(nostack, preserves_flags));
+    }
 }
-#[inline(always)]
+#[inline(never)]
 pub fn wr64(addr: u64, value: u64) {
-    unsafe { core::ptr::write_volatile(addr as *mut u64, value) }
+    unsafe {
+        asm!("str {value}, [{addr}]", value = in(reg) value, addr = in(reg) addr,
+            options(nostack, preserves_flags));
+    }
+}
+
+pub fn sync_executable_page(addr: u64, size: usize) {
+    let ctr: u64;
+    unsafe { asm!("mrs {}, ctr_el0", out(reg) ctr, options(nostack, preserves_flags)) };
+    let line = 4usize << ((ctr >> 16) & 0xf);
+    for offset in (0..size).step_by(line) {
+        unsafe { asm!("dc cvau, {}", in(reg) addr + offset as u64, options(nostack, preserves_flags)) };
+    }
+    // The ELF is written through the identity mapping and fetched through its EL0 alias.
+    unsafe { asm!("dsb ish", "ic ialluis", "dsb ish", "isb", options(nostack, preserves_flags)) };
 }
 #[inline(always)]
 pub fn dma_fence() {
@@ -80,9 +125,9 @@ pub fn write_vbar_el1(v: u64) {
     unsafe { asm!("msr vbar_el1, {}", in(reg) v, options(nostack, preserves_flags)) }
 }
 #[inline(always)]
-pub fn read_cntpct_el0() -> u64 {
+pub fn read_cntvct_el0() -> u64 {
     let v: u64;
-    unsafe { asm!("mrs {}, cntpct_el0", out(reg) v, options(nostack, preserves_flags)) }
+    unsafe { asm!("mrs {}, cntvct_el0", out(reg) v, options(nostack, preserves_flags)) }
     v
 }
 #[inline(always)]

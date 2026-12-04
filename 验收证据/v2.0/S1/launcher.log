@@ -1,0 +1,6 @@
+PASS pure   auto ready → hvf in 0.09s
+PASS ubuntu auto ready → hvf in 0.09s
+PASS ubuntu auto hang  → tcg in 3.21s
+PASS pure   auto crash → tcg in 0.09s
+PASS pure   hvf  hang  → hvf in 0.04s
+PASS ubuntu tcg  hang  → tcg in 0.04s

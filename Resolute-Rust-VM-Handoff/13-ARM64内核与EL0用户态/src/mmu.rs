@@ -28,6 +28,14 @@ pub const USER_PTE_RX: u64 = DESC_PAGE | ATTR_IDX_NORMAL | AP_EL0_RO | SH_INNER 
 pub const USER_PTE_RWX: u64 = DESC_PAGE | ATTR_IDX_NORMAL | AP_EL0_RW | SH_INNER | AF | PXN;
 pub const USER_PTE_RO: u64 = DESC_PAGE | ATTR_IDX_NORMAL | AP_EL0_RO | SH_INNER | AF | PXN | UXN;
 
+pub fn sync_user_code(pages: &[u64; USER_PAGES]) {
+    for &pte in pages {
+        if pte & (1 | UXN) == 1 {
+            sync_executable_page(pte & 0x0000_ffff_ffff_f000, PAGE_SIZE);
+        }
+    }
+}
+
 #[repr(C, align(4096))]
 struct PageTable([u64; 512]);
 
