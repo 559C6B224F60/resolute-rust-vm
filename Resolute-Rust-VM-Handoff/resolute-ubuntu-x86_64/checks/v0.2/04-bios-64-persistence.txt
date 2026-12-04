@@ -1,5 +1,0 @@
-QEMU TCG, 1 vCPU, 64 MiB. Boot to Rust console: 1.76 seconds
-printf '%s  /root/data.bin\n' '56a51b0cca174fb964839f3e9db1b904c3b5529e626293ca57a0b1c03c43b53a' | sha256sum -c - && hello
-/root/data.bin: OK
-Hello, world!
-Shutdown: clean (launcher exit 0)

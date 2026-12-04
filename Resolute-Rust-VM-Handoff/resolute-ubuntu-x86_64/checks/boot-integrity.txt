@@ -1,5 +1,0 @@
-The release ESP contains the same Rust EFI executable as firmware/BOOTX64.EFI.
-Independent relink of both boot artifacts produced byte-identical files.
-No errors were found on the image.
-Images are identical.
-PASS EFI loader read back exactly; the loader rejected the corrupted ELF before kernel handoff.

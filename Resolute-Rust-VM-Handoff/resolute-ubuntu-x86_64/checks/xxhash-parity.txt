@@ -1,4 +1,0 @@
-PASS 58 ABI symbols, 9425 differential checks against Ubuntu libxxhash0 0.8.3.
-Ubuntu library: 71832 bytes
-Resolute library: 37280 bytes
-Delivered library SHA-256: 779e440dd6315f55e3e8e2b0c34e4a6b78eaccafa7994f9729c5e3e170c63763

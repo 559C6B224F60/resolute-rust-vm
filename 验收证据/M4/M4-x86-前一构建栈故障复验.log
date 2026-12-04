@@ -1,7 +1,0 @@
-   Compiling aster-simpledrm v0.1.0 (/tmp/tmp.wiGig4E0IT/asterinas/kernel/comps/simpledrm)
-   Compiling asterinas v0.1.0 (/tmp/tmp.wiGig4E0IT/asterinas/kernel)
-   Compiling resolute-boot v0.1.0 (/tmp/tmp.wiGig4E0IT/asterinas/resolute-boot)
-    Finished `release` profile [optimized] target(s) in 2m 03s
-PASS: process ENOMEM, thread ENOMEM, parent_tid preserved, process and thread retry succeeded
-PASS 3390 version comparisons: status and both output streams matched.
-PASS 8 debconf sessions: stock and Rust command bytes, reply data, return codes and fd 3 routing matched.

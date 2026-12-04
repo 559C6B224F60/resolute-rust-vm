@@ -1,3 +1,0 @@
-PASS pure-rust q35 12 MiB: boot1=0.66s boot2=0.87s, pipelines + dpkg -i/-P + persistence + e2fsck clean
-PASS pure-rust q35 16 MiB: boot1=0.61s boot2=0.58s, pipelines + dpkg -i/-P + persistence + e2fsck clean
-PASS pure-rust q35 24 MiB: boot1=0.61s boot2=0.66s, pipelines + dpkg -i/-P + persistence + e2fsck clean

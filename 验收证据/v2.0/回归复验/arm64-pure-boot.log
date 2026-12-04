@@ -1,2 +1,0 @@
-PASS ARM64 EL0 virt-10.0 8 MiB: boot1=0.20s boot2=0.12s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
-PASS ARM64 EL0 virt-10.0 16 MiB: boot1=0.07s boot2=0.09s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean

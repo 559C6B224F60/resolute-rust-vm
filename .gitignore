@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+target/
+os/resolute-*/
+os/Resolute-Rust-VM-0.7.zip
+tests/suites/ubuntu-base-*.tar.gz
+tests/suites/ubuntu-mirror/
+tests/suites/ubuntu-arm64-mirror/
+tests/suites/micro-archive/
+*.qcow2
+*.raw
+*.ext2

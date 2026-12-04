@@ -1,150 +1,135 @@
-# Resolute Rust VM v1.0 · 全 Rust 核心系统重写
+# Resolute Rust VM v3.0
 
-面向低配电脑的极轻量 Linux 虚拟机。在保留 Ubuntu 26.04 LTS（Resolute Raccoon）完整包生态兼容的同时，大幅削减内核启动汇编与 C/C++ 用户态二进制，并把纯 Rust 零 libc 微镜像升级为具备 **OpenPGP RSA-SHA512 验签 + HTTP/1.1 APT 联网装包 + 40+ POSIX 工具箱** 的完整系统。
-
-三个镜像全部可在 macOS / Linux 上用 QEMU 直接启动，无需 GRUB：
-
-| 镜像 | 目标 | 默认内存 | 冷启动（宿主实测） |
-| --- | --- | ---: | ---: |
-| `resolute-v10-x86_64` | Ubuntu 26.04 兼容，保留 glibc ABI | 32 MiB | 0.82 s |
-| `resolute-pure-rust-x86_64` | 100% 纯 Rust，零 libc / 零 musl / 零动态加载器 | 16 MiB | 0.61 s |
-| `resolute-v10-arm64` | 原生 ARM64 EL1→EL0 纯 Rust 微内核 | 8 MiB | 0.06 s（Apple HVF） |
-
-> 非官方实验构建。整套 Ubuntu 的 Rust 重写尚未完成，边界见[诚实工程边界](#诚实工程边界)。
+**全栈 Rust 重写的超轻量 Ubuntu 26.04 LTS (*Resolute Raccoon*) 虚拟机家族。**  
+从 16 位 x86 BIOS / UEFI / AArch64 EL1 自有固件、`< 3.5 MiB` Rust 内核（Asterinas 与裸金属微内核），到零 libc PID 1 服务守护、OpenPGP + TLS 1.3 原生包管理器（`apt`/`dpkg`/`gpgv`）与交互式用户态工具链，在 **8–64 MiB 内存** 下开箱即用。
 
 ---
 
-## 下载
+## 四套交付镜像矩阵（2 × 2）
 
-发行包见 **[Releases → v1.0.0](https://github.com/559C6B224F60/resolute-rust-vm/releases/tag/v1.0.0)**（无需登录）。
+| 镜像代号 | 架构与加速 | 内核与用户态 ABI | 推荐 / 最低内存 | 实测冷启至关机（Apple Silicon HVF） | 适用场景 |
+| :--- | :--- | :--- | ---: | ---: | :--- |
+| **`ubuntu-arm64`** | ARM64 · Apple Silicon **HVF** / TCG | Asterinas Rust (`2.98 MiB`) + 保留 `glibc`/PAM/Perl ABI | **64 MiB** / 32 MiB | **0.344 s**（5 次中位数） | Apple Silicon 日常主力 Ubuntu、原生 `.deb` 生态 |
+| **`pure-arm64`** | ARM64 · Apple Silicon **HVF** / TCG | 自有 Rust EL1→EL0 微内核 (`72.7 KiB`) · **0 libc / 0 `.so`** | **8 MiB** / 8 MiB | **0.172 s**（5 次中位数） | 极速沙箱、零 C 极简终端、TLS 1.3 微设备 |
+| **`ubuntu-x86_64`** | x86-64 · KVM / TCG | Asterinas Rust (`3.40 MiB`) + 保留 `glibc`/PAM/Perl ABI | **32 MiB** / 24 MiB | —（Linux/Mac TCG 亚秒级） | x86-64 Ubuntu 26.04 兼容工作站、`512M/4核` 并发负载 |
+| **`pure-x86_64`** | x86-64 · KVM / TCG | Asterinas Rust (`3.40 MiB`) · **0 libc / 0 `.so`** | **16 MiB** / 12 MiB | —（12 MiB 离线 BIOS 启动） | 12 MiB 极低内存沙箱、零 libc TLS 1.3 实验 |
 
-| 资产 | 大小 | SHA-256 |
-| --- | ---: | --- |
-| `Resolute-Rust-VM-v1.0-HandoffV1.00.zip` | 115,689,795 字节（110.3 MiB） | `7bec42e9d39f56ffb0a8f33988304e5d02fd2109fa717df3d8c4f229e4ac6fd4` |
+> **Apple Silicon 真机 & 公网实测摘要（v3.0.0）**：在 macOS Apple Silicon 上强制 `VM_ACCEL=hvf` 实测，ARM64 极简版 8 MiB 冷启-执行-关机中位数 **`0.172 s`**，ARM64 Ubuntu 版 64 MiB 中位数 **`0.344 s`**；四套镜像均已验证离线 RTC（2026+ UTC）与真实公网 **TLS 1.3** 直连（`ports.ubuntu.com`、`archive.ubuntu.com`、`example.org`、`cloudflare.com`）。详细日志见 [tests/evidence/v3.0-macos-hvf-and-public-tls.log](tests/evidence/v3.0-macos-hvf-and-public-tls.log)。
 
-外层包内还带一个同内容的内层包 `Resolute-Rust-VM-v1.0-Handoff.zip`（`410fe76b3f243de082c2a97efe8a29a03e3dcb088741cdecf81c2d14ebd0b771`）与三个启动脚本。
+---
 
-### 解压与启动（macOS）
+## 30 秒快速上手
+
+### 前置依赖
+- **macOS**：`brew install qemu`（Python 3 系统自带）
+- **Linux (Debian/Ubuntu)**：`sudo apt install qemu-system-x86 qemu-system-arm qemu-utils python3`
+
+### 方式一：克隆源码后一键启动（自动下载并校验 Release 镜像）
 
 ```sh
-unzip Resolute-Rust-VM-v1.0-HandoffV1.00.zip -d resolute-v1.0
-cd resolute-v1.0
-unzip Resolute-Rust-VM-v1.0-Handoff.zip        # 生成 Resolute-Rust-VM-Handoff/
-brew install qemu
+git clone https://github.com/559C6B224F60/resolute-rust-vm.git
+cd resolute-rust-vm
 
-./start-macos-x86-ubuntu.sh                    # Ubuntu 26.04 兼容镜像，32 MiB
-./start-macos-x86-pure-rust.sh                 # 纯 Rust 零 libc 微镜像，16 MiB
-VM_ACCEL=hvf VM_CPU=host ./start-macos-arm64.sh  # Apple Silicon 原生 HVF，8 MiB
+# Apple Silicon Mac 默认启动 ubuntu-arm64；x86-64 主机默认启动 ubuntu-x86_64
+./resolute
+
+# 或显式指定任意版本，首次运行会自动从 v3.0.0 Release 下载并校验 SHA-256
+./resolute pure-arm64
+./resolute ubuntu-x86_64
+./resolute pure-x86_64
 ```
 
-### 解压与启动（Linux x86-64）
+### 方式二：直接下载预打包发行版
+
+前往 **[Releases → v3.0.0](https://github.com/559C6B224F60/resolute-rust-vm/releases/tag/v3.0.0)** 下载对应架构包，校验并启动：
 
 ```sh
-sudo apt install qemu-system-x86 qemu-system-arm
-cd Resolute-Rust-VM-Handoff
-shasum -a 256 -c SHA256SUMS-v1.0
-
-sh reverify_all_v09.sh                          # v0.9 全量复核（可选）
-```
-
-Linux 下可直接用包内各目录自带的 `start.sh` / `verify_*.py`；启动脚本默认按 `/opt/homebrew/bin` 查找 QEMU，找不到会回退到 `PATH`，可用 `QEMU_SYSTEM_X86_64=` 覆盖。
-
-常用环境变量：`VM_RAM`（内存）、`VM_NET=nat`（开启 NAT 联网）、`VM_BOOT=rust-bios|uefi|direct`（引导路径）、`VM_ACCEL=tcg|hvf`、`VM_SNAPSHOT=1`（只读快照启动，不改盘）。
-
----
-
-## 语言占比（逐文件 SHA-256 去重审计）
-
-由 `14-Rust核心系统重写/audit_language_share.py` 对各镜像根文件系统实测：
-
-| 镜像 | Rust ELF（去重/路径） | 非 Rust 可执行 | 非 Rust `.so` | 可执行 ELF Rust 占比 | 全部 ELF Rust 占比 |
-| --- | --- | --- | --- | ---: | ---: |
-| `resolute-v09-x86_64`（基线） | 14 / 128 路径（19.17 MiB） | 296（22.40 MiB） | 381（37.26 MiB） | 46.12% | 24.32% |
-| **`resolute-v10-x86_64`** | **16 / 130 路径（19.25 MiB）** | **145（13.98 MiB）** | **128（29.52 MiB）** | **57.93%** | **30.68%** |
-| **`resolute-pure-rust-x86_64`** | **7 / 11 路径（0.21 MiB）** | **0** | **0** | **100%** | **100%** |
-| **`resolute-v10-arm64`** | **4 / 6 路径（0.14 MiB）** | **0** | **0** | **100%** | **100%** |
-
----
-
-## v1.0 重写清单
-
-1. **内核启动头去汇编化** —— Asterinas 0.19.0 的 `multiboot/header.S`、`multiboot2/header.S`、`pvh/note.S` 三个 `.S` 文件全部改写为纯 Rust `#[link_section]` 静态结构体，`readelf -S` 验证 `.multiboot_header` / `.multiboot2_header` 段完整存在。
-2. **`resolute-nostd-core`** —— 零依赖 `#![no_std]` 核心库：匿名 mmap 分配器 `MmapVec`、SHA-256/SHA-512/MD5/CRC32、OpenPGP v4（RFC 9580）3072-bit RSA 验签器、ERE/BRE 正则引擎、DEFLATE/GZIP 编解码器。
-3. **纯 Rust 加密验签与联网包管理** —— `resolute-gpgv`（20,848 B，零 libc，输出标准 `[GNUPG:]` 状态流）、`resolute-apt`（37,232 B，原生 HTTP/1.1 + 验签 + `Packages.gz` 校验）、`resolute-tar`、`resolute-dpkg`（纯 Rust 写事务）。
-4. **纯 Rust 系统工具箱与控制流 Shell** —— `resolute-sysbox`（78,192 B x86-64 / 76,808 B AArch64，零 libc）提供 `grep`/`sed`/`diff`/`find`/`tar`/`gzip`/`sha256sum` 等 40+ 命令。
-
----
-
-## 实测
-
-- `resolute-v10-x86_64`：`checks/acceptance.py all` **14/14 全通**；`pkg-parity.py` 覆盖 3,390 组版本比较与 8 组 debconf 会话；QEMU NAT 下 `apt-get update`（`GOODSIG`）与 `install -y hello` 通过。
-- `resolute-pure-rust-x86_64`：12 个 ELF 载荷审计 **0 `PT_INTERP`、0 未定义符号、0 libc/musl**；24/16 MiB 通过 `dpkg -i`/`-P`、重启持久化与 `e2fsck -fn`；32 MiB NAT 下验证篡改 `InRelease` 被拒（`BADSIG`）。
-- `resolute-v10-arm64`：7 个 AArch64 ELF 载荷 0 libc/musl；8 MiB（Docker TCG 0.25 s / macOS HVF 0.06 s）通过 `dpkg -i`、管道、`sed`/`grep`、重启持久化。
-- macOS 原生 QEMU 各 5 次冷启动中位数：x86_64 Ubuntu 32 MiB **0.82 s**（宿主 RSS 100.1 MiB）、纯 Rust 16 MiB **0.61 s**（72.2 MiB）、ARM64 8 MiB TCG **0.06 s**（40.5 MiB）、ARM64 8 MiB HVF **0.06 s**（37.7 MiB）。
-
----
-
-## 包内结构
-
-```
-Resolute-Rust-VM-Handoff/
-├── README-先读我.md                  交接导航
-├── SHA256SUMS / SHA256SUMS-v1.0      校验清单
-├── 00-交接/                          交接手册、工单、结项差距
-├── 01~08-…/                          复位试验、冷启动串口、实模式栈、32 位保护模式、验收输入、独立构建、64 位长模式、dpkg 查询
-├── 09-内核交接/                      自有固件 → v0.7 内核交接记录
-├── 10-ARM64/                         ARM64 原型
-├── 11-深层内核与超轻量x86/            内核补丁与 macOS 基准日志
-├── 12-Rust包管理与用户态/
-├── 13-ARM64内核与EL0用户态/
-├── 14-Rust核心系统重写/               v1.0 源码、补丁、审计脚本与证据
-├── resolute-v09-x86_64/               v0.9 基线镜像
-├── resolute-v09-arm64/
-├── resolute-v10-x86_64/               v1.0 Ubuntu 兼容镜像
-├── resolute-pure-rust-x86_64/         v1.0 纯 Rust 零 libc 镜像
-├── resolute-v10-arm64/                v1.0 ARM64 EL1→EL0 镜像
-└── Resolute-Rust-VM-0.7.zip           v0.7 原版完整项目（可启动 qcow2）
+shasum -a 256 -c SHA256SUMS --ignore-missing
+unzip Resolute-Rust-VM-v3.0.0-arm64.zip -d resolute-arm64 && cd resolute-arm64
+./resolute ubuntu-arm64
 ```
 
 ---
 
-## 校验
+## 日常生产级特性速览
 
 ```sh
-shasum -a 256 Resolute-Rust-VM-v1.0-HandoffV1.00.zip      # 比对 7bec42e9…
-cd Resolute-Rust-VM-Handoff && shasum -a 256 -c SHA256SUMS-v1.0
+# 1. 一键沙箱命令执行（透传来宾真实退出码，VM_SNAPSHOT=1 不污染磁盘）
+VM_SNAPSHOT=1 ./resolute pure-arm64 --run 'uname -a && date && fetch https://example.org/ /tmp/p.html'
+
+# 2. 宿主机 ↔ 来宾零配置目录桥（单次随机 Token 认证，退出自动清理）
+VM_SHARE="$PWD" ./resolute ubuntu-arm64
+# 来宾内执行：vm-share ls | vm-share pull src /workspace | vm-share push /workspace/out out
+
+# 3. 安装官方签名 Ubuntu 26.04 软件包
+./resolute ubuntu-arm64
+# 来宾内执行：apt update && apt install -y jq tree hello
+
+# 4. 持久化 /data 数据盘 + 后台守护进程 + 端口映射 + 性能档位
+qemu-img create -f raw data.raw 256M
+VM_PROFILE=heavy VM_PORT=8080:8080 VM_DATA_DISK="$PWD/data.raw" VM_INIT_DATA_DISK=1 ./resolute ubuntu-x86_64
+# 来宾内执行：vm-doctor | vm-top | vm-service start demo | tty-resize
 ```
+
+---
+
+## 全栈 Rust 架构
+
+```mermaid
+flowchart TB
+    Host["宿主机层：./resolute CLI · VM_SHARE Token 文件桥 · QEMU HVF / KVM / TCG"]
+    FW["固件与引导：16/32/64-bit Rust BIOS · UEFI BOOTX64.EFI · ARM64 EL1→EL0 ROM"]
+    Kernel["Rust 内核层：Asterinas x86_64 & AArch64 (< 3.5 MiB) · 自适应堆/块池 · PL031/CMOS RTC · FEAT_PAN"]
+    Core["Rust 系统核心：vm-init (PID 1 + /data + vm-service) · yash3 / VT100 行编辑 + vi · resolute-sysbox"]
+    Pkg["Rust 包管理与密码学：resolute-apt · resolute-dpkg · resolute-gpgv (OpenPGP) · resolute-https-pure (TLS 1.3)"]
+    ABI["双路线交付：Ubuntu 兼容盘 (保留官方 glibc .deb ABI) ｜ 零 libc 纯 Rust 盘 (0 PT_INTERP / 0 .so)"]
+
+    Host --> FW --> Kernel --> Core --> Pkg --> ABI
+```
+
+- **内核与固件深度定制**：消除 x86 启动头汇编并改为 Rust `#[link_section]`；修复 Apple Silicon `FEAT_PAN`（`SCTLR_EL1.SPAN`）、非写回单寄存器 MMIO（消除 `ESR_EL2.ISV=0`）与 `ic ialluis` 缓存同步；实现按物理内存自适应的内核堆与流式页面回收，彻底解决 `512 MiB / 1024 MiB` 4 核并发写入 + 装包 OOM。
+- **零 libc 密码学与包管理**：`resolute-nostd-core` 提供 `MmapAllocator`、SHA-256/512、OpenPGP v4 RSA 验签、DEFLATE/GZIP、ERE/BRE 正则；`resolute-https-pure` 基于纯 Rust TLS 1.3 完成端到端 HTTPS 传输与证书校验。
+- **生产级终端体验**：兼容盘提供统一 `apt`、`vm-doctor`、`vm-top`、`vm-service`、`tty-resize` 与 `yash3` 持久化历史；极简盘在 8–16 MiB 下提供支持方向键/历史/Tab 补全的 VT100 Shell、零 libc 全屏 `vi` 与 `fetch`。
+
+---
+
+## 核心实测门禁
+
+- **兼容性与包管理**：x86-64 Ubuntu 兼容盘通过 **`acceptance.py` 14/14**、**3,390 组** `dpkg` 版本比较、**8 组** `debconf` 会话；双架构 Ubuntu 盘均通过 **32 MiB** 官方签名 `jq`/`tree`/`hello` 安装及 **64 MiB** DNS + TLS 1.3 实测。
+- **高配并发压测**：x86-64（`4 vCPU`）与 ARM64 均通过 **`512 MiB` 与 `1024 MiB`** 下的 4 路并发 32 MiB `dd` 写盘 + 官方签名装包 + 重启哈希校验 + `e2fsck -fn` 零错误。
+- **零 libc 审计**：两套纯 Rust 极简盘未剥离 ELF 审计均为 **0 `PT_INTERP`、0 未定义符号、0 `libc`/`musl`**；ARM64 极简盘在 **8 MiB** 即可完成 TLS 1.3 签名装包与重启持久化。
+
+详细数据见 [docs/benchmarks.md](docs/benchmarks.md) 与 [tests/evidence/](tests/evidence/)。
 
 ---
 
 ## 诚实工程边界
 
-1. `resolute-v10-x86_64` 为保持与第三方 Ubuntu 26.04 动态链接 `.deb`（原版 `apt`、`dpkg-deb`、`dash`/`bash`）的 ABI 兼容，根盘保留必要 glibc 与基础动态库（128 个 `.so`、145 个非 Rust 可执行文件）。追求零 C 请用 `resolute-pure-rust-x86_64` 或 `resolute-v10-arm64`。
-2. 内核态已消除 x86 引导头 `.S` 与 vDSO `global_asm!`，但 Asterinas 0.19.0 `ostd/src/arch/x86/` 仍保留上下文切换、IDT/SYSCALL/trap 桩及 `*_fallible.S` 缺页恢复表；ARM64 微内核 `hal.rs`/`reset.rs`/`trap.rs` 保留最小 `svc`/`eret`/CSR 内联 `asm!`。
-3. ARM64 当前聚焦静态 `#![no_std]` AArch64 EL0 用户态与本地/管道/包事务，尚未接入 VirtIO-net 与动态加载器 `ld-linux-aarch64.so.1`。
-4. 未验证桌面环境、任意 Ubuntu 软件包、VirtualBox、VMware 或生产用途。来宾 `uname -r` 显示 Linux ABI 版本，`vm-status` 显示实际内核。
-5. 开发与验收主要在 x86-64 Linux 宿主完成；macOS 侧为 Homebrew QEMU 上的补充验证。
+1. **Ubuntu 兼容盘保留的 C/动态库**：为保证未修改的官方 Ubuntu 26.04 `.deb`（如动态链接程序、`PAM` 登录模块及维护脚本）直接运行，`ubuntu-x86_64` 与 `ubuntu-arm64` 保留了 `libc6`、`libpam-modules`、`perl-base`、`openssl` 等最小 ABI 层（可行执行 ELF 去重 Rust 字节占比分别为 `63.42%` 与 `54.35%`）。需要 100% 纯 Rust 请使用 `pure-arm64` 或 `pure-x86_64`。
+2. **极简微架构汇编桩**：Asterinas 0.19.0 仍保留最小架构陷入/异常恢复汇编（如 `*_fallible.S`、`bsp_boot.S`），ARM64 微内核保留最小 `svc`/`eret`/CSR/MMIO 内联 `asm!`。
+3. **ARM64 SMP 现状**：上游 Asterinas 0.19.0 AArch64 的 `bringup_all_aps()` 与 GICv3 次核初始化尚未实现，因此 `ubuntu-arm64` 与 `pure-arm64` 当前以 **1 vCPU** 运行；传入更高 `VM_SMP` 时启动器会友好提示并自动以 1 vCPU 启动。
 
 ---
 
-## 文档
+## 仓库结构与文档导航
+
+```text
+.
+├── resolute               # 统一入口 CLI（自动拉取校验镜像并按架构启动）
+├── README.md              # 项目总览与快速上手
+├── LICENSE-NOTICE.md      # 许可与上游组件声明
+├── SHA256SUMS             # v3.0.0 发行包与四套镜像权威校验清单
+├── docs/                  # 架构剖析、双架构使用指南、基准与构建说明
+├── scripts/               # 各架构启动器与构建底包恢复脚本
+├── os/                    # 全栈 Rust 核心源码（01–15 号演进与构建模块）
+└── tests/                 # 自动化回归套件（suites/）与实测验收证据（evidence/）
+```
 
 | 文档 | 内容 |
-| --- | --- |
-| [docs/README-v1.0-全Rust重写交付与启动指南.md](docs/README-v1.0-全Rust重写交付与启动指南.md) | v1.0 完整交付说明、逐项 SHA-256 清单 |
-| [docs/README-交接导航.md](docs/README-交接导航.md) | 交接包阅读顺序与历史存档索引 |
-| [docs/全Rust重写交接手册.md](docs/全Rust重写交接手册.md) | 交接手册与下一轮实施工单 |
-| [docs/v1.0-继续开发交接提示词与需求规范.md](docs/v1.0-继续开发交接提示词与需求规范.md) | v1.0 → v2.0 接手提示词与需求规范 |
-| [docs/结项差距.md](docs/结项差距.md) | 完成度与验收缺口 |
-| [docs/README-v0.7.md](docs/README-v0.7.md) | v0.7 历史说明 |
-
----
-
-## 历史版本
-
-| 版本 | 说明 |
-| --- | --- |
-| [v0.7.0](https://github.com/559C6B224F60/resolute-rust-vm/releases/tag/v0.7.0) | x86-64 命令行虚拟机（Ubuntu Base 26.04 LTS + Asterinas Rust 内核），96 MiB 默认 |
-| **v1.0.0** | 全 Rust 核心系统重写，三个可启动镜像 + 完整交接包 |
-
-本仓库为个人实验项目，未声明开源许可证。转载或复用请先联系作者。
+| :--- | :--- |
+| [docs/guide-arm64.md](docs/guide-arm64.md) | ARM64（Apple Silicon HVF）完整使用指南 |
+| [docs/guide-x86_64.md](docs/guide-x86_64.md) | x86-64 完整使用指南与高配调优 |
+| [docs/architecture.md](docs/architecture.md) | 固件、内核补丁、包管理与宿主桥接架构剖析 |
+| [docs/benchmarks.md](docs/benchmarks.md) | 四套镜像实测数据、语言审计与真机 HVF 日志汇总 |
+| [docs/building.md](docs/building.md) | 使用 Docker (`nightly-2026-07-21`) 从源码完整重建 |
+| [os/README.md](os/README.md) | `os/01`–`os/15` 全模块目录索引 |

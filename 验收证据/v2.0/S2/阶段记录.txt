@@ -1,1 +1,0 @@
-ARM64 兼容盘实测 54.45% Rust 可执行 ELF 字节、118 个非 Rust 共享库，未达到语言门槛。64 MiB 的官方包、base-passwd 和 DNS/TLS 复验通过。amd64 重建及双架构最终验收继续进行。

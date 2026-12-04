@@ -1,0 +1,128 @@
+#!/bin/sh
+# Resolute Rust VM v3.0.0 — Unified launcher & Release fetcher
+set -eu
+
+DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+RELEASE_BASE="${RESOLUTE_RELEASE_URL:-https://github.com/559C6B224F60/resolute-rust-vm/releases/download/v3.0.0}"
+
+sha_check_file() {
+    expected=$1
+    target=$2
+    if command -v shasum >/dev/null 2>&1; then
+        printf '%s  %s\n' "$expected" "$target" | shasum -a 256 -c -
+    else
+        printf '%s  %s\n' "$expected" "$target" | sha256sum -c -
+    fi
+}
+
+fetch_arch() {
+    arch=$1
+    zip_name="Resolute-Rust-VM-v3.0.0-${arch}.zip"
+    tmp_zip="${TMPDIR:-/tmp}/${zip_name}.$$"
+    trap 'rm -f -- "$tmp_zip"' EXIT HUP INT TERM
+    printf 'Fetching %s from %s...\n' "$zip_name" "$RELEASE_BASE" >&2
+    curl -fL --retry 3 -o "$tmp_zip" "$RELEASE_BASE/$zip_name"
+    if [ -f "$DIR/SHA256SUMS" ]; then
+        expected=$(awk -v f="$zip_name" '$2 == f {print $1; exit}' "$DIR/SHA256SUMS")
+        if [ -n "$expected" ]; then
+            sha_check_file "$expected" "$tmp_zip"
+        fi
+    fi
+    unzip -oq "$tmp_zip" 'os/resolute-*' -d "$DIR"
+    rm -f -- "$tmp_zip"
+    trap - EXIT HUP INT TERM
+}
+
+default_edition() {
+    case "$(uname -s):$(uname -m)" in
+        Darwin:arm64|*:aarch64) printf '%s\n' ubuntu-arm64 ;;
+        *) printf '%s\n' ubuntu-x86_64 ;;
+    esac
+}
+
+usage() {
+    cat <<'HELP'
+Resolute Rust VM v3.0.0 — Full-Stack Rust Ubuntu 26.04 Virtual Machines
+
+Usage:
+  ./resolute [run] [edition] [--run "cmd"]
+  ./resolute fetch [arm64|x86_64|all]
+  ./resolute list
+  ./resolute help
+
+Editions:
+  ubuntu-arm64  (arm64)       Ubuntu 26.04 LTS + Asterinas ARM64 (Apple Silicon HVF, 64 MiB)
+  pure-arm64    (arm64-pure)  100% Pure-Rust zero-libc ARM64 micro-OS (HVF 0.17s, 8 MiB)
+  ubuntu-x86_64 (x86)         Ubuntu 26.04 LTS + Asterinas x86-64 (32 MiB)
+  pure-x86_64   (x86-pure)    100% Pure-Rust zero-libc x86-64 micro-OS (16 MiB, 12 MiB min)
+
+Common Environment Variables:
+  VM_PROFILE=lite|dev|heavy   Memory & vCPU preset (256M/512M, up to 4 vCPU on x86-64)
+  VM_RAM=<MiB>                Override guest RAM size
+  VM_SMP=<N>                  Override vCPU count (x86-64)
+  VM_SHARE=/host/dir          Mount host workspace bridge inside guest via `vm-share`
+  VM_PORT=8080:8080           Forward 127.0.0.1:HOST -> guest PORT
+  VM_DATA_DISK=/path/data.raw Attach persistent ext2 data disk at `/data` (VM_INIT_DATA_DISK=1 to format)
+  VM_SNAPSHOT=1               Discard disk writes on exit (ephemeral sandbox)
+
+Examples:
+  ./resolute
+  ./resolute pure-arm64 --run 'uname -a && date'
+  VM_PROFILE=dev VM_SHARE="$PWD" ./resolute ubuntu-x86_64
+HELP
+}
+
+cmd=${1:-run}
+case "$cmd" in
+    help|-h|--help)
+        usage
+        exit 0
+        ;;
+    list)
+        usage
+        exit 0
+        ;;
+    fetch)
+        target=${2:-all}
+        case "$target" in
+            arm64) fetch_arch arm64 ;;
+            x86_64) fetch_arch x86_64 ;;
+            all) fetch_arch arm64; fetch_arch x86_64 ;;
+            *) printf 'Unknown fetch target: %s (use arm64, x86_64, or all)\n' "$target" >&2; exit 2 ;;
+        esac
+        exit 0
+        ;;
+    run)
+        shift
+        edition=${1:-$(default_edition)}
+        if [ "$#" -gt 0 ]; then shift; fi
+        ;;
+    --run)
+        edition=$(default_edition)
+        ;;
+    *)
+        edition=$1
+        shift
+        ;;
+esac
+
+case "$edition" in
+    ubuntu-arm64|arm64)
+        arch=arm64; dist_dir="$DIR/os/resolute-ubuntu-arm64"; script="$DIR/scripts/start-arm64-ubuntu.sh" ;;
+    pure-arm64|arm64-pure)
+        arch=arm64; dist_dir="$DIR/os/resolute-pure-rust-arm64"; script="$DIR/scripts/start-arm64-pure-rust.sh" ;;
+    ubuntu-x86_64|x86|x86_64)
+        arch=x86_64; dist_dir="$DIR/os/resolute-ubuntu-x86_64"; script="$DIR/scripts/start-x86-ubuntu.sh" ;;
+    pure-x86_64|x86-pure)
+        arch=x86_64; dist_dir="$DIR/os/resolute-pure-rust-x86_64"; script="$DIR/scripts/start-x86-pure-rust.sh" ;;
+    *)
+        printf 'Unknown edition: %s\nRun `./resolute list` to see available editions.\n' "$edition" >&2
+        exit 2
+        ;;
+esac
+
+if [ ! -d "$dist_dir" ]; then
+    fetch_arch "$arch"
+fi
+
+exec sh "$script" "$@"

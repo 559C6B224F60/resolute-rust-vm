@@ -1,2 +1,0 @@
-PASS start-macos-arm64.sh: default Linux TCG CPU/RAM/NAT, snapshot discarded, shutdown exit 0
-PASS start-macos-arm64-ubuntu.sh: default Linux TCG CPU/RAM/NAT, snapshot discarded, shutdown exit 0

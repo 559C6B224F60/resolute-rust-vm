@@ -1,4 +1,0 @@
-/usr/lib/apt/apt-helper download-file https://ports.ubuntu.com/ubuntu-ports/dists/resolute/InRelease /tmp/live; echo __exit__$?
-E: Failed to fetch https://ports.ubuntu.com/ubuntu-ports/dists/resolute/InRelease
-
-Guest archive probe rc=100

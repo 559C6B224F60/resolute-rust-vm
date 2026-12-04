@@ -1,4 +1,0 @@
-PASS rust-bios q35 48 MiB: boot1=2.73s boot2=2.11s, pure-dpkg + persist + e2fsck clean
-PASS rust-bios q35 32 MiB: boot1=2.02s boot2=2.02s, pure-dpkg + persist + e2fsck clean
-PASS rust-bios q35 24 MiB: boot1=0.94s boot2=1.06s, pure-dpkg + persist + e2fsck clean
-PROBE 20 MiB: floor reached (RuntimeError: first-serial.log (20 MiB): TIMEOUT: 'F')

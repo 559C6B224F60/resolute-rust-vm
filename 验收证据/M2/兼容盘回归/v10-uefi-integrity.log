@@ -1,1 +1,0 @@
-PASS EFI loader read back exactly; the loader rejected the corrupted ELF before kernel handoff.

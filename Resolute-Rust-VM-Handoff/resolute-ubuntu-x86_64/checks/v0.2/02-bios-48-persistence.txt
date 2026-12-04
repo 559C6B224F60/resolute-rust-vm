@@ -1,4 +1,0 @@
-QEMU TCG, 1 vCPU, 48 MiB. Boot to Rust console: 1.68 seconds
-test "$(cat /root/check)" = rust-shell && echo persistence-ok
-persistence-ok
-Shutdown: clean (launcher exit 0)

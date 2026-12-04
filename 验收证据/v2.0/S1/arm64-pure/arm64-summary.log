@@ -1,4 +1,0 @@
-rom sha256: d565b92d41275021950c8a932d0e9b174c3bc4a1844f7e87891c4e1a23168bf4 (72856 bytes)
-base rootfs.ext2 sha256: fcfa26813ef2db3ea6748c5d9ecc566b698680a5324822937a0d74af8c6fafeb (16777216 bytes)
-PASS ARM64 EL0 virt-10.0 8 MiB: boot1=0.05s boot2=0.04s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean
-PASS ARM64 EL0 virt-10.0 16 MiB: boot1=0.04s boot2=0.05s, dpkg -i/-P + persist + PSCI exit 0 + e2fsck clean

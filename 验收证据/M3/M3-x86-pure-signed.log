@@ -1,1 +1,0 @@
-PASS: Pure-Rust x86_64 32 MiB NAT signed apt-get (GOODSIG, BADSIG, Hash Sum mismatch, install, sysbox, reboot, e2fsck clean)
